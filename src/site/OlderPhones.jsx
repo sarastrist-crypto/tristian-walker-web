@@ -96,7 +96,7 @@ export default function OlderPhones() {
           <span className="op-watch-play" aria-hidden>
             <svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
           </span>
-          <span><b>Watch it first, on a drawn phone</b><small>Grace walks you through every tap, one step at a time.</small></span>
+          <span><b>Watch how to update, on a drawn phone</b><small>Grace walks you through every tap, one step at a time.</small></span>
         </a>
         <p className="op-or">Or read the steps here:</p>
 

@@ -23,6 +23,8 @@ for t in lines:
     _, _, f, how = iv.record(folder, GRACE, t, ST)
     if f: out[t] = os.path.basename(f); print(how, os.path.basename(f), '|', t)
     else: bad += 1; print('FAILED', how, '|', t)
+for f in os.listdir(folder):  # drop recordings no step uses any more
+    if f.endswith('.mp3') and f not in set(out.values()): os.remove(os.path.join(folder, f))
 json.dump(out, open(os.path.join(HERE, 'additions', 'update-voice.json'), 'w'), indent=0, ensure_ascii=False, sort_keys=True)
 print(len(out), 'recorded,', bad, 'failed')
 sys.exit(1 if bad else 0)

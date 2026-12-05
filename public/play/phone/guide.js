@@ -104,10 +104,10 @@
           '<div class="set-row" data-k="ver">iOS Version<span class="val">26</span></div><div class="set-row">Model Name<span class="val">iPhone</span></div></div>' +
           '<div class="panel" data-k="psu"><div class="sc-top">Software Update</div><div class="upd-card"><b>iOS 27</b><small>Apple Inc.</small>' +
           '<p>A new version of iOS is ready to install.</p><span class="upd-btn" data-k="dl">Download and Install</span>' +
-          '<div class="upd-prog" data-k="prog"><div class="ubar" data-k="bar"><b></b></div><small>Downloading</small></div></div>' +
+          '<div class="upd-prog" data-k="prog"><div class="ubar" data-k="bar"><b></b></div><small class="dling">Downloading</small><small class="dled">Downloaded. Follow the steps to install.</small></div></div>' +
           '<div class="set-row" data-k="auto"><i></i>Automatic Updates</div></div>' +
           '<div class="panel" data-k="pauto"><div class="sc-top">Automatic Updates</div>' +
-          '<div class="set-row tog-row">Automatically Install<span class="tog" data-k="autotog"></span></div>' +
+          '<div class="set-row tog-row" data-k="autorow">Automatically Install<span class="tog" data-k="autotog"></span></div>' +
           '<div class="set-row tog-row">Automatically Download<span class="tog on"></span></div></div>';
       }
       return '<div class="sc"><div class="sc-top">Settings' + st + '</div>' +
@@ -119,13 +119,13 @@
         '<div class="set-row" data-k="gsu"><i></i>Software updates</div><div class="set-row"><i></i>Date &amp; time</div></div>' +
         '<div class="panel" data-k="psu"><div class="sc-top">Software updates</div><div class="upd-card"><b>System update</b>' +
         '<p>An update is ready for your phone.</p><span class="upd-btn" data-k="dl">Download and install</span>' +
-        '<div class="upd-prog" data-k="prog"><div class="ubar" data-k="bar"><b></b></div><small>Downloading</small></div></div></div>' +
+        '<div class="upd-prog" data-k="prog"><div class="ubar" data-k="bar"><b></b></div><small class="dling">Downloading</small><small class="dled">Downloaded. Follow the steps to install.</small></div></div></div>' +
         '<div class="panel" data-k="pplay"><div class="sc-top">Google Play<span class="pfp" data-k="pfp"></span></div>' +
         '<div class="play-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
         '<div class="menu pmenu" data-k="pmenu"><span data-k="mad">Manage apps &amp; device</span><span>Settings</span></div></div>' +
         '<div class="panel" data-k="pmanage"><div class="sc-top">Manage apps &amp; device</div><p class="upd-h">Updates available</p>' +
         '<div class="set-row app-row"><i class="chrome"></i>Chrome<span class="upd-btn sm" data-k="chup">Update</span></div>' +
-        '<div class="ubar app-bar" data-k="chbar"><b></b></div></div>';
+        '<div class="ubar app-bar" data-k="chbar"><b></b></div><p class="upd-ok" data-k="chdone">Chrome is up to date</p></div>';
     },
     shot: function (os) {
       return '<div class="sc"><div class="sc-top"><span class="av"></span>Ellie</div>' +
