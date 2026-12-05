@@ -26,6 +26,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as UPDATE from './additions/update-move.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
@@ -166,6 +167,44 @@ count += copyTree(path.join(SRC, 'agent-line/assets/sfx'), path.join(OUT, 'sfx')
     if (e.isDirectory()) { fs.mkdirSync(b, { recursive: true }); lay(a, b); } else fs.copyFileSync(a, b);
   }
 })(path.join(HERE, 'overrides'), OUT);
+
+
+// ---------- this edition's own lessons ----------
+// "Update your phone" goes first in both phone guidebooks (additions/update-move.mjs).
+(function addUpdateMove() {
+  const PG = /window\.PHONE_GUIDE = (\{.*?\});\n/s;
+  for (const [dir, os] of [['iphone', 'ios'], ['android', 'android']]) {
+    const f = path.join(OUT, 'phone', dir, 'index.html');
+    let html = fs.readFileSync(f, 'utf8');
+    const m = html.match(PG); if (!m) throw new Error(`No PHONE_GUIDE in ${f}`);
+    const g = JSON.parse(m[1]);
+    g.moves = [UPDATE.MOVES[os], ...g.moves.filter((x) => x.key !== 'update-phone')];
+    g.groups = [UPDATE.GROUP, ...(g.groups || []).filter((x) => x.level !== 'start')];
+    g.lede = g.lede.replace(/^Fourteen moves/, 'Fifteen moves').replace(/^Eleven moves/, 'Twelve moves');
+    html = html.replace(m[0], () => `window.PHONE_GUIDE = ${JSON.stringify(g)};\n`)
+      .replace(/fourteen moves, from screenshots/g, 'fifteen moves, from updating your iPhone and screenshots')
+      .replace(/eleven moves, from screenshots/g, 'twelve moves, from updating your phone and screenshots');
+    fs.writeFileSync(f, html);
+  }
+  const gj = path.join(OUT, 'phone/guide.js');
+  let js = fs.readFileSync(gj, 'utf8');
+  for (const [anchor, insert] of [['var ICON = {', UPDATE.ICON], ['var SCENE = {', UPDATE.SCENE], ['var FAM = { ', "update: 'ocean', "]]) {
+    if (!js.includes(anchor)) throw new Error(`guide.js changed: '${anchor}' not found`);
+    js = js.replace(anchor, anchor.endsWith('{') ? `${anchor}\n    ${insert}` : anchor + insert);
+  }
+  fs.writeFileSync(gj, js);
+  fs.appendFileSync(path.join(OUT, 'phone/guide.css'), UPDATE.CSS);
+  // Grace's recordings for the new lines, merged into the guide's voice index.
+  const vf = path.join(OUT, 'phone/voice/voice.json');
+  const vo = JSON.parse(fs.readFileSync(vf, 'utf8'));
+  const mine = JSON.parse(fs.readFileSync(path.join(HERE, 'additions/update-voice.json'), 'utf8'));
+  for (const line of UPDATE.LINES) {
+    if (!mine[line]) throw new Error(`No recording for: ${line} (run scripts/games/record-update-voice.py)`);
+    if (!fs.existsSync(path.join(OUT, 'phone/voice', mine[line]))) throw new Error(`Missing play/phone/voice/${mine[line]}`);
+    vo[line] = mine[line];
+  }
+  fs.writeFileSync(vf, JSON.stringify(vo, null, 0));
+})();
 
 // ---------- check ----------
 const left = [];

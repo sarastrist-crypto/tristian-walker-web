@@ -92,6 +92,14 @@ export default function OlderPhones() {
         </div>
         </fieldset>
 
+        <a className="op-watch" href={os === 'iphone' ? '/play/phone/iphone/#update-phone' : '/play/phone/android/#update-phone'}>
+          <span className="op-watch-play" aria-hidden>
+            <svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+          </span>
+          <span><b>Watch it first, on a drawn phone</b><small>Grace walks you through every tap, one step at a time.</small></span>
+        </a>
+        <p className="op-or">Or read the steps here:</p>
+
         {os === 'iphone' ? (
           <>
             <Steps list={IPHONE} />
@@ -155,6 +163,13 @@ export default function OlderPhones() {
         .op-legend { font-weight: 700; font-size: 1.08rem; margin-bottom: .8rem; padding: 0; }
         .op-tabs { display: flex; flex-wrap: wrap; gap: .6rem; }
         .op-tabs .door { min-height: 52px; font-size: 17px; padding: 0 1.4rem; }
+        .op-watch { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.3rem; border-radius: 22px; background: var(--ink); color: var(--paper); text-decoration: none; box-shadow: var(--shadow-lg); transition: transform .3s var(--ease); }
+        .op-watch:hover { transform: translateY(-2px); }
+        .op-watch-play { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--marker); color: var(--ink); }
+        .op-watch b { display: block; font-size: 1.2rem; font-weight: 800; }
+        .op-watch small { display: block; font-size: 1.02rem; color: var(--stone); margin-top: .2rem; line-height: 1.45; }
+        .op-or { margin: 1.6rem 0 1rem; font-weight: 700; color: var(--slate); }
+        @media (prefers-reduced-motion: reduce) { .op-watch { transition: none; } .op-watch:hover { transform: none; } }
         .op-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
         .op-step { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.4rem 1.4rem 1.5rem; box-shadow: var(--shadow); }
         .op-n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--marker); font-weight: 800; font-size: 1.15rem; }

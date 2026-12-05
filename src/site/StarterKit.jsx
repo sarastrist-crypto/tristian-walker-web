@@ -5,7 +5,8 @@ import { saveSignup } from './signup';
 // The Plain English Starter Kit: free practice for beginners, behind an email.
 // Every count and description below is read off the games' own pages and data
 // in cobbled-works (site/public/shortcuts), December 5, 2026: 5 levels and 20
-// practice rounds per computer edition, 14 iPhone moves, 11 Android moves.
+// practice rounds per computer edition, 14 iPhone moves and 11 Android moves,
+// plus this edition's own "Update your phone" move in each (scripts/games/additions).
 // The games are served from this site's /play/ (copied and re-dressed from
 // cobbled-works by scripts/games/sync.mjs); the keyboard cards are built by
 // scripts/kit/render-card.mjs from the same shortcut data.
@@ -42,14 +43,16 @@ const INSIDE = [
 
 const DEVICES = [
   { id: 'iphone', label: 'iPhone', photo: '/kit/iphone-in-hand.jpg', links: [
+    { href: `${CW}/phone/iphone/#update-phone`, title: 'First: update your iPhone', note: 'Watch it on a drawn iPhone, then do it on yours.' },
     { href: `${CW}/basics/iphone/`, title: 'Start With Basics: iPhone', note: 'The buttons, unlocking, charging, calls and bigger words.' },
-    { href: `${CW}/phone/iphone/`, title: 'iPhone moves', note: 'Fourteen moves, from screenshots to having your phone read to you.' },
+    { href: `${CW}/phone/iphone/`, title: 'iPhone moves', note: 'Fifteen moves, from updating your iPhone to having it read to you.' },
   ] },
   { id: 'ipad', label: 'iPad', photo: '/kit/learning-at-home.jpg', links: [
     { href: `${CW}/basics/ipad/`, title: 'Start With Basics: iPad', note: 'The top button, the Dock, the keyboard, and turning the screen sideways.' },
   ] },
   { id: 'android', label: 'Android phone', photo: '/kit/android-in-hand.jpg', links: [
-    { href: `${CW}/phone/android/`, title: 'Android moves', note: 'Eleven moves, from screenshots to Circle to Search.' },
+    { href: `${CW}/phone/android/#update-phone`, title: 'First: update your phone and Chrome', note: 'Watch it on a drawn phone, then do it on yours.' },
+    { href: `${CW}/phone/android/`, title: 'Android moves', note: 'Twelve moves, from updating your phone to Circle to Search.' },
   ] },
   { id: 'mac', label: 'Mac', photo: '/kit/mac-laptop.jpg', links: [
     { href: `${CW}/mac/`, title: 'Shortcut Climb, Mac edition', note: 'Five levels and twenty practice rounds.' },
@@ -158,7 +161,8 @@ function Unlocked({ who, already }) {
             ? 'Open a guide in Safari, tap the Share button, then Add to Home Screen.'
             : 'Bookmark the game in your browser so it’s there tomorrow.'}
         {' '}That way the guides are there whenever you want them.
-        {device !== 'mac' && device !== 'windows' && <> If your phone is a few years old, <a href="/starter-kit/older-phones">check it’s up to date first</a>.</>}
+        {(device === 'iphone' || device === 'android') && <> If your phone is a few years old, <a href={`/play/phone/${device}/#update-phone`}>watch how to update it first</a>.</>}
+        {device === 'ipad' && <> If your iPad is a few years old, <a href="/starter-kit/older-phones">check it’s up to date first</a>.</>}
       </p>
     </div>
   );

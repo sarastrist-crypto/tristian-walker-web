@@ -31,6 +31,7 @@
   /* jewel-tile glyphs: white stroke, one gold shape */
   var Y = '#FFD36E', W = 'stroke="#FFFBF4" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"';
   var ICON = {
+    update: '<path d="M18.6 9.2A7 7 0 1 0 19 13.5" ' + W + '/><path d="M19.2 4.8v4.6h-4.6" ' + W + '/><path d="M12 7.6v6.3M9.2 11.3l2.8 2.8 2.8-2.8" fill="none" stroke="' + Y + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
     camera: '<g transform="translate(0 -0.5)">' + '<path d="M4 8.5h3l1.5-2.5h7L17 8.5h3v10.5H4z" ' + W + '/><circle cx="12" cy="13.5" r="3.2" fill="' + Y + '"/>' + '</g>',
     copy: '<g transform="translate(0 -0.5)">' + '<rect x="4" y="4" width="11" height="13" rx="2" ' + W + '/><rect x="9" y="8" width="11" height="13" rx="2" fill="' + Y + '"/>' + '</g>',
     mic: '<g transform="translate(0 -0.25)">' + '<rect x="9" y="3.5" width="6" height="11" rx="3" fill="' + Y + '"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" ' + W + '/>' + '</g>',
@@ -54,7 +55,7 @@
   /* Tile family by what the move is about (brand/tokens/tiles.css): violet
      pictures and AI, azure the phone's own tools, ember talking, ocean
      settings and papers, cobalt getting around. */
-  var FAM = { camera: 'violet', copy: 'azure', mic: 'ember', text: 'ocean', photo: 'violet', share: 'violet', voice: 'violet', drag: 'violet', cursor: 'azure', speak: 'azure', knock: 'azure', page: 'violet', scan: 'ocean', shorthand: 'azure', circle: 'violet', glide: 'azure', apps: 'cobalt', draft: 'violet' };
+  var FAM = { update: 'ocean', camera: 'violet', copy: 'azure', mic: 'ember', text: 'ocean', photo: 'violet', share: 'violet', voice: 'violet', drag: 'violet', cursor: 'azure', speak: 'azure', knock: 'azure', page: 'violet', scan: 'ocean', shorthand: 'azure', circle: 'violet', glide: 'azure', apps: 'cobalt', draft: 'violet' };
   function tile(name) { return '<span class="tile tf-' + (FAM[name] || 'azure') + '" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICON[name] || ICON.copy) + '</svg></span>'; }
   var MIC = '<svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3" fill="#2B211A"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="#2B211A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
   var SPARK = '<svg viewBox="0 0 24 24" width="60%" height="60%"><path d="M12 3l2 6.5L20.5 12 14 14l-2 7-2-7-6.5-2L10 9.5z" fill="#FFFBF4"/></svg>';
@@ -91,6 +92,41 @@
     return '<div class="panel" data-k="' + k + '"><div class="sc-top">' + esc(title) + '</div><div class="set-row tog-row">' + esc(label) + '<span class="tog" data-k="' + k + '-tog"></span></div></div>';
   }
   var SCENE = {
+    update: function (os) {
+      var st = '<span class="st-ic" data-k="wifi">Wi-Fi</span><span class="st-ic bolt" data-k="bolt">Charging</span>';
+      if (os === 'ios') {
+        return '<div class="sc"><div class="sc-top">Settings' + st + '</div>' +
+          '<div class="set-row" data-k="wifirow"><i></i>Wi-Fi<span class="val">Home</span></div><div class="set-row" data-k="r1"><i></i>General</div>' +
+          '<div class="set-row"><i></i>Display &amp; Brightness</div><div class="set-row"><i></i>Accessibility</div></div>' +
+          '<div class="panel" data-k="pgen"><div class="sc-top">General</div><div class="set-row" data-k="gabout"><i></i>About</div>' +
+          '<div class="set-row" data-k="gsu"><i></i>Software Update</div><div class="set-row"><i></i>iPhone Storage</div><div class="set-row"><i></i>Keyboard</div></div>' +
+          '<div class="panel" data-k="pabout"><div class="sc-top">About</div><div class="set-row">Name<span class="val">iPhone</span></div>' +
+          '<div class="set-row" data-k="ver">iOS Version<span class="val">26</span></div><div class="set-row">Model Name<span class="val">iPhone</span></div></div>' +
+          '<div class="panel" data-k="psu"><div class="sc-top">Software Update</div><div class="upd-card"><b>iOS 27</b><small>Apple Inc.</small>' +
+          '<p>A new version of iOS is ready to install.</p><span class="upd-btn" data-k="dl">Download and Install</span>' +
+          '<div class="upd-prog" data-k="prog"><div class="ubar" data-k="bar"><b></b></div><small>Downloading</small></div></div>' +
+          '<div class="set-row" data-k="auto"><i></i>Automatic Updates</div></div>' +
+          '<div class="panel" data-k="pauto"><div class="sc-top">Automatic Updates</div>' +
+          '<div class="set-row tog-row">Automatically Install<span class="tog" data-k="autotog"></span></div>' +
+          '<div class="set-row tog-row">Automatically Download<span class="tog on"></span></div></div>';
+      }
+      return '<div class="sc"><div class="sc-top">Settings' + st + '</div>' +
+        '<div class="set-row" data-k="wifirow"><i></i>Network &amp; internet<span class="val">Home</span></div><div class="set-row"><i></i>Display</div>' +
+        '<div class="set-row" data-k="rsys"><i></i>System</div><div class="set-row" data-k="rabout"><i></i>About phone</div></div>' +
+        '<div class="panel" data-k="pabout"><div class="sc-top">About phone</div><div class="set-row">Device name<span class="val">Phone</span></div>' +
+        '<div class="set-row" data-k="ver">Android version<span class="val">15</span></div><div class="set-row">Build number</div></div>' +
+        '<div class="panel" data-k="psys"><div class="sc-top">System</div><div class="set-row"><i></i>Languages</div>' +
+        '<div class="set-row" data-k="gsu"><i></i>Software updates</div><div class="set-row"><i></i>Date &amp; time</div></div>' +
+        '<div class="panel" data-k="psu"><div class="sc-top">Software updates</div><div class="upd-card"><b>System update</b>' +
+        '<p>An update is ready for your phone.</p><span class="upd-btn" data-k="dl">Download and install</span>' +
+        '<div class="upd-prog" data-k="prog"><div class="ubar" data-k="bar"><b></b></div><small>Downloading</small></div></div></div>' +
+        '<div class="panel" data-k="pplay"><div class="sc-top">Google Play<span class="pfp" data-k="pfp"></span></div>' +
+        '<div class="play-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+        '<div class="menu pmenu" data-k="pmenu"><span data-k="mad">Manage apps &amp; device</span><span>Settings</span></div></div>' +
+        '<div class="panel" data-k="pmanage"><div class="sc-top">Manage apps &amp; device</div><p class="upd-h">Updates available</p>' +
+        '<div class="set-row app-row"><i class="chrome"></i>Chrome<span class="upd-btn sm" data-k="chup">Update</span></div>' +
+        '<div class="ubar app-bar" data-k="chbar"><b></b></div></div>';
+    },
     shot: function (os) {
       return '<div class="sc"><div class="sc-top"><span class="av"></span>Ellie</div>' +
         '<div class="bub">The recital is Saturday at 2 o\'clock!</div><div class="bub">Save me a seat by the front?</div>' +
