@@ -66,10 +66,11 @@ try {
     }, FACES);
     const bad = report.filter(r => !r.ok);
     if (bad.length) throw new Error(`Refusing to bake the ${which} card: fonts did not load: ${bad.map(b => b.face).join(', ')}`);
-    // One page only: if the content runs past the Letter page, say so instead of shipping a spill.
-    const over = await page.evaluate(() => { const p = document.querySelector('.page'); return p.scrollHeight - p.clientHeight; });
-    if (over > 1) throw new Error(`The ${which} card runs ${over}px past one page.`);
-    await page.pdf({ path: path.join(outDir, `keyboard-card-${which}.pdf`), format: 'Letter', printBackground: true, pageRanges: '1' });
+    // Two large-print pages (Terra, December 5): body 16px (12pt), keys 18px. If either
+    // page's content runs past Letter, say so instead of shipping a spill.
+    const over = await page.evaluate(() => [...document.querySelectorAll('.page')].map(p => p.scrollHeight - p.clientHeight));
+    if (over.some(o => o > 1)) throw new Error(`The ${which} card overflows its page: ${over.join(', ')}px.`);
+    await page.pdf({ path: path.join(outDir, `keyboard-card-${which}.pdf`), format: 'Letter', printBackground: true });
     await page.screenshot({ path: path.join(outDir, `keyboard-card-${which}.png`), fullPage: false });
     console.log(`wrote public/kit/keyboard-card-${which}.pdf and .png (fonts verified: ${report.length} faces)`);
     await page.close();

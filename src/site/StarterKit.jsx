@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Reveal } from './useOn';
 import { saveSignup } from './signup';
 
@@ -101,7 +101,7 @@ function Gate({ onDone }) {
           <input type="text" name="firstName" autoComplete="given-name" required maxLength={100} value={first} onChange={(e) => setFirst(e.target.value)} />
         </label>
         <label className="field">
-          <span>Last name</span>
+          <span>Last name <i>(optional)</i></span>
           <input type="text" name="lastName" autoComplete="family-name" maxLength={100} value={last} onChange={(e) => setLast(e.target.value)} />
         </label>
       </div>
@@ -122,10 +122,13 @@ function Gate({ onDone }) {
 
 function Unlocked({ who, already }) {
   const [device, setDevice] = useState(guessDevice);
+  const headRef = useRef(null);
+  // Move focus to the confirmation once, right after signup, so a phone reader sees it.
+  useEffect(() => { if (!already) headRef.current?.focus(); }, [already]);
   const d = DEVICES.find((x) => x.id === device) || DEVICES[0];
   return (
     <div className="kit-open" role="status">
-      <p className="kit-open-h">{already ? 'Welcome back' : 'You’re in'}{who ? `, ${who}` : ''}.</p>
+      <p className="kit-open-h" tabIndex={-1} ref={headRef}>{already ? 'Welcome back' : 'You’re in'}{who ? `, ${who}` : ''}.</p>
       <p className="kit-open-sub">Which one are you learning on? Pick it, and I’ll show you where to start.</p>
       <div className="kit-tabs" role="radiogroup" aria-label="Your device">
         {DEVICES.map((x) => (
@@ -256,21 +259,22 @@ export default function StarterKit() {
         .kit-arch { position: relative; height: 230px; border-radius: 999px 999px 0 0; overflow: hidden; margin: 0 2rem -2.5rem; border: 1px solid var(--line); box-shadow: var(--shadow); }
         .kit-arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
         .kit-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: clamp(1.5rem, 3.5vw, 2.3rem); box-shadow: var(--shadow-lg); }
-        .kit-gate-h, .kit-open-h { font-family: var(--serif); font-size: 2.2rem; line-height: 1.05; }
+        .kit-gate-h, .kit-open-h { font-family: var(--serif); font-size: 2.2rem; line-height: 1.05; scroll-margin-top: 110px; }
+        .kit-open-h:focus { outline: none; }
         .kit-gate-sub, .kit-open-sub { color: var(--slate); margin: .5rem 0 1.4rem; line-height: 1.55; }
         .kit-gate-btn { width: 100%; margin-top: .4rem; }
         .kit-gate-btn[disabled] { opacity: .7; cursor: progress; }
         .kit-err { margin-top: 1rem; color: #A32E10; font-weight: 600; }
-        .kit-fine { margin-top: 1rem; font-size: 14px; line-height: 1.5; color: var(--slate); }
+        .kit-fine { margin-top: 1rem; font-size: 16px; line-height: 1.55; color: var(--slate); }
 
         .kit-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
         .kit-links { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
         .kit-link { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: 1rem 1.1rem; border-radius: 16px; border: 2px solid var(--edge); text-decoration: none; background: var(--paper); transition: border-color .2s ease, transform .3s var(--ease), box-shadow .3s var(--ease); }
         .kit-link:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow); }
         .kit-link-t { font-weight: 800; font-size: 1.08rem; }
-        .kit-link-n { grid-column: 1; font-size: 15px; line-height: 1.45; color: var(--slate); margin-top: .2rem; }
+        .kit-link-n { grid-column: 1; font-size: 16px; line-height: 1.45; color: var(--slate); margin-top: .2rem; }
         .kit-link-go { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--marker); font-weight: 800; }
-        .kit-tip { margin-top: 1.3rem; padding: .9rem 1rem; border-left: 4px solid var(--marker); background: var(--paper-2); border-radius: 4px 12px 12px 4px; font-size: 15px; line-height: 1.55; }
+        .kit-tip { margin-top: 1.3rem; padding: .9rem 1rem; border-left: 4px solid var(--marker); background: var(--paper-2); border-radius: 4px 12px 12px 4px; font-size: 16px; line-height: 1.55; }
 
         .kit-inside { background: var(--paper-2); }
         .kit-inside-head { max-width: 760px; }

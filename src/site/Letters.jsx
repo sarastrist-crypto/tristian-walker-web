@@ -64,7 +64,7 @@ export default function Letters() {
                   <input type="text" name="firstName" autoComplete="given-name" required maxLength={100} value={first} onChange={(e) => setFirst(e.target.value)} />
                 </label>
                 <label className="field">
-                  <span>Last name</span>
+                  <span>Last name <i>(optional)</i></span>
                   <input type="text" name="lastName" autoComplete="family-name" maxLength={100} value={last} onChange={(e) => setLast(e.target.value)} />
                 </label>
               </div>

@@ -12,7 +12,7 @@
   --slate:      #6B5B4E;   /* muted text on paper, 5.7:1 */
   --stone:      #C9B8A5;   /* muted text on espresso, 8.2:1 */
   --rule:       rgba(43, 33, 26, 0.12);
-  --edge:       rgba(43, 33, 26, 0.42);  /* control borders at rest, 3:1 on card */
+  --edge:       rgba(43, 33, 26, 0.55);  /* control borders at rest, 3.6:1 on card (0.42 measured 2.5:1, Terra Dec 5) */
   --line:       rgba(43, 33, 26, 0.14);  /* soft card borders */
   --marker:     #FFD36E;   /* the highlighter, honey */
   --signal:     #BF4E2C;   /* terracotta, large type and marks only */
@@ -154,7 +154,8 @@ section[id] { scroll-margin-top: 76px; }
 .field { display: block; margin-bottom: 1rem; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 @media (max-width: 420px) { .field-row { grid-template-columns: 1fr; } }
-.field span { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); margin-bottom: .4rem; }
+.field span { display: block; font-family: var(--sans); font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: .45rem; }
+.field span i { font-style: normal; font-weight: 500; color: var(--slate); }
 .field input { width: 100%; min-height: 54px; padding: 0 1rem; border-radius: 12px; border: 2px solid var(--edge); background: var(--paper); font: 500 17px var(--sans); color: var(--ink); transition: border-color .2s ease; }
 .field input:focus { border-color: var(--ink); outline: none; }
 .field input:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
