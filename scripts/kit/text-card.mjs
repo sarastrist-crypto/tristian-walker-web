@@ -28,10 +28,10 @@ const CARDS = {
     { img: 'kit/learning-at-home.jpg', sec: 2.3, z: [1, 1.08], fx: 0.35, fy: 0.3 },
     { img: 'kit/porch-together.jpg', sec: 3.6, z: [1.1, 1], fx: 0.5, fy: 0.4, settle: 2.3 },
   ] },
-  // The commercial's card (/watch): the truck home at five, the evening table, then him.
+  // The commercial's card (/watch): a young crew home at five, the evening table, then him.
   watch: { out: 'watch/text-card', mark: 'brand/favicon.svg', shots: [
-    { img: 'watch/truck.jpg', sec: 2.6, z: [1, 1.08], fx: 0.45, fy: 0.6 },
-    { img: 'watch/table.jpg', sec: 2.6, z: [1.02, 1.09], fx: 0.55, fy: 0.45 },
+    { img: 'watch/truck.jpg', sec: 2.6, z: [1, 1.08], fx: 0.35, fy: 0.4 },
+    { img: 'watch/table.jpg', sec: 2.6, z: [1.02, 1.09], fx: 0.6, fy: 0.45 },
     { img: 'watch/portrait.jpg', sec: 3.8, z: [1.1, 1], fx: 0.5, fy: 0.35, settle: 2.5 },
   ] },
 };

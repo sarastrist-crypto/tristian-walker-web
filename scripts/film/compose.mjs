@@ -22,9 +22,14 @@ const push = (img, sec, out, [a, b], fx, fy) => ff(['-loop', '1', '-i', path.joi
   `scale=7040:3520:force_original_aspect_ratio=increase,crop=7040:3520,zoompan=z='${a}+(${b - a})*on/${Math.round(sec * 30) - 1}':x='(iw-iw/zoom)*${fx}':y='(ih-ih/zoom)*${fy}':d=${Math.round(sec * 30)}:s=1760x880:fps=30`,
   '-frames:v', String(Math.round(sec * 30)), '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-crf', '14', out]);
 const open = LEAD + 0.15 + L[0] + LEAD;
-push('truck.jpg', open / 2 + 0.4, C('truck.mp4'), [1.0, 1.07], 0.45, 0.6);
-push('table.jpg', open / 2 + 0.4, C('table.mp4'), [1.02, 1.09], 0.55, 0.45);
-ff(['-i', C('truck.mp4'), '-i', C('table.mp4'), '-filter_complex', `[0:v][1:v]xfade=transition=fade:duration=0.8:offset=${(open / 2 - 0.4).toFixed(3)}`,
+// Three young crews at the end of the day: the pool tech's tailgate, the tradeswoman's van,
+// then her kitchen table that night. Each shot overlaps the next by a 0.7 s dissolve.
+const D = 0.7, each = (open + 2 * D) / 3;
+push('truck.jpg', each, C('truck.mp4'), [1.0, 1.07], 0.35, 0.4);
+push('van.jpg', each, C('van.mp4'), [1.0, 1.07], 0.6, 0.4);
+push('table.jpg', each, C('table.mp4'), [1.02, 1.09], 0.6, 0.45);
+ff(['-i', C('truck.mp4'), '-i', C('van.mp4'), '-i', C('table.mp4'), '-filter_complex',
+  `[0:v][1:v]xfade=transition=fade:duration=${D}:offset=${(each - D).toFixed(3)}[a];[a][2:v]xfade=transition=fade:duration=${D}:offset=${(2 * each - 2 * D).toFixed(3)}`,
   '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', C('open.mp4')]);
 
 // 2. Scenes: clip, which narration line, and how long the picture holds.
