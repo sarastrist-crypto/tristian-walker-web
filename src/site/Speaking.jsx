@@ -72,8 +72,8 @@ export default function Speaking() {
       <style>{`
         .stage { --sx: 30%; --sy: 20%; overflow: hidden; }
         .stage::before { content: ''; position: absolute; inset: 0; pointer-events: none;
-          background: radial-gradient(640px 520px at var(--sx) var(--sy), rgba(255,223,61,0.13), transparent 70%),
-                      radial-gradient(900px 600px at 85% 110%, rgba(229,72,31,0.16), transparent 70%); transition: background .2s linear; }
+          background: radial-gradient(640px 520px at var(--sx) var(--sy), rgba(255,211,110,0.13), transparent 70%),
+                      radial-gradient(900px 600px at 85% 110%, rgba(191,78,44,0.16), transparent 70%); transition: background .2s linear; }
         .stage > .wrap { position: relative; }
         .stage-head { max-width: 820px; }
         .stage-h { font-size: clamp(3.2rem, 7vw, 6.2rem); margin: 1.2rem 0 1.4rem; color: var(--paper); }
@@ -81,7 +81,7 @@ export default function Speaking() {
         .stage-lede { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.7; color: var(--stone); max-width: 36em; }
         .stage-lede .mk { color: var(--ink); }
         .stage-formats { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
-        .stage-formats li { font-family: var(--mono); font-size: 13px; letter-spacing: .05em; padding: .55rem .95rem; border: 1px solid rgba(245,242,235,.28); border-radius: 999px; color: var(--paper); }
+        .stage-formats li { font-family: var(--mono); font-size: 13px; letter-spacing: .05em; padding: .55rem .95rem; border: 1px solid rgba(247,240,228,.28); border-radius: 999px; color: var(--paper); }
         .stage-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(3rem, 6vw, 4.5rem); }
         .talk, .leaves { border-radius: 22px; padding: clamp(1.6rem, 3.5vw, 2.8rem); }
         .talk { background: var(--paper); color: var(--ink); }
@@ -94,14 +94,14 @@ export default function Speaking() {
         .talk-body { font-size: 1.08rem; line-height: 1.75; }
         .talk-ctas { margin-top: 2rem; }
         .talk .btn-marker { border-color: var(--ink); }
-        .leaves { border: 1px solid rgba(245,242,235,.2); background: rgba(255,255,255,.03); }
+        .leaves { border: 1px solid rgba(247,240,228,.2); background: rgba(255,255,255,.03); }
         .leaves ol { list-style: none; padding: 0; margin: 1.2rem 0 0; }
-        .leaves li { display: flex; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid rgba(245,242,235,.14); }
+        .leaves li { display: flex; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid rgba(247,240,228,.14); }
         .leaves li:first-child { border-top: 0; }
         .leaves-n { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--marker); color: var(--ink); font: 700 14px var(--mono); }
         .leaves p { font-size: 1rem; line-height: 1.65; color: var(--stone); }
         .leaves strong { color: var(--paper); }
-        .pod { margin-top: clamp(2rem, 4vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; padding-top: 2rem; border-top: 1px solid rgba(245,242,235,.16); }
+        .pod { margin-top: clamp(2rem, 4vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; padding-top: 2rem; border-top: 1px solid rgba(247,240,228,.16); }
         .pod p { font-size: 1.1rem; color: var(--stone); max-width: 40em; }
         .pod strong { color: var(--paper); }
         .pod-btn { color: var(--paper); border-color: var(--paper); }

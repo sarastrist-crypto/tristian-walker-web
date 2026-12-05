@@ -26,7 +26,7 @@ export function Creds() {
         {CREDS.map((c) => <li key={`b-${c}`} aria-hidden>{c}</li>)}
       </ul>
       <style>{`
-        .creds { overflow: hidden; border-block: 2px solid var(--ink); position: relative; }
+        .creds { overflow: hidden; position: relative; }
         .creds-btn { position: absolute; right: 0; top: 0; bottom: 0; z-index: 2; min-width: 88px; padding: 0 1.1rem; border: 0; background: var(--ink); color: var(--marker); font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; box-shadow: -24px 0 24px var(--ink); }
         .creds-paused .creds-track, .creds:focus-within .creds-track { animation-play-state: paused; }
         .creds-track { list-style: none; margin: 0; padding: 1.1rem 0; display: flex; width: max-content; animation: credsRoll 46s linear infinite; }
@@ -84,7 +84,7 @@ export default function SecondShift() {
         .shift-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
         .shift-h { font-size: clamp(2.6rem, 5.4vw, 4.6rem); margin-top: 1.2rem; }
         .shift-h em { color: var(--signal); }
-        .shift-list ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+        .shift-list ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--edge); }
         .shift-list li { display: flex; align-items: baseline; gap: 1.2rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
         .shift-n { font-family: var(--mono); font-size: 13px; color: var(--slate); width: 2ch; }
         .shift-c { font-family: var(--serif); font-size: clamp(1.7rem, 2.8vw, 2.3rem); line-height: 1.1;

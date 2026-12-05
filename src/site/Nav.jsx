@@ -55,7 +55,7 @@ export default function Nav() {
 
       <style>{`
         .nav { position: sticky; top: 0; z-index: 50; transition: background-color .3s ease, box-shadow .3s ease; }
-        .nav-scrolled { background: rgba(245,242,235,0.9); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--rule); }
+        .nav-scrolled { background: rgba(247,240,228,0.9); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--rule); }
         .nav-row { display: flex; align-items: center; gap: 1.5rem; min-height: 76px; padding-top: env(safe-area-inset-top); }
         .nav-mark { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; margin-right: auto; min-height: 44px; }
         .nav-mono { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: var(--marker); font-family: var(--mono); font-weight: 600; font-size: 14px; letter-spacing: .02em; }
@@ -63,10 +63,10 @@ export default function Nav() {
         @media (max-width: 359px) { .nav-name { display: none; } }
         .nav-links { display: flex; gap: .25rem; }
         .nav-links a { text-decoration: none; font-weight: 600; font-size: 15px; padding: .7rem .8rem; border-radius: 8px; color: var(--slate); transition: color .2s ease, background-color .2s ease; }
-        .nav-links a:hover { color: var(--ink); background: rgba(255,223,61,0.45); }
+        .nav-links a:hover { color: var(--ink); background: rgba(255,211,110,0.45); }
         .nav-cta { min-height: 46px; padding: 0 1.25rem; font-size: 15px; }
         .nav-book { display: none; min-height: 48px; padding: 0 1.1rem; font-size: 15px; border-color: var(--ink); }
-        .nav-burger { display: none; width: 48px; height: 48px; border-radius: 12px; border: 2px solid var(--ink); background: transparent; cursor: pointer; align-items: center; justify-content: center; }
+        .nav-burger { display: none; width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--edge); background: transparent; cursor: pointer; align-items: center; justify-content: center; }
         .burger { position: relative; width: 20px; height: 12px; display: block; }
         .burger i { position: absolute; left: 0; right: 0; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .35s var(--ease), top .35s var(--ease); }
         .burger i:first-child { top: 0; } .burger i:last-child { top: 10px; }

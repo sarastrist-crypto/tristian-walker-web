@@ -55,16 +55,16 @@ export default function About() {
         .about-h em { color: var(--signal); }
         .about-p { font-size: 1.12rem; line-height: 1.75; color: var(--slate); margin-bottom: 1.1rem; max-width: 34em; }
         .about-sign { font-family: var(--serif); font-style: italic; font-size: 1.7rem; margin-top: 1.8rem; }
-        .path { list-style: none; margin: 0; padding: 0 0 0 1.6rem; border-left: 2px solid var(--ink); }
+        .path { list-style: none; margin: 0; padding: 0 0 0 1.6rem; border-left: 2px solid var(--line); }
         .path-step { position: relative; padding: 0 0 2.4rem 1.2rem; }
         .path-step:last-child { padding-bottom: 0; }
-        .path-dot { position: absolute; left: calc(-1.6rem - 9px); top: .3rem; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+        .path-dot { position: absolute; left: calc(-1.6rem - 9px); top: .3rem; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 2px solid var(--slate); }
         .path-step:last-child .path-dot { background: var(--marker); }
         .path-when { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
         .path-what { font-size: clamp(1.9rem, 3vw, 2.5rem); margin: .3rem 0 .5rem; }
         .path-body { font-size: 1.02rem; line-height: 1.65; color: var(--slate); max-width: 30em; }
         .built { margin-top: clamp(4rem, 8vw, 6rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
-          background: var(--card); border: 2px solid var(--ink); border-radius: 20px; padding: clamp(1.5rem, 3vw, 2.2rem) clamp(1.5rem, 3.5vw, 2.6rem); }
+          background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 26px; padding: clamp(1.5rem, 3vw, 2.2rem) clamp(1.5rem, 3.5vw, 2.6rem); }
         .built-k { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
         .built-t { font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; margin-top: .4rem; max-width: 30em; }
         @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .about-copy { position: static; } }

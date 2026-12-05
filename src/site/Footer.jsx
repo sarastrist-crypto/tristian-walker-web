@@ -28,7 +28,7 @@ export default function Footer() {
       </div>
       <style>{`
         .foot { padding: clamp(4.5rem, 9vw, 7rem) 0 calc(2rem + env(safe-area-inset-bottom)); }
-        .foot-cta { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem; padding-bottom: clamp(3rem, 6vw, 4.5rem); border-bottom: 1px solid rgba(245,242,235,.16); }
+        .foot-cta { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem; padding-bottom: clamp(3rem, 6vw, 4.5rem); border-bottom: 1px solid rgba(247,240,228,.16); }
         .foot-h { font-size: clamp(2.8rem, 6vw, 5.4rem); max-width: 12em; color: var(--paper); }
         .foot-h em { color: var(--marker); }
         .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; padding: 2.5rem 0; }
@@ -37,7 +37,7 @@ export default function Footer() {
         .on-ink .foot-k { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .5rem; }
         .foot-a { display: flex; align-items: center; min-height: 44px; color: var(--paper); text-decoration: none; font-weight: 600; width: fit-content; }
         .foot-a:hover { text-decoration: underline; text-decoration-color: var(--marker); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-        .on-ink .foot-fine { font-family: var(--mono); font-size: 12px; padding-top: 1.5rem; border-top: 1px solid rgba(245,242,235,.12); }
+        .on-ink .foot-fine { font-family: var(--mono); font-size: 12px; padding-top: 1.5rem; border-top: 1px solid rgba(247,240,228,.12); }
         @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
       `}</style>
     </footer>

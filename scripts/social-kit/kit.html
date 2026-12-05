@@ -13,8 +13,8 @@
 %%FONTS%%
 /* The Plain English Desk: paper, ink and one highlighter. Tokens copied from src/index.css. */
 :root{
-  --paper:#F5F2EB; --ink:#14161A; --slate:#565B63; --marker:#FFDF3D; --signal:#E5481F;
-  --rule:rgba(20,22,26,.10);
+  --paper:#F7F0E4; --ink:#2B211A; --slate:#6B5B4E; --marker:#FFD36E; --signal:#BF4E2C;
+  --rule:rgba(43,33,26,.10);
   --serif:'Instrument Serif', Georgia, serif;
   --sans:'Manrope', sans-serif;
 }
@@ -26,7 +26,7 @@ body{position:relative;font-family:var(--sans);color:var(--ink);-webkit-font-smo
 .light{position:absolute;inset:0;background-image:linear-gradient(var(--rule) 1px, transparent 1px);background-size:100% calc(var(--u)*44px);
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
 .orb,.grain{display:none}
-.frame{position:absolute;inset:calc(var(--u)*22px);border:2px solid var(--ink);border-radius:calc(var(--u)*18px);pointer-events:none}
+.frame{position:absolute;inset:calc(var(--u)*22px);border:1px solid rgba(43,33,26,.16);border-radius:calc(var(--u)*26px);pointer-events:none}
 
 .safe{position:absolute;display:flex;flex-direction:column;justify-content:center}
 .safe.left{align-items:flex-start;text-align:left}
@@ -47,8 +47,18 @@ body{position:relative;font-family:var(--sans);color:var(--ink);-webkit-font-smo
 .banner .eyebrow{font-size:calc(var(--u)*20px)}
 
 /* Portrait panel (share card only). Never any text over it. */
-.portrait{position:absolute;top:0;right:0;height:100%;overflow:hidden;border-left:4px solid var(--ink);background:#fff}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block}
+.portrait{position:absolute;top:0;right:0;height:100%;overflow:hidden;background:linear-gradient(180deg,#FBF5EA,#F1E3CD)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block;mix-blend-mode:multiply}
+
+/* Episode tile: words left, the portrait in a warm arch right, a honey glow behind it. */
+.tile .frame{display:none}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,211,110,.85),rgba(255,211,110,.3) 60%,rgba(255,211,110,0));filter:blur(18px)}
+.arch{position:absolute;overflow:hidden;border-radius:999px 999px 40px 40px;background:linear-gradient(180deg,#FBF5EA,#F1E3CD);box-shadow:0 50px 90px -40px rgba(110,65,25,.45);border:1px solid rgba(43,33,26,.12)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block;mix-blend-mode:multiply;transform:scale(1.03);transform-origin:50% 0%}
+.tile .show{font-size:150px;line-height:.95}
+.tile .line{font-size:36px;line-height:1.35;color:var(--slate)}
+.tile .eyebrow{font-size:20px}
+.tile .tag{display:inline-block;font:800 20px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:var(--marker);padding:12px 18px;border-radius:999px}
 .halo{display:none}
 
 .guide{position:absolute;border:2px dashed rgba(255,0,0,.7);z-index:99}
@@ -79,6 +89,16 @@ if (F.kind === 'card') {
       <div class="rule"></div><div class="gap-m"></div>
       <div class="name">Tristian Walker</div><div class="gap-s"></div>
       <div class="line">${F.line || 'I teach small business owners<br>to use AI.'}</div>
+    </div>`;
+} else if (F.kind === 'tile') {
+  const a = F.arch;
+  c.innerHTML = `
+    <div class="glow" style="left:${a.x - 90}px;top:${a.y - 40}px;width:${a.w + 180}px;height:${a.w + 180}px"></div>
+    <div class="arch" style="left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px"><img src="${PORTRAIT}" alt=""></div>
+    ${box(F.safe, 'left')}
+      <div class="tag">${F.tag}</div><div class="gap-l"></div>
+      <div class="show">${F.title}</div><div class="gap-l"></div>
+      <div class="line">${F.line}</div>
     </div>`;
 } else {
   c.innerHTML = `

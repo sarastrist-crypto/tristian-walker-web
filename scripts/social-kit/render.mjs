@@ -59,6 +59,13 @@ const FACES = [
 
 const P = 'public/brand/social';
 const FORMATS = [
+  // Episode tiles for the Show section, drawn in the site's own look (December 5, 2026).
+  { id: 'episode-1', out: 'public/uploads/episode-1-tile.jpg', kind: 'tile', w: 1600, h: 900, u: 1,
+    safe: { x: 110, y: 120, w: 820, h: 660 }, arch: { x: 990, y: 70, w: 520, h: 830 },
+    orbs: [[0, 0, 0], [0, 0, 0], [0, 0, 0]],
+    tag: 'Episode 1', title: 'Talk.<br><em>Don’t type.</em>',
+    line: 'Say what you saw on the job, and let<br>your phone write the quote. You set the prices.' },
+
   { id: 'share-card', out: 'public/brand/share-card.jpg', kind: 'card', w: 1200, h: 630, u: 1,
     portraitW: 520, safe: { x: 80, y: 60, w: 580, h: 510 },
     orbs: [[-340, -300, 620], [360, 360, 520], [-220, 380, 460]] },

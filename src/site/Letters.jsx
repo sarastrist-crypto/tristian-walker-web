@@ -106,7 +106,7 @@ export default function Letters() {
         .letters-h { font-size: clamp(2.8rem, 5.4vw, 4.6rem); margin: 1.2rem 0 1.4rem; }
         .letters-h em { color: var(--signal); }
         .letters-lede { font-size: 1.15rem; line-height: 1.7; color: var(--slate); max-width: 30em; }
-        .letters-card { background: var(--card); border: 2px solid var(--ink); border-radius: 22px; padding: clamp(1.5rem, 3.5vw, 2.4rem); box-shadow: 12px 12px 0 var(--marker); }
+        .letters-card { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: clamp(1.5rem, 3.5vw, 2.4rem); box-shadow: var(--shadow-lg); }
         .letters-doors { border: 0; padding: 0; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: .5rem; }
         .door { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 2px solid var(--edge); font-weight: 700; font-size: 15px; cursor: pointer; transition: border-color .2s ease, background-color .2s ease; }
         .door input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
@@ -125,7 +125,7 @@ export default function Letters() {
         .letters-done-h { font-family: var(--serif); font-size: 2.2rem; line-height: 1.1; margin-bottom: .6rem; }
         .letters-done p:not(.letters-done-h) { color: var(--slate); }
         @media (prefers-reduced-motion: reduce) { .door, .field input { transition: none; } }
-        @media (max-width: 860px) { .letters-grid { grid-template-columns: 1fr; } .letters-card { box-shadow: 8px 8px 0 var(--marker); } }
+        @media (max-width: 860px) { .letters-grid { grid-template-columns: 1fr; } }
       `}</style>
     </section>
   );

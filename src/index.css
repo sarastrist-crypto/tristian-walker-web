@@ -3,24 +3,27 @@
 /* Tristian Walker, speaker and educator. "The Plain English Desk":
    paper, ink, and one highlighter. Separate brand from CobbledWorks on purpose. */
 :root {
-  --paper:      #F5F2EB;
-  --paper-2:    #ECE7DC;
-  --card:       #FFFFFF;
-  --ink:        #14161A;
-  --ink-2:      #22252B;
-  --slate:      #565B63;   /* muted text on paper, 6.2:1 */
-  --stone:      #9EA2A8;   /* muted text on ink, 7.4:1 */
-  --rule:       rgba(20, 22, 26, 0.12);
-  --edge:       rgba(20, 22, 26, 0.42);  /* control borders at rest, 3:1 on white */
-  --marker:     #FFDF3D;   /* the highlighter */
-  --signal:     #E5481F;   /* large type and marks only, never small text on paper */
+  /* Warm pass, December 5, 2026: cream paper, espresso ink, honey highlighter. */
+  --paper:      #F7F0E4;
+  --paper-2:    #EFE4D2;
+  --card:       #FFFBF4;
+  --ink:        #2B211A;   /* espresso, 13.9:1 on paper */
+  --ink-2:      #3A2D24;
+  --slate:      #6B5B4E;   /* muted text on paper, 5.7:1 */
+  --stone:      #C9B8A5;   /* muted text on espresso, 8.2:1 */
+  --rule:       rgba(43, 33, 26, 0.12);
+  --edge:       rgba(43, 33, 26, 0.42);  /* control borders at rest, 3:1 on card */
+  --line:       rgba(43, 33, 26, 0.14);  /* soft card borders */
+  --marker:     #FFD36E;   /* the highlighter, honey */
+  --signal:     #BF4E2C;   /* terracotta, large type and marks only */
 
   --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --sans:  'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --mono:  'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow: 0 1px 0 rgba(20,22,26,0.04), 0 18px 40px -18px rgba(20,22,26,0.28);
+  --shadow: 0 1px 0 rgba(90,60,30,0.05), 0 22px 50px -22px rgba(90,55,25,0.32);
+  --shadow-lg: 0 2px 0 rgba(90,60,30,0.04), 0 40px 80px -30px rgba(110,65,25,0.38);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -78,7 +81,7 @@ p { margin: 0; text-wrap: pretty; }
 .mk {
   color: inherit;
   background-image: linear-gradient(100deg,
-    rgba(255,223,61,0) 0.6%, var(--marker) 2%, var(--marker) 96%, rgba(255,223,61,0.2) 99%);
+    rgba(255,211,110,0) 0.6%, var(--marker) 2%, var(--marker) 96%, rgba(255,211,110,0.2) 99%);
   background-repeat: no-repeat;
   background-size: 0% 46%;
   background-position: 0 88%;
@@ -111,11 +114,11 @@ p { margin: 0; text-wrap: pretty; }
   transition: transform .35s var(--ease), background-color .25s ease, color .25s ease, box-shadow .35s var(--ease);
 }
 .btn-ink { background: var(--ink); color: var(--paper); }
-.btn-ink:hover { transform: translateY(-2px); box-shadow: 6px 6px 0 var(--marker); }
+.btn-ink:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(90,55,25,.55); }
 .btn-line { background: transparent; color: var(--ink); }
 .btn-line:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
 .btn-marker { background: var(--marker); color: var(--ink); border-color: var(--marker); }
-.btn-marker:hover { transform: translateY(-2px); box-shadow: 6px 6px 0 var(--signal); }
+.btn-marker:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(190,120,20,.55); }
 .btn .arrow { transition: transform .35s var(--ease); }
 .btn:hover .arrow { transform: translateX(4px); }
 .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible {

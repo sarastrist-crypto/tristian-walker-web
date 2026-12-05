@@ -80,8 +80,8 @@ export default function Rules() {
         .rules-h em { color: var(--signal); }
         .rules-lede { font-size: 1.15rem; line-height: 1.7; color: var(--slate); max-width: 34em; }
         .rules-grid { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 4rem) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
-        .rule { background: var(--card); border: 2px solid var(--ink); border-radius: 18px; padding: 1.6rem 1.4rem 1.7rem; position: relative; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
-        .rule:hover { transform: translateY(-4px); box-shadow: 0 8px 0 var(--ink); }
+        .rule { background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 24px; padding: 1.6rem 1.4rem 1.7rem; position: relative; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+        .rule:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
         .rule-n { font-family: var(--serif); font-style: italic; font-size: 4.2rem; line-height: .9; color: var(--ink); display: inline-block; position: relative; z-index: 0; }
         .rule-n::after { content: ''; position: absolute; z-index: -1; left: -6px; right: -6px; bottom: 6px; height: 18px; background: var(--marker); }
         .rule-t { font-family: var(--sans); font-weight: 800; font-size: 1.2rem; line-height: 1.3; letter-spacing: -.01em; margin: 1.3rem 0 .6rem; }
@@ -91,10 +91,10 @@ export default function Rules() {
         .qs-h { font-size: clamp(2.2rem, 4vw, 3.4rem); }
         .qs-lede { font-size: 1.08rem; line-height: 1.7; color: var(--slate); margin-top: 1.2rem; }
         .qs-count { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-top: 1.4rem; color: var(--slate); }
-        .qs-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+        .qs-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--edge); }
         .q { width: 100%; display: flex; align-items: center; gap: 1rem; min-height: 64px; padding: .9rem .4rem; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); cursor: pointer; font: inherit; color: var(--ink); transition: background-color .25s ease; }
-        .q:hover { background: rgba(255,223,61,.25); }
-        .q-box { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--ink); display: grid; place-items: center; color: transparent; transition: background-color .25s ease, color .25s ease; }
+        .q:hover { background: rgba(255,211,110,.25); }
+        .q-box { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--edge); display: grid; place-items: center; color: transparent; transition: background-color .25s ease, color .25s ease; }
         .q-on .q-box { background: var(--ink); color: var(--marker); }
         .q-n { font-family: var(--mono); font-size: 13px; color: var(--slate); }
         .q-t { font-size: 1.1rem; font-weight: 600; line-height: 1.4; }

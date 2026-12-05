@@ -23,7 +23,7 @@ export default function Show() {
 
         <Reveal delay={120} className="show-media">
           <a href={EP1} target="_blank" rel="noreferrer" className="show-poster" aria-label="Watch episode 1 of AI in Plain English">
-            <img src="/uploads/ai-in-plain-english-ep1.jpg" alt="" width="1280" height="720" loading="lazy" />
+            <img src="/uploads/episode-1-tile.jpg" alt="" width="1600" height="900" loading="lazy" />
             <span className="show-play" aria-hidden>
               <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
             </span>
@@ -40,13 +40,13 @@ export default function Show() {
         .show-ep p { font-size: 1.05rem; line-height: 1.6; margin-top: .4rem; }
         .show-tag { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
         .show-ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
-        .show-poster { position: relative; display: block; border-radius: 20px; overflow: hidden; border: 2px solid var(--ink); box-shadow: -14px 14px 0 var(--ink); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
-        .show-poster:hover { transform: translate(-4px, -4px); box-shadow: -18px 18px 0 var(--ink); }
-        .show-poster img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-        .show-play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; display: grid; place-items: center;
-          border-radius: 50%; background: var(--marker); color: var(--ink); box-shadow: 0 0 0 10px rgba(255,223,61,.28); transition: transform .4s var(--ease); }
+        .show-poster { position: relative; display: block; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-lg); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+        .show-poster:hover { transform: translateY(-4px); }
+        .show-poster img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+        .show-play { position: absolute; right: 5%; bottom: 7%; width: clamp(52px, 7vw, 76px); height: clamp(52px, 7vw, 76px); display: grid; place-items: center;
+          border-radius: 50%; background: var(--marker); color: var(--ink); box-shadow: 0 0 0 10px rgba(255,211,110,.28); transition: transform .4s var(--ease); }
         .show-poster:hover .show-play { transform: scale(1.08); }
-        @media (max-width: 900px) { .show-grid { grid-template-columns: 1fr; } .show-media { order: -1; } .show-poster { box-shadow: -10px 10px 0 var(--ink); } }
+        @media (max-width: 900px) { .show-grid { grid-template-columns: 1fr; } .show-media { order: -1; } }
         @media (max-width: 480px) { .show-ctas .btn { width: 100%; } }
         @media (prefers-reduced-motion: reduce) { .show-poster, .show-play { transition: none; } .show-poster:hover, .show-poster:hover .show-play { transform: none; } }
       `}</style>
