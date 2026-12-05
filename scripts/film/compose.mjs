@@ -32,7 +32,7 @@ const SCENES = [
   { clip: 'open.mp4', line: 0, len: open, lead: LEAD + 0.15 },
   { clip: 'hero.mp4', line: 1 }, { clip: 'speaking.mp4', line: 2 }, { clip: 'rules.mp4', line: 3 },
   { clip: 'game.mp4', line: 4 }, { clip: 'type.mp4', line: 5, tail: 1.0, nocap: true },
-  { clip: 'end.mp4', line: 6, full: true, tail: 2.6 },
+  { clip: 'end.mp4', line: 6, full: true, tail: 4.8 },
 ];
 SCENES.forEach((s) => { s.lead ??= LEAD; s.len ??= s.lead + L[s.line] + LEAD + (s.tail || 0); });
 
@@ -82,4 +82,8 @@ ff([...ins, '-i', path.join(HERE, 'music.mp3'), '-filter_complex',
   `[m][key]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=600[md];[vo][md]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-16:TP=-2:LRA=11,alimiter=limit=0.75:level=false,apad=whole_dur=${total.toFixed(2)},atrim=0:${total.toFixed(2)}[a]`,
   '-map', '[a]', '-t', total.toFixed(2), '-c:a', 'aac', '-b:a', '192k', path.join(OUT, 'mix.m4a')]);
 ff(['-i', silent, '-i', path.join(OUT, 'mix.m4a'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-movflags', '+faststart', '-shortest', path.join(OUT, 'commercial.mp4')]);
+// Captions as a WebVTT track too, so the page can show them as real text under the player,
+// large enough to read on a phone (the burned-in band is for the file shared on its own).
+const ts = (x) => { const m = Math.floor(x / 60), r = (x - m * 60).toFixed(3).padStart(6, '0'); return `00:${String(m).padStart(2, '0')}:${r}`; };
+fs.writeFileSync(path.join(OUT, 'captions.vtt'), 'WEBVTT\n\n' + SCENES.map((sc, i) => { const a = starts[i] + sc.lead; return `${i + 1}\n${ts(a)} --> ${ts(a + L[sc.line] + 0.3)}\n${LINES[sc.line]}\n`; }).join('\n'));
 console.log(`commercial.mp4: ${total.toFixed(1)}s, ${(fs.statSync(path.join(OUT, 'commercial.mp4')).size / 1e6).toFixed(1)} MB; lines at`, starts.map((s, i) => (s + SCENES[i].lead).toFixed(1)).join(' '));
