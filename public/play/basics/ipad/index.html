@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="/play/mark.svg?v=tw3">
+<link rel="apple-touch-icon" href="/play/apple-touch-icon.png?v=tw3">
+<meta name="theme-color" content="#F7F0E4">
+<link rel="manifest" href="/play/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Shortcuts">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iPad Basics</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tristian Walker">
+<meta property="og:title" content="iPad Basics">
+<meta property="og:description" content="A calm first guide to the iPad from Tristian Walker: turning it on and off, the top button, unlocking it, the Dock, the keyboard, turning the screen sideways, charging, and what to do when it freezes.">
+<meta property="og:url" content="https://tristianwalker.com/play/basics/ipad/">
+<meta property="og:image" content="https://tristianwalker.com/kit/text-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two women laughing together on a porch swing over a phone, with the Starter Kit mark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tristianwalker.com/kit/text-card.jpg">
+<meta name="description" content="A calm first guide to the iPad from Tristian Walker: turning it on and off, the top button, unlocking it, the Dock, the keyboard, turning the screen sideways, charging, and what to do when it freezes.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/play/kit/frame.css">
+<link rel="stylesheet" href="/play/game.css">
+<link rel="stylesheet" href="/play/fun.css">
+<link rel="stylesheet" href="/play/phone/guide.css">
+<link rel="stylesheet" href="/play/kit/orb-moment.css">
+<link rel="stylesheet" href="/play/basics/basics.css">
+<link rel="stylesheet" href="/play/tw-theme.css">
+<script src="/play/tw-compat.js" defer></script>
+</head>
+<body>
+<main>
+  <div id="bx-app" aria-live="polite"><noscript><p class="lede">This guide needs JavaScript turned on to show its drawings.</p></noscript></div>
+</main>
+<script src="/play/fun.js"></script>
+<script src="/play/kit/frame.js"></script>
+<script src="/play/kit/orb-moment.js"></script>
+<script src="/play/kit/music.js" data-track="/play/music/guide.mp3" data-key="shortcuts-music" data-on="main" data-vol="0.13" data-into-frame defer></script>
+<script>
+  GameKit.init({ name: 'Shortcut Climb', edition: 'iPad basics', companion: { text: 'It follows up your Tristian Walker CE course and lunch and learn.' } });
+  window.BASICS = {
+    device: 'ipad',
+    title: 'Your iPad, *from the very start*',
+    lede: 'Turning it on and off, the top button, and the few moves you use every day. One small step at a time.',
+    calm: 'Nothing in these lessons can hurt your iPad. If a step doesn’t work, you can simply try it again, or tap “I’m stuck” for an easier way.',
+    stuckDefault: 'Take a slow breath and try it once more. If it still doesn’t go, skip to the next step. Nothing is broken.',
+    model: {
+      ask: 'Which iPad do you have? Lesson 1 shows you how to tell.',
+      short: 'Showing the steps for:',
+      options: [
+        { id: 'faceid', label: 'No Home button', sub: 'The screen fills the front. Its buttons are all on the edges.' },
+        { id: 'home', label: 'A round Home button', sub: 'There’s a round button on the front, below the screen.' }
+      ]
+    },
+    lessons: [
+      { key: 'which', icon: 'which', title: 'Which iPad do I have?', sub: 'One look at the front tells you', src: ['pad-buttons', 'pad-gestures'],
+        why: 'A few steps are a little different on each kind of iPad, so let’s find out which one is yours.',
+        steps: [
+          { say: 'Hold your iPad upright, with the screen facing you. Look at the front, just below the screen.', art: { s: 'lock' },
+            stuck: 'If the screen is dark, that’s fine. You’re only looking at the shape of the front, so you don’t need it switched on.' },
+          { say: 'Is there a round button below the screen? Then your iPad has a Home button. If the screen fills the front with no round button, your iPad has none.', pick: true, art: { s: 'lock' },
+            stuck: 'If you still can’t tell, choose “No Home button” for now. You can change your answer at any time.' },
+          { say: 'Now find the *top button*. It sits on the top edge, toward the right corner, and it does most of the work in these lessons.', art: { s: 'lock', hl: ['top'], label: 'Top button' },
+            orb: { v: 'spotlight', on: 'top', t: 'Every iPad has this top button, so you’ll use it a lot.' },
+            stuck: 'Turn the iPad so the camera at the top of the screen is at the top. The top button is on that edge.' }
+        ] },
+
+      { key: 'prop-it-up', icon: 'rotate', title: 'Prop it up beside your phone', sub: 'Your guide in one hand, your phone in the other', src: ['pad-rotate'],
+        why: 'An iPad makes a great guidebook. Stand it up where you can see it, and keep your phone in your other hand to follow along.',
+        steps: [
+          { say: 'Stand your iPad up against something steady, or lay it flat on a table where you can see it easily. Keep your phone in your other hand.', art: { s: 'home' },
+            stuck: 'A case that folds into a stand works well. A stack of books behind it works just as well.' },
+          { say: 'If you turn the iPad sideways and the screen doesn’t turn with it, open *Control Center* by swiping down from the top-right corner.', art: { s: 'cc', g: 'swipedown' },
+            stuck: 'Start your finger on the far right of the very top edge, above the battery picture, and slide down.' },
+          { say: 'Tap the *Rotation Lock* button so it’s off. Then close Control Center and turn your iPad sideways.', art: { s: 'cc', hl: ['rotlock'], label: 'Rotation Lock' },
+            orb: { v: 'spotlight', on: 'rotlock', t: 'When Rotation Lock is on, the screen stays put even when you turn the iPad.' },
+            stuck: 'Some apps only stand one way. Try turning it in Safari or Messages, which both work sideways. If you don’t see the Rotation Lock button, your iPad may have a side switch instead; look in Settings, then General, under Use Side Switch To.' }
+        ] },
+
+      { key: 'turn-on', icon: 'power', title: 'Turn it on', sub: 'Hold the top button', src: ['pad-onoff'],
+        why: 'If the screen stays dark when you press a button, your iPad may be switched off. Here’s how to wake it all the way up.',
+        steps: [
+          { say: 'Press and hold the *top button* until you see the Apple logo. Then you can let go.', art: { s: 'logo', hl: ['top'], label: 'Top button' },
+            orb: { v: 'spotlight', on: 'top', t: 'Hold this one button, and wait for the Apple logo.' },
+            stuck: 'If nothing shows up, the battery may be empty. Plug in the charger, wait 10 minutes, and try again.' },
+          { say: 'Give it a minute to start up. When the time and date appear, it’s ready.', art: { s: 'lock' },
+            stuck: 'Starting up can take a little while. Leave it alone for a minute, because it’s working even when nothing seems to happen.' }
+        ] },
+
+      { key: 'turn-off', icon: 'off', title: 'Turn it off', sub: 'Hold, then slide', src: ['pad-onoff'],
+        why: 'You rarely need to turn an iPad off, but it’s good to know how, and it’s the first half of a restart.',
+        steps: [
+          { only: 'faceid', say: 'Press and hold the *top button* and either *volume button* at the same time, until the power off slider appears.', art: { s: 'lock', hl: ['top', 'volup'], label: 'Top button', label2: 'Volume button' },
+            stuck: 'The volume buttons are on the edge near the top button. Press one of them and the top button together, and keep holding for a few seconds.' },
+          { only: 'home', say: 'Press and hold the *top button* until the power off slider appears.', art: { s: 'lock', hl: ['top'], label: 'Top button' },
+            stuck: 'Keep holding a little longer. The slider comes up after a few seconds.' },
+          { say: 'Slide the *power off* slider all the way across with one finger. The screen goes dark, and your iPad is off.', art: { s: 'slider', hl: ['slider'], g: 'drag' },
+            stuck: 'Put your finger on the round button at the left end of the slider, then drag it slowly to the right without lifting your finger.' }
+        ],
+        note: 'There’s another way too. Open Settings, tap General, then tap Shut Down.' },
+
+      { key: 'restart', icon: 'restart', title: 'Restart it when it acts up', sub: 'Off, wait, then on', src: ['pad-restart'],
+        why: 'When your iPad isn’t working the way it should, turning it off and back on is the first thing to try.',
+        steps: [
+          { say: 'Turn it off the way you just learned, and slide the power off slider.', art: { s: 'slider', hl: ['slider'], g: 'drag' },
+            stuck: 'If the slider won’t come up, go back to the lesson called Turn it off and try it again slowly.' },
+          { say: 'Wait about 30 seconds, so it has time to turn all the way off.', art: { s: 'off' }, stuck: 'Counting slowly to 30 works fine.' },
+          { say: 'Press and hold the *top button* until the Apple logo appears. Your iPad starts up fresh.', art: { s: 'logo', hl: ['top'], label: 'Top button' },
+            stuck: 'If the screen stays dark, plug it in to charge for a while, then try again.' }
+        ] },
+
+      { key: 'wake-unlock', icon: 'unlock', title: 'Wake it, unlock it, and lock it', sub: 'The top button again', src: ['pad-wake'],
+        why: 'Your iPad darkens its screen to save the battery. It’s still on, just resting.',
+        steps: [
+          { say: 'To wake your iPad, press the *top button* once. On many iPads you can also tap the screen.', art: { s: 'lock', hl: ['top'], label: 'Press once' },
+            stuck: 'Press quickly and let go. A long hold does something else, like starting Siri.' },
+          { say: { faceid: 'To unlock it, look at the screen if it has Face ID, then swipe up from the bottom edge. If it asks for your passcode, type it in.', home: 'To unlock it, press the *Home button*, then type your passcode. If you set up Touch ID, rest that finger on the Home button instead.' },
+            art: { faceid: { s: 'lock', hl: ['homebar'], g: 'swipeup', label: 'Swipe up' }, home: { s: 'passcode', hl: ['homebtn'], label: 'Home button' } },
+            stuck: 'If you’ve forgotten your passcode, stop here and call someone who can help, rather than guessing.' },
+          { say: 'To lock it, press the top button once. If you leave it alone for a while, it locks by itself.', art: { s: 'off', hl: ['top'] },
+            stuck: 'A dark screen is normal. Your iPad hasn’t turned off, it’s only resting.' }
+        ] },
+
+      { key: 'home-dock', icon: 'home', title: 'Go home, and use the Dock', sub: 'Your apps, always close by', src: ['pad-gestures', 'pad-switch'],
+        why: 'The Home Screen is where your apps live, and the Dock is the row of favorites along the bottom.',
+        steps: [
+          { say: { faceid: 'From any app, swipe up from the bottom edge of the screen. You’re back on the Home Screen.', home: 'From any app, press the *Home button* once. You’re back on the Home Screen.' },
+            art: { faceid: { s: 'app', hl: ['homebar'], g: 'swipeup', label: 'Swipe up' }, home: { s: 'app', hl: ['homebtn'], label: 'Home button' } },
+            stuck: 'Whenever you feel lost, going home is a safe place to start again.' },
+          { say: 'Tap an app’s picture once to open it.', art: { s: 'home', hl: ['apps'] }, stuck: 'A light, quick tap works best.' },
+          { say: 'Inside an app, swipe up just a little from the bottom edge, and the *Dock* slides up. Tap an app in the Dock to open it.', art: { s: 'dock', hl: ['dock'], g: 'swipeupshort', label: 'The Dock' },
+            orb: { v: 'spotlight', on: 'dock', t: 'Your favorite apps sit in this row, ready from anywhere.' },
+            stuck: 'Swipe up slowly and stop as soon as the row of apps appears. Going further takes you home, which is fine too.' }
+        ] },
+
+      { key: 'close-app', icon: 'apps', title: 'Close an app that’s stuck', sub: 'Swipe up, then swipe it away', src: ['pad-quit', 'pad-switch'],
+        why: 'If an app stops answering, closing it and opening it again usually helps.',
+        steps: [
+          { say: 'Swipe up from the bottom edge of the screen and pause in the middle. You’ll see your open apps.', art: { s: 'switcher', hl: ['homebar'], g: 'swipeupshort' },
+            stuck: 'Slide up slowly and hold your finger still for a moment in the middle before you lift it.' },
+          { say: 'Swipe up on the app to close it. Then tap it on the Home Screen or in the Dock to open it fresh.', art: { s: 'switcher', hl: ['card'], g: 'swipecard' },
+            stuck: 'If it still doesn’t work after opening it again, restart your iPad.' }
+        ] },
+
+      { key: 'keyboard', icon: 'keyboard', title: 'The keyboard on the screen', sub: 'How it appears and how to hide it', src: ['pad-kb'],
+        why: 'The iPad shows a keyboard on the screen whenever there’s something to type.',
+        steps: [
+          { say: 'Tap a place where you can type, like a search box or a message. The keyboard opens on its own.', art: { s: 'keyboard', hl: ['kb'] },
+            stuck: 'Tap right inside the box where the words go.' },
+          { say: 'When you’re done typing, tap the *Hide Keyboard* key to put it away.', art: { s: 'keyboard', hl: ['hidekb'], label: 'Hide Keyboard' },
+            orb: { v: 'spotlight', on: 'hidekb', t: 'This key folds the keyboard away so you can see the whole screen again.' },
+            stuck: 'Nothing you typed is lost when the keyboard hides. If you can’t find the key, leave the keyboard open for now; it does no harm.' }
+        ],
+        note: 'Typing is roomier with the iPad turned sideways, because the keyboard gets bigger.' },
+
+      { key: 'charge', icon: 'battery', title: 'Charge it and check the battery', sub: 'The cable and the battery picture', src: ['pad-charge'],
+        why: 'Here’s how to charge your iPad and see how full the battery is.',
+        steps: [
+          { say: 'Plug the charging cable into your iPad, and plug the other end into a power adapter in the wall.', art: { s: 'charging', cable: true, hl: ['cable'], label: 'Charging cable' },
+            stuck: 'Check that both ends are pushed in all the way. Do it gently, without forcing them.' },
+          { say: 'The battery picture in the top-right corner shows how full it is. A small *charging* symbol on it means power is going in.', art: { s: 'charging', cable: true, hl: ['battery'], label: 'Battery' },
+            stuck: 'If the battery was very low, the screen may stay dark for up to 2 minutes after you plug it in. That’s normal, so give it time.' }
+        ] },
+
+      { key: 'control-center', icon: 'controls', title: 'Wi-Fi, brightness and volume', sub: 'Control Center', src: ['pad-cc', 'pad-bright', 'pad-buttons'],
+        why: 'Control Center holds the switches you reach for most.',
+        steps: [
+          { say: 'Swipe down from the *top-right corner* of the screen. Control Center opens.', art: { s: 'cc', g: 'swipedown' },
+            stuck: 'Start your finger on the far right of the very top edge, above the battery picture, and slide down.' },
+          { say: 'Drag the *brightness* slider up to make the screen brighter, or down to make it dimmer.', art: { s: 'cc', hl: ['brightness'], label: 'Brightness' },
+            orb: { v: 'spotlight', on: 'brightness', t: 'This tall slider with the little sun is the brightness.' },
+            stuck: 'Put one finger on the slider and slide it slowly up or down without lifting.' },
+          { say: 'Tap the *Wi-Fi* button to disconnect from Wi-Fi, and tap it again to reconnect.', art: { s: 'cc', hl: ['wifi'], label: 'Wi-Fi' },
+            stuck: 'Tap it once and wait a moment. Tap it again if you change your mind.' },
+          { say: 'The *volume buttons* on the edge make sounds louder and softer. On many iPads, the one closest to the top button turns it up.', art: { s: 'home', hl: ['volup', 'voldown'], label: 'Volume' },
+            stuck: 'Press one and listen, then press the other. You’ll soon know which is which.' }
+        ] },
+
+      { key: 'bigger-words', icon: 'text', title: 'Make the words bigger', sub: 'One slider in Settings', src: ['font'],
+        why: 'If the words are hard to read, you can make them bigger in Mail, Notes and many other apps.',
+        steps: [
+          { say: 'Open *Settings*, then tap *Display & Brightness*.', art: { s: 'settings', hl: ['display'], label: 'Display & Brightness' },
+            stuck: 'Settings is one of the apps on your Home Screen, with its name written under its picture.' },
+          { say: 'Tap *Text Size*, then drag the slider to the right. The words grow as you go.', art: { s: 'textsize', hl: ['textslider'], label: 'Drag right' },
+            orb: { v: 'annotate', on: 'textslider', t: 'Slide right for bigger words and left for smaller ones.' },
+            stuck: 'If the words get so big that buttons are hard to tap, slide back to the left a little.' }
+        ],
+        note: 'Want them even bigger? Open Settings, tap Accessibility, then Display & Text Size, then *Larger Text*.' },
+
+      { key: 'frozen', icon: 'frozen', title: 'When the screen freezes', sub: 'A firm restart', src: ['pad-frozen'],
+        why: 'If the screen won’t respond to anything, Apple’s answer is a firm restart, called a force restart.',
+        steps: [
+          { only: 'faceid', say: 'Press and quickly let go of the *volume button closest to the top button*. Then press and quickly let go of the other volume button.', art: { s: 'app', hl: ['volup', 'voldown'], label: 'Nearest the top', label2: 'The other one' },
+            orb: { v: 'annotate', on: 'volup', t: 'Two quick taps, the near one and then the far one, without holding either.' },
+            stuck: 'These are quick taps, one after the other. It’s fine to try the whole thing again from the start.' },
+          { only: 'faceid', say: 'Now press and hold the *top button* until you see the Apple logo.', art: { s: 'logo', hl: ['top'], label: 'Hold' },
+            stuck: 'Keep holding even when the screen goes dark. If it still won’t start, charge it for up to an hour and try again.' },
+          { only: 'home', say: 'Press and hold both the *Home button* and the *top button* together, until you see the Apple logo.', art: { s: 'logo', hl: ['homebtn', 'top'], label: 'Home button', label2: 'Top button' },
+            orb: { v: 'spotlight', on: 'homebtn', t: 'Hold this one and the top button at the same time.' },
+            stuck: 'Keep holding both, even when the screen goes dark. If it still won’t start, charge it for up to an hour and try again.' }
+        ],
+        note: 'On iPad mini, the volume buttons are at the top left, so the same steps start there.' }
+    ],
+    help: {
+      lede: 'Some things are better with a person to ask. Ask for help when:',
+      when: [
+        'The screen stays dark even after charging for an hour.',
+        'It asks for a passcode or a password you don’t know.',
+        'A message you didn’t expect asks you to pay, or to call a number.',
+        'You’ve tried a lesson twice and it still won’t go.'
+      ],
+      person: 'A person is always glad to help, so please don’t wait. Email help@tristianwalker.com from any phone or computer. Say which device you have and what you see on the screen.',
+      src: ['pad-frozen']
+    },
+    next: { title: 'Ready for the next climb?', text: 'With your iPad propped up, the iPhone and Android guidebooks walk you through phone shortcuts one move at a time.', href: '/play/#phone', button: 'Choose a phone guidebook' }
+  };
+</script>
+<script src="/play/basics/basics.js"></script>
+<script src="/play/kit/install.js" data-sw="/play/sw.js" data-scope="/play/" data-name="Shortcut Climb" data-icon="/play/apple-touch-icon.png?v=tw3" data-mount="main" data-where="afterbegin" data-flush defer></script>
+</body>
+</html>

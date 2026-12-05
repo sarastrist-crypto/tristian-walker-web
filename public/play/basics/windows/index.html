@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="/play/mark.svg?v=tw3">
+<link rel="apple-touch-icon" href="/play/apple-touch-icon.png?v=tw3">
+<meta name="theme-color" content="#F7F0E4">
+<link rel="manifest" href="/play/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Shortcuts">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windows Computer Basics</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tristian Walker">
+<meta property="og:title" content="Windows Computer Basics">
+<meta property="og:description" content="A calm first guide to a Windows computer from Tristian Walker: turning it on, signing in, sleep, shut down and restart, the mouse and touchpad, the Start button, windows, Wi-Fi and volume, bigger text, and opening a link from an email.">
+<meta property="og:url" content="https://tristianwalker.com/play/basics/windows/">
+<meta property="og:image" content="https://tristianwalker.com/kit/text-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two women laughing together on a porch swing over a phone, with the Starter Kit mark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tristianwalker.com/kit/text-card.jpg">
+<meta name="description" content="A calm first guide to a Windows computer from Tristian Walker: turning it on, signing in, sleep, shut down and restart, the mouse and touchpad, the Start button, windows, Wi-Fi and volume, bigger text, and opening a link from an email.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/play/kit/frame.css">
+<link rel="stylesheet" href="/play/game.css">
+<link rel="stylesheet" href="/play/fun.css">
+<link rel="stylesheet" href="/play/phone/guide.css">
+<link rel="stylesheet" href="/play/kit/orb-moment.css">
+<link rel="stylesheet" href="/play/basics/basics.css">
+<link rel="stylesheet" href="/play/tw-theme.css">
+<script src="/play/tw-compat.js" defer></script>
+</head>
+<body>
+<main>
+  <div id="bx-app" aria-live="polite"><noscript><p class="lede">This guide needs JavaScript turned on to show its drawings.</p></noscript></div>
+</main>
+<script src="/play/fun.js"></script>
+<script src="/play/kit/frame.js"></script>
+<script src="/play/kit/orb-moment.js"></script>
+<script src="/play/kit/music.js" data-track="/play/music/guide.mp3" data-key="shortcuts-music" data-on="main" data-vol="0.13" data-into-frame defer></script>
+<script>
+  GameKit.init({ name: 'Shortcut Climb', edition: 'Windows basics', companion: { text: 'It follows up your Tristian Walker CE course and lunch and learn.' } });
+  window.BASICS = {
+    device: 'windows',
+    title: 'Your Windows computer, *from the very start*',
+    lede: 'Turning it on, signing in, the mouse, and the few moves you use every day. These steps fit Windows 11 and Windows 10, and we point out where the two differ.',
+    calm: 'Nothing in these lessons can hurt your computer. The one step that can lose unsaved work, holding the power button down, is marked as a last resort. If a step doesn’t work, you can simply try it again, or select “I’m stuck” for an easier way.',
+    stuckDefault: 'Take a slow breath and try it once more. If it still doesn’t go, skip to the next step. Nothing is broken.',
+    lessons: [
+      { key: 'turn-on', icon: 'power', title: 'Turn it on', sub: 'One press of the power button', src: ['win-surface', 'win-power'],
+        why: 'Every computer has a power button, and one short press starts it.',
+        steps: [
+          { say: 'Find the *power button* on your computer, then press it once and let go.', art: { s: 'off', hl: ['powerkey'], label: 'Power button' },
+            orb: { v: 'spotlight', on: 'powerkey', t: 'One short press is all it takes to start it.' },
+            stuck: 'Every computer puts it in a slightly different place. The guide that came with your computer, or a person helping you, can point to it.' },
+          { say: 'Give it a minute to start up. When the sign-in screen appears, it’s ready.', art: { s: 'signin' },
+            stuck: 'If it’s a laptop and nothing happens, plug in its charger, wait a few minutes, and press the power button again.' }
+        ] },
+
+      { key: 'sign-in', icon: 'signin', title: 'Sign in', sub: 'Your PIN or your password', src: ['win-pin', 'win-signin'],
+        why: 'Signing in keeps your computer private. Most people use a short PIN.',
+        steps: [
+          { say: 'Type your *PIN* in the box under your name. That’s the short number you chose when you set up the computer.', art: { s: 'signin', hl: ['pin'], label: 'PIN' },
+            stuck: 'Your PIN is different from your Microsoft account password. Check that you’re typing numbers, and that the right name is showing.' },
+          { say: 'If you’ve forgotten your PIN, select *I forgot my PIN* under the box, and follow the steps it shows you.', art: { s: 'signin', hl: ['forgot'], label: 'I forgot my PIN' },
+            stuck: 'If that link isn’t there, sign in with your password instead. If you don’t know either one, stop here and call someone who can help.' }
+        ],
+        note: 'Some computers let you sign in with your face or a fingerprint instead. This is called Windows Hello.' },
+
+      { key: 'mouse', icon: 'mouse', title: 'The mouse: click, double-click and scroll', sub: 'The left button, the right button, the wheel', src: ['win-mouse', 'win-touch'],
+        why: 'The mouse moves the little arrow on the screen, called the pointer. Its buttons do the rest.',
+        steps: [
+          { say: 'Slide the mouse on the table, and the pointer moves with it. To *click*, press the *left button* once and let go. That selects or opens what’s under the pointer.', art: { d: 'mouse', hl: ['lbtn'], label: 'Left button' },
+            orb: { v: 'spotlight', on: 'lbtn', t: 'This is the main button, the one you’ll press most.' },
+            stuck: 'Keep the mouse flat on the table and rest your hand on it. Press with your pointing finger, gently, without moving the mouse.' },
+          { say: 'To *double-click*, press the left button twice, quickly. Many things open this way.', art: { d: 'mouse', hl: ['lbtn'], label: 'Click twice' },
+            stuck: 'If it’s hard to click fast enough, Windows has a setting for how quick the two clicks must be, in the mouse settings.' },
+          { say: 'To *right-click*, press the right button once. A short list of extra choices appears.', art: { d: 'mouse', hl: ['rbtn'], label: 'Right button' },
+            stuck: 'If a list pops up that you didn’t want, click on an empty part of the screen.' },
+          { say: 'Roll the *wheel* between the buttons to scroll a page up and down.', art: { d: 'mouse', hl: ['wheel'], label: 'Wheel' },
+            stuck: 'Roll it gently with one finger, the way you’d turn a small dial.' }
+        ] },
+
+      { key: 'touchpad', icon: 'mouse', title: 'The touchpad on a laptop', sub: 'Tap, two-finger tap, two-finger slide', src: ['win-touch'],
+        why: 'A laptop has a flat touchpad below the keyboard that works like a mouse.',
+        steps: [
+          { say: 'Slide one finger on the *touchpad* to move the pointer. Tap the touchpad once to select something.', art: { s: 'window', hl: ['touchpad'], label: 'Touchpad' },
+            orb: { v: 'spotlight', on: 'touchpad', t: 'This flat pad does the mouse’s job on a laptop.' },
+            stuck: 'Use a light touch with one finger.' },
+          { say: 'Tap with two fingers at once, or press the lower-right corner, for the extra choices a right-click gives you.', art: { s: 'window', hl: ['touchpad'], label: 'Two fingers' },
+            stuck: 'Put two fingers side by side and tap them down together, lightly.' },
+          { say: 'Place two fingers on the touchpad and slide them up or down to scroll.', art: { s: 'browser', hl: ['touchpad'], label: 'Slide two fingers' },
+            stuck: 'Keep both fingers touching the pad and move them together, slowly.' }
+        ] },
+
+      { key: 'sleep-off', icon: 'off', title: 'Sleep, shut down and restart', sub: 'From the Start button', src: ['win-power', 'win-restart'],
+        why: 'Sleep is a short rest that brings you right back to where you were. Shut down turns it off. Restart turns it off and on again.',
+        steps: [
+          { say: 'Select the *Start* button on the taskbar at the bottom of the screen.', art: { s: 'desktop', hl: ['start'], label: 'Start' },
+            orb: { v: 'spotlight', on: 'start', t: 'The Start button has the Windows logo, four little squares.' },
+            stuck: 'In Windows 11 the Start button sits in the middle of the taskbar. Some computers line it up on the left instead.' },
+          { say: 'Select the *Power* button in the Start menu.', art: { s: 'start', hl: ['powerbtn'], label: 'Power' },
+            stuck: 'If you open the wrong thing, select Start again to close the menu, and try once more.' },
+          { say: 'Select *Shut down* to turn the computer off, or *Restart* to turn it off and back on.', art: { s: 'power', hl: ['m-shut', 'm-restart'], label: 'Shut down', label2: 'Restart' },
+            stuck: 'If you’re not sure, choose Restart. It’s the first thing to try when something isn’t working.' },
+          { say: 'For sleep, on many computers you can simply close the laptop lid or press the power button once. Press the power button again to wake it.', art: { s: 'off', hl: ['powerkey'], label: 'Power button' },
+            stuck: 'Sleep keeps your work just as you left it. On some computers, pressing a key or clicking the mouse wakes it too.' }
+        ] },
+
+      { key: 'start-taskbar', icon: 'start', title: 'The Start button and the taskbar', sub: 'Where your apps are', src: ['win-taskbar'],
+        why: 'The strip along the bottom of the screen is the taskbar. It holds the Start button, a search box, and your favorite apps.',
+        steps: [
+          { say: 'Select the *Start* button to see your apps. Your pinned apps come first, so they’re easy to find.', art: { s: 'start', hl: ['start'], label: 'Start' },
+            stuck: 'Select the Start button again to close the menu.' },
+          { say: 'To find anything, select the *search box* on the taskbar and type what you’re looking for, like Mail or Settings.', art: { s: 'desktop', hl: ['search'], label: 'Search' },
+            orb: { v: 'annotate', on: 'search', t: 'Type a word here and Windows finds apps, files and settings for you.' },
+            stuck: 'You don’t need to spell it perfectly. Type the first few letters and look at what comes up.' },
+          { say: 'The pictures on the taskbar are your apps. Click one to open it, or to bring it back to the front.', art: { s: 'window', hl: ['pinned'] },
+            stuck: 'A single click is enough on the taskbar. There’s no need to double-click.' }
+        ] },
+
+      { key: 'windows', icon: 'window', title: 'Make a window smaller, bigger, or close it', sub: 'Minimize, Maximize and Close', src: ['win-snap', 'win-keys'],
+        why: 'Each app opens in a window. Three small buttons along its top edge control it.',
+        steps: [
+          { say: 'The *Minimize* button tucks the window down into the taskbar. Click the app on the taskbar to bring it back.', art: { s: 'window', hl: ['min'], label: 'Minimize' },
+            stuck: 'Nothing is closed when you minimize. The window is waiting on the taskbar for you.' },
+          { say: 'The *Maximize* button makes the window fill the whole screen. Select it again to make it smaller.', art: { s: 'window', hl: ['max'], label: 'Maximize' },
+            orb: { v: 'annotate', on: 'max', t: 'A bigger window means bigger room to read.' },
+            stuck: 'On the keyboard, holding the Windows logo key and pressing the up arrow does the same thing.' },
+          { say: 'The *Close* button closes the window when you’re done with it.', art: { s: 'window', hl: ['close'], label: 'Close' },
+            stuck: 'If the app asks whether to save your work, choose Save if you want to keep it.' }
+        ] },
+
+      { key: 'wifi-volume', icon: 'wifi', title: 'Wi-Fi and volume', sub: 'The corner of the taskbar', src: ['win-wifi', 'win-taskbar'],
+        why: 'The network, sound and battery icons at the right end of the taskbar open Quick Settings.',
+        steps: [
+          { say: 'Select the network, sound or battery icons at the right end of the taskbar. Quick Settings opens.', art: { s: 'desktop', hl: ['qs'], label: 'Quick Settings' },
+            orb: { v: 'spotlight', on: 'qs', t: 'These little icons open the panel with Wi-Fi and volume.' },
+            stuck: 'They’re next to the clock, at the far right of the bottom strip.' },
+          { say: 'To join Wi-Fi, select *Manage Wi-Fi connections*, the arrow on the *Wi-Fi* button. Choose your network, select *Connect*, then type the password.', art: { s: 'qs', hl: ['wifi'], label: 'Wi-Fi' },
+            stuck: 'If you don’t know the Wi-Fi password, ask whoever set up the internet in your home.' },
+          { say: 'Drag the *volume* slider right for louder, and left for softer.', art: { s: 'qs', hl: ['vol'], label: 'Volume' },
+            stuck: 'If there’s still no sound, check that your speakers or headphones are plugged in.' }
+        ] },
+
+      { key: 'bigger-text', icon: 'text', title: 'Make the text bigger', sub: 'One slider in Settings', src: ['win-text'],
+        why: 'If the words are hard to read, Windows can make them bigger everywhere.',
+        steps: [
+          { say: { all: 'Select *Start*, then *Settings*, then *Accessibility*, then *Text size*. On Windows 10, it’s Ease of Access, then Display.' }, art: { s: 'start', hl: ['start'], label: 'Start' },
+            stuck: 'You can also type Text size into the search box on the taskbar.' },
+          { say: 'Drag the *Text size* slider to the right until the words are comfortable to read.', art: { s: 'textsize', hl: ['textslider'], label: 'Drag right' },
+            orb: { v: 'annotate', on: 'textslider', t: 'Slide right, and the sample words grow as you go.' },
+            stuck: 'If everything still looks small, choose a bigger Scale under Display, which makes pictures and apps bigger too.' }
+        ] },
+
+      { key: 'web-link', icon: 'link', title: 'Open the web and a link from an email', sub: 'Microsoft Edge', src: ['win-links', 'win-taskbar'],
+        why: 'Microsoft Edge is the web browser that comes with Windows.',
+        steps: [
+          { say: 'To open the web, type *Edge* into the search box on the taskbar, then select *Microsoft Edge*.', art: { s: 'desktop', hl: ['search'], label: 'Search' },
+            stuck: 'If Edge is pinned on your taskbar, you can click its picture there instead.' },
+          { say: 'In an email, a link usually shows as underlined words. Click it once to open the page.', art: { s: 'email', hl: ['link'], label: 'A link' },
+            orb: { v: 'spotlight', on: 'link', t: 'One click on underlined words like these opens the page.' },
+            stuck: 'Only open links in emails you expected, from people you know. When in doubt, ask first.' },
+          { say: 'In Outlook, the page opens in Microsoft Edge with your email beside it. When you’re done, select *Close* on the window.', art: { s: 'browser', hl: ['close'], label: 'Close' },
+            stuck: 'Closing the page doesn’t delete your email. It’s still in your inbox.' }
+        ] },
+
+      { key: 'frozen', icon: 'frozen', title: 'When the computer freezes', sub: 'Patience first, the power button last', src: ['win-restart', 'win-surface'],
+        why: 'Sometimes a computer stops answering. Most of the time, a little patience or a restart brings it back.',
+        steps: [
+          { say: 'First, wait a minute. Computers sometimes pause while they work on something.', art: { s: 'window' },
+            stuck: 'Moving the mouse gently is fine while you wait.' },
+          { say: 'If it’s answering again, restart it the gentle way: *Start*, then *Power*, then *Restart*.', art: { s: 'power', hl: ['m-restart'], label: 'Restart' },
+            stuck: 'Save any work you can before you restart.' },
+          { say: 'As a last resort, if nothing moves at all, press and hold the *power button*. Microsoft’s steps for its Surface computers say to hold it for about 20 seconds, until it restarts and you see the Windows logo.', art: { s: 'off', hl: ['powerkey'], label: 'Hold' },
+            stuck: 'Many other computers work the same way. If yours doesn’t, call for help rather than trying anything stronger.' }
+        ] }
+    ],
+    help: {
+      lede: 'Some things are better with a person to ask. Ask for help when:',
+      when: [
+        'It won’t start, even after the charger has been plugged in for a while.',
+        'It asks for a PIN or a password you don’t know.',
+        'A message you didn’t expect asks you to pay, or to call a number.',
+        'You’ve tried a lesson twice and it still won’t go.'
+      ],
+      person: 'A person is always glad to help, so please don’t wait. Email help@tristianwalker.com from any phone or computer. Say which device you have and what you see on the screen.',
+      src: ['win-pin']
+    },
+    next: { title: 'Ready for the next climb?', text: 'When these feel easy, the Windows practice game teaches the keyboard shortcuts that make a computer, and AI, easier to use.', href: '/play/windows/', button: 'Go to the Windows game' }
+  };
+</script>
+<script src="/play/basics/basics.js"></script>
+<script src="/play/kit/install.js" data-sw="/play/sw.js" data-scope="/play/" data-name="Shortcut Climb" data-icon="/play/apple-touch-icon.png?v=tw3" data-mount="main" data-where="afterbegin" data-flush defer></script>
+</body>
+</html>

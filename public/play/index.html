@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+    <link rel="icon" type="image/svg+xml" href="/play/mark.svg?v=tw3">
+    <link rel="apple-touch-icon" href="/play/apple-touch-icon.png?v=tw3">
+    <meta name="theme-color" content="#F7F0E4">
+<link rel="manifest" href="/play/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Shortcuts">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shortcut Climb</title>
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Tristian Walker">
+<meta property="og:title" content="Shortcut Climb">
+<meta property="og:description" content="Gentle practice from Tristian Walker for the shortcuts that make AI easier to use. One path for your cell phone, one for your computer.">
+<meta property="og:url" content="https://tristianwalker.com/play/">
+<meta property="og:image" content="https://tristianwalker.com/kit/text-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two women laughing together on a porch swing over a phone, with the Starter Kit mark.">
+<meta property="og:video" content="https://tristianwalker.com/kit/text-card.mp4?v=1">
+<meta property="og:video:secure_url" content="https://tristianwalker.com/kit/text-card.mp4?v=1">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1200">
+<meta property="og:video:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tristianwalker.com/kit/text-card.jpg">
+<meta name="description" content="Gentle practice from Tristian Walker for the shortcuts that make AI easier to use. One path for your cell phone, one for your computer.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/play/kit/frame.css">
+<link rel="stylesheet" href="/play/game.css">
+<link rel="stylesheet" href="/play/fun.css">
+<style>
+  /* Tristian, November 25, 2026: the home page read "very meh... pretty mechanical", and the first thing a person
+     is asked is whether they are learning on a cell phone or on a computer. Two separate guides, never blended. */
+  .hello { position: relative; overflow: hidden; border-radius: 28px; padding: 30px 26px 0; margin-bottom: 22px; color: #FFFBF4;
+    background: radial-gradient(90% 80% at 100% 0%, rgba(255, 197, 61, .5), transparent 55%), radial-gradient(70% 70% at 0% 100%, rgba(211, 101, 68, .55), transparent 60%), linear-gradient(155deg, #2B211A 0%, #883820 58%, #BF4E2C 100%);
+    box-shadow: 0 18px 44px rgba(43, 33, 26, .28); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 12px; align-items: end; }
+  .hello::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, .16) 1.2px, transparent 1.4px); background-size: 22px 22px; opacity: .6; pointer-events: none; }
+  .hello > * { position: relative; }
+  .hello .eyebrow { color: #FFE7A8; }
+  .hello h1 { font-size: clamp(2.1em, 6.6vw, 3.1em); margin: 0 0 .25em; }
+  .hello h1 em { color: var(--sun); }
+  .hello .hello-say { font-size: 1.12em; margin: 0 0 18px; max-width: 26em; }
+  .grace { display: flex; align-items: center; gap: 14px; margin: 0 0 26px; padding: 12px 16px 12px 12px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .28); width: fit-content; max-width: 100%; }
+  .grace img { width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--sun); object-fit: cover; flex: none; }
+  .grace span { font-weight: 600; line-height: 1.35; }
+  .grace b { display: block; font-weight: 800; }
+  @media (max-width: 680px) { .hello { grid-template-columns: 1fr; padding-bottom: 4px; } .grace { width: auto; margin-bottom: 22px; } } /* on a phone the first question comes up sooner (Terra, round 1) */
+
+  .ask { border-width: 3px; }
+  .ask h2 { font-size: clamp(1.55em, 5vw, 2em); }
+  .step { font: 700 .74em "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 .4em; display: flex; align-items: center; gap: .6em; }
+  .step i { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--sun); color: #2B211A; font-style: normal; }
+  .doors { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; margin-top: 6px; }
+  .door { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; cursor: pointer; font: inherit; color: var(--ink); background: var(--card);
+    border: 3px solid var(--line); border-radius: 24px; padding: 20px 20px 22px; min-height: 60px; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; text-decoration: none; }
+  .door:hover { transform: translateY(-3px); border-color: var(--azure); box-shadow: 0 14px 30px rgba(43, 33, 26, .14); }
+  .door[aria-pressed="true"] { border-color: var(--azure); box-shadow: 0 0 0 6px rgba(192, 80, 45, .22); }
+  .door.suggest { border-color: var(--sun); }
+  .door .art { width: 100%; border-radius: 18px; background: linear-gradient(160deg, #F7F0E5, #F1E3CE); display: grid; place-items: center; padding: 14px 0 8px; margin-bottom: 8px; }
+  .door .art svg { width: 62%; max-width: 180px; height: auto; display: block; }
+  .door h3 { font-size: 1.5em; margin: 0; }
+  .door p { margin: 0; color: var(--ink-2); font-size: .95em; }
+  .door .go { margin-top: 10px; }
+  .door .tag { position: absolute; top: 14px; right: 14px; font-weight: 800; font-size: .78em; border-radius: 999px; padding: 4px 12px; background: var(--sun); color: #2B211A; }
+  .door .tag[hidden] { display: none; }
+  .door .tag.wide { position: static; display: block; align-self: stretch; margin: 0 0 12px; font-size: 1em; padding: 8px 14px; text-align: center; }
+  .door.small .art { padding: 10px 0 6px; } .door.small .art svg { width: 40%; max-width: 110px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .door .art { background: linear-gradient(160deg, #392E26, #2F261E); } }
+  :root[data-theme="dark"] .door .art { background: linear-gradient(160deg, #392E26, #2F261E); }
+  @media (max-width: 600px) { .doors { grid-template-columns: 1fr; } }
+  .next[hidden] { display: none; }
+  .next { scroll-margin-top: 90px; animation: rise .45s cubic-bezier(.2, .8, .2, 1) both; }
+  .learn { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .learn li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink-2); }
+  .learn li::before { content: ""; flex: none; width: 12px; height: 12px; margin-top: .45em; border-radius: 4px; background: var(--sun); }
+  .change { background: none; border: 0; color: var(--link); font: 700 .95em Manrope, sans-serif; text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0; margin-top: 8px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .door, .next { transition: none; animation: none; } }
+
+  /* Cleaner, warmer pass (Tristian, November 25, 2026: "it's dead"). Real photographs in place of flat
+     drawings, in full colour, made with Higgsfield; buttons that never break onto two lines. */
+  .hero-photo { margin: 0; align-self: stretch; position: relative; border-radius: 22px 22px 0 0; overflow: hidden; min-height: 260px; box-shadow: 0 -2px 0 rgba(255, 255, 255, .25) inset; }
+  .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 35%; animation: drift 28s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.1) translate(-2%, -1.5%); } }
+  .door .art.photo { padding: 0; overflow: hidden; aspect-ratio: 16 / 10; background: #F1E3CE; box-shadow: inset 0 0 0 1px rgba(43, 33, 26, .08); }
+  .door .art.photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .door:hover .art.photo img { transform: scale(1.05); }
+  .door { min-width: 0; }
+  /* Buttons wrap neatly inside themselves at any text size (Tristian, November 26, 2026: "Learn on my computer" ran past the button edges on a phone with large text). Never nowrap. */
+  .door .go { align-self: stretch; margin-top: 14px; padding: .55em .8em; min-height: 60px; height: auto; text-align: center; white-space: normal; text-wrap: balance; line-height: 1.2; font-size: 1.05em; overflow-wrap: anywhere; max-width: 100%; box-sizing: border-box; }
+  .door.small .art.photo { padding: 0; }
+  .door.small .art.photo img { aspect-ratio: 16 / 10; }
+  .door.small h3 { font-size: 1.4em; }
+  .door.small .go { margin-top: auto; }
+  .door.small p { margin-bottom: 14px; }
+  @media (max-width: 680px) {
+    .hello { padding: 0 22px 4px; }
+    .hero-photo { order: -1; margin: 0 -22px 18px; min-height: 0; aspect-ratio: 4 / 3; border-radius: 0;
+      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+    .hello .eyebrow { margin-top: -6px; }
+    .ask { padding-left: 16px; padding-right: 16px; }
+    .ask h2 { font-size: 1.45em; }
+    .door { padding: 14px 14px 18px; }
+    .door h3 { font-size: 1.35em; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-photo img, .door .art.photo img { animation: none; transition: none; } .door:hover, .door:hover .art.photo img { transform: none; } }
+  /* Start with the basics (November 27, 2026): a calm first door, under everything else, for a person who is nervous about the device itself. */
+  .basics-door { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; text-decoration: none; color: var(--ink); border: 3px solid var(--sun); transition: transform .15s ease, box-shadow .15s ease; }
+  .basics-door:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(43, 33, 26, .14); }
+  .basics-door .tile { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: radial-gradient(60% 60% at 85% 12%, rgba(255, 214, 107, .85), transparent 60%), linear-gradient(150deg, #9B4024, #BF4E2C 55%, #D36544); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -3px 0 rgba(43, 33, 26, .25), 0 6px 14px rgba(192, 80, 45, .35); }
+  .basics-door .tile svg { width: 42px; height: 42px; }
+  .basics-door .bd-txt { flex: 1 1 260px; min-width: 0; }
+  .basics-door b { display: block; font-size: 1.15em; line-height: 1.3; margin-bottom: 4px; }
+  .basics-door .bd-txt > span { color: var(--ink-2); }
+  .basics-door .bd-go { flex: 1 1 200px; max-width: 320px; white-space: normal; text-align: center; line-height: 1.2; }
+  @media (prefers-reduced-motion: reduce) { .basics-door { transition: none; } .basics-door:hover { transform: none; } }
+</style>
+<link rel="stylesheet" href="/play/tw-theme.css">
+<script src="/play/tw-compat.js" defer></script>
+</head>
+<body>
+<main>
+  <section class="hello">
+    <div>
+      <p class="eyebrow">Shortcut Climb, from Tristian Walker</p>
+      <h1>The little shortcuts that make AI <em>easy</em></h1>
+      <p class="hello-say">A few small moves save you a lot of typing and hunting. Learn them at your own pace. Nothing here can break.</p>
+      <div class="grace"><img src="/play/guides/grace.webp" alt="" width="58" height="58"><span><b>Hi, I'm Grace.</b>Tell me where you'd like to learn, and I'll take it from there.</span></div>
+    </div>
+    <figure class="hero-photo"><img src="/play/assets/photos/learning-at-home.webp" alt="A smiling woman at her kitchen table with a laptop and her phone" width="1100" height="829" fetchpriority="high"></figure>
+  </section>
+
+  <a class="card basics-door" href="/play/basics/" aria-labelledby="qb">
+    <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v8" stroke="#FFD36E" stroke-width="2.6" stroke-linecap="round"/><path d="M7.2 6.8a7 7 0 1 0 9.6 0" stroke="#FFFBF4" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></span>
+    <span class="bd-txt"><b id="qb">New to your phone, tablet or computer? Start with the basics.</b><span>Turning it on and off, the buttons, the screen and the mouse, one calm step at a time. For iPhone, iPad and Windows.</span></span>
+    <span class="gk-btn gold bd-go">Start with the basics</span>
+  </a>
+
+  <section class="card ask" aria-labelledby="q1">
+    <p class="step"><i>1</i>Step 1 of 2</p>
+    <h2 id="q1">Are you on a cell phone, or would you like to do this on your computer?</h2>
+    <p class="lede">Your phone and your computer work in different ways, so each one has its own guide.</p>
+    <div class="doors">
+      <button type="button" class="door" id="dPhone" data-door="phone" aria-pressed="false" aria-controls="nPhone">
+        <span class="tag" hidden>Looks like you're on one</span>
+        <span class="art photo"><img src="/play/assets/photos/on-the-phone.webp" alt="Hands holding a phone on the sofa" width="900" height="678" loading="lazy"></span>
+        <h3>On my cell phone</h3>
+        <p>iPhone or Android. Taking a picture of the screen, copying words, talking instead of typing, and asking AI for help.</p>
+        <span class="gk-btn gold go">Learn on my phone</span>
+      </button>
+      <button type="button" class="door" id="dComp" data-door="computer" aria-pressed="false" aria-controls="nComp">
+        <span class="tag" hidden>Looks like you're on one</span>
+        <span class="art photo"><img src="/play/assets/photos/at-the-computer.webp" alt="Hands on a laptop keyboard at a desk" width="900" height="678" loading="lazy"></span>
+        <h3>On my computer</h3>
+        <p>Windows or Mac. Keyboard shortcuts, one key at a time, in a practice game that climbs as you learn.</p>
+        <span class="gk-btn gold go">Learn on my computer</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="card ask next" id="nPhone" hidden aria-labelledby="q2p">
+    <p class="step"><i>2</i>Step 2 of 2</p>
+    <h2 id="q2p" tabindex="-1">Which phone do you have?</h2>
+    <p class="lede">Not sure? An iPhone has an Apple logo on the back. Most other phones, like Samsung or Google Pixel, are Android.</p>
+    <p class="lede tablet-tip" hidden><b>On an iPad or tablet?</b> Choose the phone you have. Prop the tablet up, keep your phone in your other hand, and follow along.</p>
+    <div class="doors">
+      <a class="door small" id="pIos" href="/play/phone/iphone/"><span class="tag" hidden>Looks like yours</span><span class="art photo"><img src="/play/assets/photos/iphone-in-hand.webp" alt="Hands holding an iPhone" width="900" height="678" loading="lazy"></span><h3>iPhone</h3><p>Made by Apple.</p><span class="gk-btn gold go">iPhone guide</span></a>
+      <a class="door small" id="pDroid" href="/play/phone/android/"><span class="tag" hidden>Looks like yours</span><span class="art photo"><img src="/play/assets/photos/android-in-hand.webp" alt="Hands holding an Android phone" width="900" height="678" loading="lazy"></span><h3>Android</h3><p>Samsung, Google Pixel, Motorola and most other phones.</p><span class="gk-btn gold go">Android guide</span></a>
+    </div>
+    <ul class="learn">
+      <li>Take a picture of your screen, to show someone what you see</li>
+      <li>Copy words, even words in a photo, and paste them anywhere</li>
+      <li>Talk instead of type, and make the words bigger</li>
+      <li>Hand a question to an AI helper in a couple of taps</li>
+    </ul>
+    <button type="button" class="change" data-door="reset">I'd rather learn on a different device</button>
+  </section>
+
+  <section class="card ask next" id="nComp" hidden aria-labelledby="q2c">
+    <p class="step"><i>2</i>Step 2 of 2</p>
+    <h2 id="q2c" tabindex="-1">Which computer do you use?</h2>
+    <p class="lede">The keys are a little different on each. A Mac keyboard has a key marked Command or &#8984;. A Windows keyboard has Ctrl.</p>
+    <div class="doors">
+      <a class="door small" id="pWin" href="/play/windows/"><span class="tag" hidden>Looks like yours</span><span class="art photo"><img src="/play/assets/photos/windows-laptop.webp" alt="A man smiling as he types on a Windows laptop" width="900" height="678" loading="lazy"></span><h3>Windows</h3><p>Dell, HP, Lenovo, Microsoft Surface and most other computers.</p><span class="gk-btn gold go">Play on Windows</span></a>
+      <a class="door small" id="pMac" href="/play/mac/"><span class="tag" hidden>Looks like yours</span><span class="art photo"><img src="/play/assets/photos/mac-laptop.webp" alt="A woman smiling at her Mac laptop" width="900" height="678" loading="lazy"></span><h3>Mac</h3><p>Apple MacBook, iMac and Mac mini.</p><span class="gk-btn gold go">Play on Mac</span></a>
+    </div>
+    <ul class="learn">
+      <li>Copy, paste and undo, the three that do the most work</li>
+      <li>Find a word, switch windows, put two side by side</li>
+      <li>Take a picture of part of the screen and paste it into an AI chat</li>
+      <li>Five levels, no clock, and you climb right back after a hard round</li>
+    </ul>
+    <button type="button" class="change" data-door="reset">I'd rather learn on a different device</button>
+  </section>
+</main>
+<script src="/play/kit/frame.js"></script>
+<script src="/play/kit/music.js" data-track="/play/music/guide.mp3" data-key="shortcuts-music" data-on="main" data-vol="0.13" data-into-frame defer></script>
+<script>
+  GameKit.init({ name: 'Shortcut Climb', companion: { text: 'It follows up your Tristian Walker CE course and lunch and learn.' } });
+  (function () {
+    var ua = navigator.userAgent || '', plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
+    var ios = /iPhone|iPod/.test(ua), droid = /Android/.test(ua) && /Mobile/.test(ua), phone = ios || droid || (navigator.userAgentData && navigator.userAgentData.mobile);
+    // An iPad reports itself as a Mac, so tell them apart by the touch screen. A tablet is
+    // the reference beside the phone (Tristian, November 25, 2026), so it points at the phone guides.
+    var tablet = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 0) || (/Android/.test(ua) && !/Mobile/.test(ua));
+    function tag(id, text) { var el = document.getElementById(id); if (!el) return; el.classList.add('suggest'); var t = el.querySelector('.tag'); t.hidden = false; if (text) t.textContent = text; }
+    if (tablet) { tag('dPhone', 'Great on a tablet, beside your phone'); document.querySelector('#dPhone .tag').classList.add('wide'); document.querySelectorAll('.tablet-tip').forEach(function (p) { p.hidden = false; }); }
+    else tag(phone ? 'dPhone' : 'dComp');
+    if (ios) tag('pIos'); else if (droid) tag('pDroid');
+    else if (!tablet && /mac/.test(plat)) tag('pMac'); else if (!tablet && /win/.test(plat)) tag('pWin');
+    var doors = document.querySelectorAll('.door[data-door]'), RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(which, focus) {
+      var map = { phone: 'nPhone', computer: 'nComp' };
+      doors.forEach(function (d) { d.setAttribute('aria-pressed', String(d.getAttribute('data-door') === which)); });
+      Object.keys(map).forEach(function (k) { document.getElementById(map[k]).hidden = k !== which; });
+      if (!which) { try { history.replaceState(null, '', location.pathname); } catch (e) {} return; }
+      try { history.replaceState(null, '', '#' + which); } catch (e) {}
+      if (focus) { var sec = document.getElementById(map[which]); sec.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); sec.querySelector('h2').focus({ preventScroll: true }); }
+    }
+    doors.forEach(function (d) { d.addEventListener('click', function () { show(d.getAttribute('data-door'), true); }); });
+    document.querySelectorAll('.change').forEach(function (b) { b.addEventListener('click', function () { show(null); document.getElementById('q1').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); document.getElementById('dPhone').focus({ preventScroll: true }); }); });
+    var h = location.hash.slice(1); if (h === 'phone' || h === 'computer') { show(h, false); setTimeout(function () { var sec = document.getElementById(h === 'phone' ? 'nPhone' : 'nComp'); sec.scrollIntoView({ block: 'start' }); sec.querySelector('h2').focus({ preventScroll: true }); }, 60); } // arriving from a guidebook's back link lands on Step 2
+  })();
+</script>
+<script src="/play/kit/install.js" data-sw="/play/sw.js" data-scope="/play/" data-name="Shortcut Climb" data-icon="/play/apple-touch-icon.png?v=tw3" data-mount="main > .hello" data-where="afterend" data-flush defer></script>
+</body>
+</html>

@@ -1,0 +1,1664 @@
+{
+ "version": 1,
+ "os": "windows",
+ "title": "Shortcut Climb",
+ "edition": "Windows",
+ "levels": [
+  {
+   "n": 1,
+   "name": "The Big Three",
+   "blurb": "Copy, paste and undo. The three you will use every single day."
+  },
+  {
+   "n": 2,
+   "name": "Tidy Up",
+   "blurb": "Cut, select all, and redo. Move words around without fear."
+  },
+  {
+   "n": 3,
+   "name": "Find Your Way",
+   "blurb": "Find a word, hop between windows, and search your whole computer."
+  },
+  {
+   "n": 4,
+   "name": "Two Windows",
+   "blurb": "Put two things side by side, and take a picture of your screen."
+  },
+  {
+   "n": 5,
+   "name": "Working with AI",
+   "blurb": "Put it all together: get your words and pictures into an AI helper."
+  }
+ ],
+ "ring": [
+  "copy",
+  "paste",
+  "undo",
+  "cut",
+  "selectall",
+  "redo",
+  "find",
+  "switch",
+  "search",
+  "snap",
+  "desktop",
+  "shot"
+ ],
+ "power": [
+  "plain",
+  "voice",
+  "bigger",
+  "lock",
+  "unfreeze"
+ ],
+ "powerTier": {
+  "n": 6,
+  "name": "Power User",
+  "blurb": "Five moves for after the key ring is full: paste plain text, talk instead of type, make it bigger, lock up, and unfreeze a stuck app."
+ },
+ "shortcuts": {
+  "copy": {
+   "name": "Copy",
+   "keys": [
+    "Ctrl",
+    "C"
+   ],
+   "what": "Makes a copy of what is highlighted and holds it, ready to paste.",
+   "os": false,
+   "label": "Ctrl + C"
+  },
+  "paste": {
+   "name": "Paste",
+   "keys": [
+    "Ctrl",
+    "V"
+   ],
+   "what": "Drops in whatever you copied, right where your cursor is.",
+   "os": false,
+   "label": "Ctrl + V"
+  },
+  "undo": {
+   "name": "Undo",
+   "keys": [
+    "Ctrl",
+    "Z"
+   ],
+   "what": "Takes back your last step. Press again to go back further.",
+   "os": false,
+   "label": "Ctrl + Z"
+  },
+  "cut": {
+   "name": "Cut",
+   "keys": [
+    "Ctrl",
+    "X"
+   ],
+   "what": "Lifts out what is highlighted so you can paste it somewhere else.",
+   "os": false,
+   "label": "Ctrl + X"
+  },
+  "selectall": {
+   "name": "Select all",
+   "keys": [
+    "Ctrl",
+    "A"
+   ],
+   "what": "Highlights everything in the window, top to bottom.",
+   "os": false,
+   "label": "Ctrl + A"
+  },
+  "redo": {
+   "name": "Redo",
+   "keys": [
+    "Ctrl",
+    "Y"
+   ],
+   "what": "Puts back what Undo took away.",
+   "os": false,
+   "label": "Ctrl + Y"
+  },
+  "find": {
+   "name": "Find",
+   "keys": [
+    "Ctrl",
+    "F"
+   ],
+   "what": "Opens a small search box to find a word on the page.",
+   "os": false,
+   "label": "Ctrl + F"
+  },
+  "switch": {
+   "name": "Switch windows",
+   "keys": [
+    "Alt",
+    "Tab"
+   ],
+   "os": true,
+   "what": "Jumps between your open windows. Hold Alt, tap Tab, let go.",
+   "label": "Alt + Tab"
+  },
+  "search": {
+   "name": "Search your computer",
+   "keys": [
+    "Win",
+    "S"
+   ],
+   "os": true,
+   "what": "Opens search. Type the name of an app, a file or a setting.",
+   "label": "Windows key + S"
+  },
+  "snap": {
+   "name": "Snap left",
+   "keys": [
+    "Win",
+    "Left"
+   ],
+   "os": true,
+   "what": "Sends the window to the left half of the screen.",
+   "label": "Windows key + Left arrow"
+  },
+  "desktop": {
+   "name": "Show desktop",
+   "keys": [
+    "Win",
+    "D"
+   ],
+   "os": true,
+   "what": "Tucks every window away. Press again to bring them back.",
+   "label": "Windows key + D"
+  },
+  "shot": {
+   "name": "Screenshot",
+   "keys": [
+    "Win",
+    "Shift",
+    "S"
+   ],
+   "os": true,
+   "what": "Drag a box around part of the screen. The picture goes to the clipboard.",
+   "label": "Windows key + Shift + S"
+  },
+  "snapright": {
+   "name": "Snap right",
+   "keys": [
+    "Win",
+    "Right"
+   ],
+   "os": true,
+   "what": "Sends the window to the right half.",
+   "label": "Windows key + Right arrow"
+  },
+  "plain": {
+   "name": "Paste plain text",
+   "keys": [
+    "Ctrl",
+    "Shift",
+    "V"
+   ],
+   "power": true,
+   "what": "Pastes just the words, without the fancy fonts and colors. Works in most apps.",
+   "os": false,
+   "label": "Ctrl + Shift + V"
+  },
+  "voice": {
+   "name": "Talk instead of type",
+   "keys": [
+    "Win",
+    "H"
+   ],
+   "os": true,
+   "power": true,
+   "what": "Starts voice typing. Speak, and your words appear wherever the cursor is.",
+   "label": "Windows key + H"
+  },
+  "bigger": {
+   "name": "Make it bigger",
+   "keys": [
+    "Win",
+    "Plus"
+   ],
+   "os": true,
+   "power": true,
+   "what": "Opens Magnifier, which zooms in on the screen. Windows key + Esc closes it.",
+   "label": "Windows key + Plus (+)"
+  },
+  "lock": {
+   "name": "Lock your screen",
+   "keys": [
+    "Win",
+    "L"
+   ],
+   "os": true,
+   "power": true,
+   "what": "Locks the computer while you step away. Everything stays open underneath.",
+   "label": "Windows key + L"
+  },
+  "unfreeze": {
+   "name": "Unfreeze a stuck app",
+   "keys": [
+    "Ctrl",
+    "Shift",
+    "Esc"
+   ],
+   "os": true,
+   "power": true,
+   "what": "Opens Task Manager, where you can end an app that has stopped responding.",
+   "label": "Ctrl + Shift + Esc"
+  }
+ },
+ "intro": "Shortcuts work in nearly every program on a Windows computer. Hold the first key down, then tap the next one.",
+ "rounds": [
+  {
+   "id": "r1",
+   "level": 1,
+   "title": "Copy the recital time",
+   "collect": [
+    "copy"
+   ],
+   "setup": "Your granddaughter Ellie emailed the time of her piano recital. Keep a copy of it.",
+   "scene": {
+    "focus": "mail",
+    "windows": [
+     {
+      "id": "mail",
+      "title": "Email from Ellie",
+      "body": "Hi! The recital is Saturday at 2 o'clock. See you there! Love, Ellie",
+      "hl": "Saturday at 2 o'clock"
+     },
+     {
+      "id": "notes",
+      "title": "My notes",
+      "body": ""
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "copy",
+     "say": "The recital time is highlighted in blue. Copy it.",
+     "after": "Copied. Your computer is holding it for you, out of sight.",
+     "effect": {
+      "copy": true
+     }
+    },
+    {
+     "type": "pick",
+     "say": "Where did the copied words go?",
+     "options": [
+      {
+       "text": "Into a hidden holding spot until you paste them",
+       "right": true,
+       "why": "That spot is called the clipboard. It holds what you copied."
+      },
+      {
+       "text": "They were deleted from the email",
+       "right": false,
+       "why": "Copy never removes anything. The email is just as it was."
+      },
+      {
+       "text": "They were sent to Ellie",
+       "right": false,
+       "why": "Nothing is sent. Copy stays on your computer."
+      }
+     ]
+    },
+    {
+     "type": "press",
+     "sc": "copy",
+     "say": "Now copy her sign-off, also highlighted.",
+     "after": "Each new copy takes the place of the last one.",
+     "effect": {
+      "copy": true
+     },
+     "before": {
+      "hl": "Love, Ellie"
+     }
+    }
+   ],
+   "takeaway": "Highlight it, then Ctrl + C. Nothing moves until you paste."
+  },
+  {
+   "id": "r2",
+   "level": 1,
+   "title": "Paste it in",
+   "collect": [
+    "paste"
+   ],
+   "setup": "You copied the recital time. Now put it in your notes so you do not forget.",
+   "scene": {
+    "focus": "notes",
+    "clip": "Saturday at 2 o'clock",
+    "windows": [
+     {
+      "id": "mail",
+      "title": "Email from Ellie",
+      "body": "Hi! The recital is Saturday at 2 o'clock. See you there! Love, Ellie"
+     },
+     {
+      "id": "notes",
+      "title": "My notes",
+      "body": "Recital: "
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "paste",
+     "say": "Your notes are open and the cursor is waiting. Paste the time.",
+     "after": "There it is. No typing.",
+     "effect": {
+      "win": "notes",
+      "paste": true
+     }
+    },
+    {
+     "type": "pick",
+     "say": "Can you paste the same thing again?",
+     "options": [
+      {
+       "text": "Yes, until you copy something new",
+       "right": true,
+       "why": "The clipboard keeps it until you replace it."
+      },
+      {
+       "text": "No, it is used up",
+       "right": false,
+       "why": "It is not used up. Paste it as many times as you like."
+      },
+      {
+       "text": "Only if you restart",
+       "right": false,
+       "why": "No restart needed."
+      }
+     ]
+    },
+    {
+     "type": "press",
+     "sc": "paste",
+     "say": "Paste it once more, into the calendar note.",
+     "after": "Same words, a second place, no typing.",
+     "effect": {
+      "win": "cal",
+      "paste": true
+     },
+     "before": {
+      "addWin": {
+       "id": "cal",
+       "title": "Calendar note",
+       "body": "Saturday: "
+      },
+      "focus": "cal"
+     }
+    }
+   ],
+   "takeaway": "Ctrl + V drops in what you copied, as many times as you like."
+  },
+  {
+   "id": "r3",
+   "level": 1,
+   "title": "Oops, take it back",
+   "collect": [
+    "undo"
+   ],
+   "setup": "The recital time landed in your grocery list by mistake. No harm done.",
+   "scene": {
+    "focus": "list",
+    "windows": [
+     {
+      "id": "list",
+      "title": "Grocery list",
+      "body": "Milk, eggs, and bread. Saturday at 2 o'clock",
+      "hl": "Saturday at 2 o'clock"
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "undo",
+     "say": "Take back that last paste.",
+     "after": "Gone, as if it never happened.",
+     "effect": {
+      "win": "list",
+      "body": "Milk, eggs, and bread.",
+      "hl": ""
+     }
+    },
+    {
+     "type": "pick",
+     "say": "Made two mistakes in a row? What then?",
+     "options": [
+      {
+       "text": "Press Ctrl + Z again to go back one more step",
+       "right": true,
+       "why": "In most programs, each press goes back one more step."
+      },
+      {
+       "text": "Start the whole list over",
+       "right": false,
+       "why": "No need. Undo again."
+      },
+      {
+       "text": "Close the window without saving",
+       "right": false,
+       "why": "Undo is quicker and keeps your work."
+      }
+     ]
+    },
+    {
+     "type": "press",
+     "sc": "copy",
+     "say": "Your list is tidy. Copy it so you can text it to your daughter.",
+     "after": "Copied, ready to paste into a text.",
+     "effect": {
+      "copy": true
+     },
+     "before": {
+      "hl": "Milk, eggs, and bread."
+     }
+    }
+   ],
+   "takeaway": "Ctrl + Z is your safety net. Try things. You can always take it back."
+  },
+  {
+   "id": "r4",
+   "level": 2,
+   "title": "Move a sentence",
+   "collect": [
+    "cut"
+   ],
+   "setup": "You are typing the church newsletter, and one sentence is in the wrong place.",
+   "scene": {
+    "focus": "news",
+    "windows": [
+     {
+      "id": "news",
+      "title": "Church newsletter",
+      "body": "Bake sale is Sunday after service. Welcome to our November newsletter.",
+      "hl": "Bake sale is Sunday after service."
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "cut",
+     "say": "The bake sale sentence belongs at the end. Cut it out.",
+     "after": "Lifted out and held, ready to paste.",
+     "effect": {
+      "cut": true
+     }
+    },
+    {
+     "type": "press",
+     "sc": "paste",
+     "say": "Your cursor is at the end now. Paste it there.",
+     "after": "Moved, without retyping a word.",
+     "effect": {
+      "win": "news",
+      "paste": true
+     }
+    },
+    {
+     "type": "pick",
+     "say": "What is the difference between cut and copy?",
+     "options": [
+      {
+       "text": "Cut moves it. Copy leaves the original in place.",
+       "right": true,
+       "why": "Use cut to move, copy to repeat."
+      },
+      {
+       "text": "There is no difference",
+       "right": false,
+       "why": "Cut takes it out. Copy leaves it."
+      },
+      {
+       "text": "Cut deletes it forever",
+       "right": false,
+       "why": "It is held in the clipboard until you paste."
+      }
+     ]
+    }
+   ],
+   "takeaway": "Ctrl + X then Ctrl + V moves words from one place to another."
+  },
+  {
+   "id": "r5",
+   "level": 2,
+   "title": "Grab the whole recipe",
+   "collect": [
+    "selectall"
+   ],
+   "setup": "Aunt June sent her pound cake recipe. Copy all of it to share with your sister.",
+   "scene": {
+    "focus": "recipe",
+    "windows": [
+     {
+      "id": "recipe",
+      "title": "Aunt June's pound cake",
+      "body": "2 cups flour, 1 cup butter, 1 cup sugar, 4 eggs, 1 teaspoon vanilla. Bake at 325 for one hour."
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "selectall",
+     "say": "Highlight the whole recipe at once.",
+     "after": "Everything is highlighted, top to bottom.",
+     "effect": {
+      "all": true
+     }
+    },
+    {
+     "type": "press",
+     "sc": "copy",
+     "say": "Now copy it.",
+     "after": "The whole recipe is ready to paste.",
+     "effect": {
+      "copy": true
+     }
+    },
+    {
+     "type": "pick",
+     "say": "Everything is highlighted and you bump a key. The recipe vanishes! Now what?",
+     "options": [
+      {
+       "text": "Ctrl + Z, and it comes right back",
+       "right": true,
+       "why": "Typing over highlighted words replaces them. Undo brings them back."
+      },
+      {
+       "text": "Ask Aunt June to send it again",
+       "right": false,
+       "why": "No need. Undo."
+      },
+      {
+       "text": "Close it and hope",
+       "right": false,
+       "why": "Undo first. It is right there."
+      }
+     ]
+    }
+   ],
+   "takeaway": "Ctrl + A then Ctrl + C grabs everything in one go."
+  },
+  {
+   "id": "r6",
+   "level": 2,
+   "title": "Put it back",
+   "collect": [
+    "redo"
+   ],
+   "setup": "You pressed Undo one time too many, and the appointment time disappeared.",
+   "scene": {
+    "focus": "notes",
+    "windows": [
+     {
+      "id": "notes",
+      "title": "My notes",
+      "body": "Doctor visit Tuesday."
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "redo",
+     "say": "Bring back what Undo took away.",
+     "after": "Back again. Redo walks forward.",
+     "effect": {
+      "win": "notes",
+      "body": "Doctor visit Tuesday at 10."
+     }
+    },
+    {
+     "type": "pick",
+     "say": "Undo and Redo are a pair. Which one walks forward again?",
+     "options": [
+      {
+       "text": "Ctrl + Y",
+       "right": true,
+       "why": "Undo steps back, Redo steps forward."
+      },
+      {
+       "text": "Ctrl + Z",
+       "right": false,
+       "why": "That one steps back."
+      },
+      {
+       "text": "Ctrl + V",
+       "right": false,
+       "why": "Paste drops in what you copied."
+      }
+     ]
+    },
+    {
+     "type": "press",
+     "sc": "copy",
+     "say": "Copy the appointment so you can text it to your son.",
+     "after": "Copied and ready.",
+     "effect": {
+      "copy": true
+     },
+     "before": {
+      "hl": "Tuesday at 10"
+     }
+    }
+   ],
+   "takeaway": "Ctrl + Z steps back, Ctrl + Y steps forward."
+  },
+  {
+   "id": "r7",
+   "level": 3,
+   "title": "Find the refill number",
+   "collect": [
+    "find"
+   ],
+   "setup": "The pharmacy sent a long email. Somewhere in it is your refill number.",
+   "scene": {
+    "focus": "mail",
+    "windows": [
+     {
+      "id": "mail",
+      "title": "From your pharmacy",
+      "body": "Thank you for choosing us. Our hours have changed for the holidays. Your refill number is 40817. Please bring your card when you pick up."
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "find",
+     "say": "Open the find box.",
+     "after": "A small box opened. Type a word and it lights up on the page.",
+     "effect": {
+      "find": ""
+     }
+    },
+    {
+     "type": "pick",
+     "say": "You type the word refill. What happens?",
+     "options": [
+      {
+       "text": "Every refill on the page lights up",
+       "right": true,
+       "why": "Then your eye goes straight to it."
+      },
+      {
+       "text": "The email is deleted",
+       "right": false,
+       "why": "Find only looks. It never changes anything."
+      },
+      {
+       "text": "It searches the whole internet",
+       "right": false,
+       "why": "Find looks only at the page in front of you."
+      }
+     ],
+     "effect": {
+      "find": "refill"
+     }
+    },
+    {
+     "type": "press",
+     "sc": "copy",
+     "say": "There it is. The number is highlighted. Copy it.",
+     "after": "Copied. Paste it when the pharmacy asks.",
+     "effect": {
+      "copy": true
+     },
+     "before": {
+      "hl": "40817"
+     }
+    }
+   ],
+   "takeaway": "Ctrl + F finds any word on the page in a second."
+  },
+  {
+   "id": "r8",
+   "level": 3,
+   "title": "Hop between windows",
+   "collect": [
+    "switch"
+   ],
+   "setup": "Your email and your photos are both open. Hop between them without the mouse.",
+   "scene": {
+    "focus": "mail",
+    "windows": [
+     {
+      "id": "mail",
+      "title": "Email",
+      "body": "Can you send me the beach pictures?"
+     },
+     {
+      "id": "photos",
+      "title": "Photos",
+      "body": "Beach trip, 48 photos"
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "switch",
+     "say": "You are reading email. Jump over to your photos.",
+     "after": "Keep holding Alt and tap Tab again to step through more windows. Let go to choose.",
+     "effect": {
+      "focus": "photos"
+     }
+    },
+    {
+     "type": "pick",
+     "say": "Four windows are open. How do you reach the third?",
+     "options": [
+      {
+       "text": "Hold Alt, tap Tab twice, then let go",
+       "right": true,
+       "why": "Each tap steps one further. Letting go picks it."
+      },
+      {
+       "text": "Close the other two first",
+       "right": false,
+       "why": "No need to close anything."
+      },
+      {
+       "text": "Press Tab three times without holding anything",
+       "right": false,
+       "why": "Hold the first key the whole time."
+      }
+     ]
+    },
+    {
+     "type": "press",
+     "sc": "switch",
+     "say": "Hop back to your email.",
+     "after": "Back and forth, hands on the keyboard.",
+     "effect": {
+      "focus": "mail"
+     }
+    }
+   ],
+   "takeaway": "Alt + Tab: hold the first key, tap the second, let go to choose."
+  },
+  {
+   "id": "r9",
+   "level": 3,
+   "title": "Find the calculator",
+   "collect": [
+    "search"
+   ],
+   "setup": "You need the calculator and have no idea where it lives. Search for it.",
+   "scene": {
+    "focus": "mail",
+    "windows": [
+     {
+      "id": "mail",
+      "title": "Email",
+      "body": "Your share of the dinner bill is below."
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "search",
+     "say": "Open search.",
+     "after": "A search box is waiting. Type what you want: an app, a file, a setting.",
+     "effect": {
+      "view": "search"
+     }
+    },
+    {
+     "type": "pick",
+     "say": "What do you do next?",
+     "options": [
+      {
+       "text": "Type calc and press Enter",
+       "right": true,
+       "why": "A few letters is usually enough."
+      },
+      {
+       "text": "Scroll through every app",
+       "right": false,
+       "why": "Typing is faster."
+      },
+      {
+       "text": "Restart the computer",
+       "right": false,
+       "why": "No need. Just type."
+      }
+     ],
+     "effect": {
+      "searchFor": "Calculator"
+     }
+    },
+    {
+     "type": "pick",
+     "say": "Which one looks for a word inside the page you are reading?",
+     "options": [
+      {
+       "text": "Ctrl + F",
+       "right": true,
+       "why": "Find looks inside the page. Search looks across the whole computer."
+      },
+      {
+       "text": "Windows key + S",
+       "right": false,
+       "why": "That one searches the whole computer."
+      },
+      {
+       "text": "Alt + Tab",
+       "right": false,
+       "why": "That hops between windows."
+      }
+     ],
+     "effect": {
+      "view": "normal"
+     }
+    }
+   ],
+   "takeaway": "Windows key + S finds apps and files. Ctrl + F finds words on a page."
+  },
+  {
+   "id": "r10",
+   "level": 4,
+   "title": "Side by side",
+   "collect": [
+    "snap"
+   ],
+   "setup": "You want to read a recipe while you write the shopping list. Put them side by side.",
+   "scene": {
+    "focus": "recipe",
+    "windows": [
+     {
+      "id": "recipe",
+      "title": "Aunt June's pound cake",
+      "body": "2 cups flour, 1 cup butter, 1 cup sugar, 4 eggs, 1 teaspoon vanilla."
+     },
+     {
+      "id": "list",
+      "title": "Shopping list",
+      "body": "Milk, "
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "snap",
+     "say": "The recipe is in front. Send it to the left half of the screen.",
+     "after": "Windows offers to fill the right side. Click your list and it takes the other half.",
+     "effect": {
+      "view": "snap"
+     }
+    },
+    {
+     "type": "pick",
+     "say": "How would you send a window to the right half?",
+     "options": [
+      {
+       "text": "Windows key + Right arrow",
+       "right": true,
+       "why": "Same keys, the other arrow."
+      },
+      {
+       "text": "Windows key + Left arrow",
+       "right": false,
+       "why": "That one goes left."
+      },
+      {
+       "text": "Alt + Tab",
+       "right": false,
+       "why": "That hops between windows. It does not move them."
+      }
+     ]
+    },
+    {
+     "type": "press",
+     "sc": "switch",
+     "say": "Hop over to your shopping list.",
+     "after": "You did not touch the mouse once.",
+     "effect": {
+      "focus": "list"
+     }
+    }
+   ],
+   "takeaway": "The Windows key and an arrow put a window on that half of the screen."
+  },
+  {
+   "id": "r11",
+   "level": 4,
+   "title": "Clear the clutter",
+   "collect": [
+    "desktop"
+   ],
+   "setup": "Too many windows are open and you need a file sitting on your desktop.",
+   "scene": {
+    "focus": "mail",
+    "windows": [
+     {
+      "id": "mail",
+      "title": "Email",
+      "body": "Your pharmacy order is ready."
+     },
+     {
+      "id": "photos",
+      "title": "Photos",
+      "body": "Beach trip, 48 photos"
+     },
+     {
+      "id": "notes",
+      "title": "My notes",
+      "body": "Call Ruth back"
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "desktop",
+     "say": "Clear the way to see your desktop.",
+     "after": "Every window is tucked away. Nothing was closed.",
+     "effect": {
+      "view": "desktop"
+     }
+    },
+    {
+     "type": "press",
+     "sc": "desktop",
+     "say": "Bring them all back with the same keys.",
+     "after": "Back, just as you left them.",
+     "effect": {
+      "view": "normal"
+     }
+    },
+    {
+     "type": "pick",
+     "say": "Did showing the desktop close your windows?",
+     "options": [
+      {
+       "text": "No, they were only tucked away",
+       "right": true,
+       "why": "Press the same keys and they come right back."
+      },
+      {
+       "text": "Yes, they were closed",
+       "right": false,
+       "why": "They were only hidden. Nothing was lost."
+      },
+      {
+       "text": "Only the email closed",
+       "right": false,
+       "why": "All of them were tucked away, and none closed."
+      }
+     ]
+    }
+   ],
+   "takeaway": "Windows key and D hides everything. Press again to bring it back."
+  },
+  {
+   "id": "r12",
+   "level": 4,
+   "title": "A picture of the screen",
+   "collect": [
+    "shot"
+   ],
+   "setup": "A strange message popped up. Take a picture of it and send it to your grandson.",
+   "scene": {
+    "focus": "error",
+    "windows": [
+     {
+      "id": "error",
+      "title": "Message",
+      "body": "Low disk space. You are running out of disk space on Local Disk (C:).",
+      "hl": "Low disk space."
+     },
+     {
+      "id": "mail",
+      "title": "Email to your grandson",
+      "body": "Hi Sam, what does this mean? "
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "shot",
+     "say": "Take a picture of just the message.",
+     "after": "The screen dimmed, you dragged a box, and the picture went to the clipboard.",
+     "effect": {
+      "shot": "clip"
+     }
+    },
+    {
+     "type": "press",
+     "sc": "paste",
+     "say": "Your email to Sam is open. Paste the picture in.",
+     "after": "There it is, right in the email.",
+     "effect": {
+      "win": "mail",
+      "paste": true
+     },
+     "before": {
+      "focus": "mail"
+     }
+    },
+    {
+     "type": "pick",
+     "say": "Where was the picture before you pasted it?",
+     "options": [
+      {
+       "text": "In the clipboard, the same holding spot as copied words",
+       "right": true,
+       "why": "Copy, cut and screenshots all use it."
+      },
+      {
+       "text": "In the trash",
+       "right": false,
+       "why": "Nothing went to the trash."
+      },
+      {
+       "text": "It was already sent to Sam",
+       "right": false,
+       "why": "It only goes when you paste it and send the email."
+      }
+     ]
+    }
+   ],
+   "takeaway": "Windows key, Shift and S, drag a box, then paste it anywhere."
+  },
+  {
+   "id": "r13",
+   "level": 5,
+   "title": "Ask AI about a letter",
+   "collect": [],
+   "setup": "A letter from your insurance company is full of hard words. Ask an AI helper to explain it.",
+   "scene": {
+    "focus": "letter",
+    "windows": [
+     {
+      "id": "letter",
+      "title": "Letter from your insurer",
+      "body": "Your plan's formulary has been updated. Tier 3 medications now require prior authorization effective January 1."
+     },
+     {
+      "id": "ai",
+      "title": "AI helper",
+      "ai": true,
+      "body": ""
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "selectall",
+     "say": "Highlight the whole letter.",
+     "after": "All highlighted.",
+     "effect": {
+      "all": true
+     }
+    },
+    {
+     "type": "press",
+     "sc": "copy",
+     "say": "Copy it.",
+     "after": "Held and ready.",
+     "effect": {
+      "copy": true
+     }
+    },
+    {
+     "type": "press",
+     "sc": "switch",
+     "say": "Hop over to your AI helper.",
+     "after": "The AI box is in front now.",
+     "effect": {
+      "focus": "ai"
+     }
+    },
+    {
+     "type": "press",
+     "sc": "paste",
+     "say": "Paste the letter into the AI box.",
+     "after": "Now type your question under it, like: What does this mean, in plain words? Then send it.",
+     "effect": {
+      "win": "ai",
+      "paste": true
+     }
+    }
+   ],
+   "takeaway": "Select all, copy, switch, paste. Four moves get any letter in front of AI."
+  },
+  {
+   "id": "r14",
+   "level": 5,
+   "title": "Show AI the problem",
+   "collect": [],
+   "setup": "A message popped up that you do not understand. Show it to your AI helper.",
+   "scene": {
+    "focus": "error",
+    "windows": [
+     {
+      "id": "error",
+      "title": "Message",
+      "body": "Low disk space. You are running out of disk space on Local Disk (C:).",
+      "hl": "Low disk space."
+     },
+     {
+      "id": "ai",
+      "title": "AI helper",
+      "ai": true,
+      "body": ""
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "shot",
+     "say": "Take a picture of the message, straight to the clipboard.",
+     "after": "Picture held and ready.",
+     "effect": {
+      "shot": "clip"
+     }
+    },
+    {
+     "type": "press",
+     "sc": "switch",
+     "say": "Hop over to your AI helper.",
+     "after": "The AI box is in front.",
+     "effect": {
+      "focus": "ai"
+     }
+    },
+    {
+     "type": "press",
+     "sc": "paste",
+     "say": "Paste the picture in.",
+     "after": "AI helpers can read pictures, so it can see exactly what you saw.",
+     "effect": {
+      "win": "ai",
+      "paste": true
+     }
+    },
+    {
+     "type": "pick",
+     "say": "What should you type under the picture?",
+     "options": [
+      {
+       "text": "This popped up. What does it mean, and what should I click?",
+       "right": true,
+       "why": "Say what happened and what you want. That gets the best answer."
+      },
+      {
+       "text": "Help",
+       "right": false,
+       "why": "It can try, but one word gives it little to go on."
+      },
+      {
+       "text": "Nothing, just send it",
+       "right": false,
+       "why": "Add a sentence. It helps a lot."
+      }
+     ]
+    }
+   ],
+   "takeaway": "A picture plus one clear question gets a better answer than either one alone."
+  },
+  {
+   "id": "r15",
+   "level": 5,
+   "title": "Keep the good answer",
+   "collect": [],
+   "setup": "The AI helper gave you a clear answer. Save it in your notes for later.",
+   "scene": {
+    "focus": "ai",
+    "windows": [
+     {
+      "id": "ai",
+      "title": "AI helper",
+      "ai": true,
+      "body": "In plain words: some medicines on your plan now need your doctor to ask the insurer first. Call your doctor's office before your next refill.",
+      "hl": "Call your doctor's office before your next refill."
+     },
+     {
+      "id": "notes",
+      "title": "My notes",
+      "body": "From AI: "
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "copy",
+     "say": "You highlighted the answer. Copy it.",
+     "after": "Copied.",
+     "effect": {
+      "copy": true
+     }
+    },
+    {
+     "type": "press",
+     "sc": "switch",
+     "say": "Hop over to your notes.",
+     "after": "Notes in front.",
+     "effect": {
+      "focus": "notes"
+     }
+    },
+    {
+     "type": "press",
+     "sc": "paste",
+     "say": "Paste it in.",
+     "after": "Saved where you will find it.",
+     "effect": {
+      "win": "notes",
+      "paste": true
+     }
+    },
+    {
+     "type": "press",
+     "sc": "undo",
+     "say": "Oops, it pasted twice. Take one back.",
+     "after": "Clean. You are working like a pro.",
+     "effect": {
+      "win": "notes",
+      "body": "From AI: Call your doctor's office before your next refill."
+     },
+     "before": {
+      "win": "notes",
+      "body": "From AI: Call your doctor's office before your next refill. Call your doctor's office before your next refill."
+     }
+    }
+   ],
+   "takeaway": "Copy, switch, paste, and undo if you need to. That is most of what working with AI takes."
+  },
+  {
+   "id": "p1",
+   "level": 6,
+   "power": true,
+   "title": "Just the words",
+   "collect": [
+    "plain"
+   ],
+   "setup": "You copied a recipe from a website, and it came with big fancy letters and colors. Paste just the words into your AI helper.",
+   "scene": {
+    "focus": "web",
+    "windows": [
+     {
+      "id": "web",
+      "title": "Recipe website",
+      "fancy": true,
+      "body": "Grandma's Peach Cobbler: bake at 375 degrees for 45 minutes.",
+      "hl": "Grandma's Peach Cobbler: bake at 375 degrees for 45 minutes."
+     },
+     {
+      "id": "ai",
+      "title": "AI helper",
+      "ai": true,
+      "body": ""
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "copy",
+     "say": "The recipe line is highlighted. Copy it.",
+     "after": "Copied, fancy letters and all.",
+     "effect": {
+      "copy": true
+     }
+    },
+    {
+     "type": "press",
+     "sc": "plain",
+     "say": "Your AI helper is open. Paste just the words, without the fancy look.",
+     "after": "Just the words came across. The big letters and colors stayed behind.",
+     "effect": {
+      "win": "ai",
+      "paste": true,
+      "plain": true
+     },
+     "before": {
+      "focus": "ai"
+     }
+    },
+    {
+     "type": "pick",
+     "say": "When is a plain paste most handy?",
+     "options": [
+      {
+       "text": "Pasting into an email, a form or an AI helper",
+       "right": true,
+       "why": "Those are the places where fancy formatting gets in the way."
+      },
+      {
+       "text": "Only when pasting a picture",
+       "right": false,
+       "why": "It is for words. A picture has no fonts to remove."
+      },
+      {
+       "text": "Never, a normal paste is always better",
+       "right": false,
+       "why": "A normal paste is fine most days. Plain is the fix when the look comes along too."
+      }
+     ]
+    }
+   ],
+   "takeaway": "Ctrl, Shift and V pastes just the words, in most apps."
+  },
+  {
+   "id": "p2",
+   "level": 6,
+   "power": true,
+   "title": "Talk instead of type",
+   "collect": [
+    "voice"
+   ],
+   "setup": "Typing a long question is slow. Ask your AI helper out loud instead.",
+   "scene": {
+    "focus": "ai",
+    "windows": [
+     {
+      "id": "ai",
+      "title": "AI helper",
+      "ai": true,
+      "body": ""
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "voice",
+     "say": "Your cursor is in the AI box. Start talking-to-type.",
+     "after": "A microphone appeared. You said your question, and the words appeared in the box.",
+     "effect": {
+      "view": "voice",
+      "win": "ai",
+      "body": "What does prior authorization mean on my insurance letter?"
+     }
+    },
+    {
+     "type": "pick",
+     "say": "Where do the spoken words appear?",
+     "options": [
+      {
+       "text": "Wherever the cursor is blinking",
+       "right": true,
+       "why": "Click where you want the words first, then start talking."
+      },
+      {
+       "text": "In a separate recording file",
+       "right": false,
+       "why": "No file. The words are typed right into the box."
+      },
+      {
+       "text": "In an email to your contacts",
+       "right": false,
+       "why": "Nothing is sent. It only types for you."
+      }
+     ]
+    },
+    {
+     "type": "pick",
+     "say": "What should you do before you send it?",
+     "options": [
+      {
+       "text": "Read it over and fix any word it heard wrong",
+       "right": true,
+       "why": "Voice typing is good, but it can mishear a name or two."
+      },
+      {
+       "text": "Nothing, it is always perfect",
+       "right": false,
+       "why": "It can mishear. A quick read catches it."
+      },
+      {
+       "text": "Say it again louder",
+       "right": false,
+       "why": "There is no need to shout. Just read it over."
+      }
+     ]
+    }
+   ],
+   "takeaway": "Windows key and H starts voice typing. Click where the words should go first."
+  },
+  {
+   "id": "p3",
+   "level": 6,
+   "power": true,
+   "title": "Make it bigger",
+   "collect": [
+    "bigger"
+   ],
+   "setup": "The print on your pharmacy page is tiny. Make it bigger so you can read it.",
+   "scene": {
+    "focus": "rx",
+    "windows": [
+     {
+      "id": "rx",
+      "title": "Pharmacy refill",
+      "body": "Your refill of lisinopril is ready for pickup after 3 PM on Thursday."
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "bigger",
+     "say": "Make the page bigger.",
+     "after": "Magnifier opened, and everything is zoomed in.",
+     "effect": {
+      "zoom": true
+     }
+    },
+    {
+     "type": "pick",
+     "say": "How do you put it back to normal?",
+     "options": [
+      {
+       "text": "Windows key and Esc",
+       "right": true,
+       "why": "That closes Magnifier, and the screen goes back to normal."
+      },
+      {
+       "text": "Ctrl + Z",
+       "right": false,
+       "why": "Undo is for words. Windows key and Esc closes Magnifier."
+      },
+      {
+       "text": "Turn the computer off",
+       "right": false,
+       "why": "No need. Windows key and Esc closes it."
+      }
+     ],
+     "effect": {
+      "zoom": false
+     }
+    },
+    {
+     "type": "pick",
+     "say": "When would you use this?",
+     "options": [
+      {
+       "text": "Any time the print is too small to read comfortably",
+       "right": true,
+       "why": "There is no prize for squinting. Make it bigger."
+      },
+      {
+       "text": "Only for photos",
+       "right": false,
+       "why": "It works on words, pictures and whole pages."
+      },
+      {
+       "text": "Only once a day",
+       "right": false,
+       "why": "Use it as often as you like."
+      }
+     ]
+    }
+   ],
+   "takeaway": "Windows key and Plus zooms in. Windows key and Esc puts it back."
+  },
+  {
+   "id": "p4",
+   "level": 6,
+   "power": true,
+   "title": "Lock up",
+   "collect": [
+    "lock"
+   ],
+   "setup": "You are stepping away from the computer at the library. Lock it so nobody can read your email.",
+   "scene": {
+    "focus": "mail",
+    "windows": [
+     {
+      "id": "mail",
+      "title": "Email from your bank",
+      "body": "Your statement for November is ready to view."
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "lock",
+     "say": "Lock the computer.",
+     "after": "Locked. Your email is hidden until you sign back in.",
+     "effect": {
+      "view": "lock"
+     }
+    },
+    {
+     "type": "pick",
+     "say": "Did locking close your email?",
+     "options": [
+      {
+       "text": "No, everything stays open underneath",
+       "right": true,
+       "why": "Sign back in and it is all just as you left it."
+      },
+      {
+       "text": "Yes, everything closed",
+       "right": false,
+       "why": "Locking only hides it. Nothing closed."
+      },
+      {
+       "text": "It turned the computer off",
+       "right": false,
+       "why": "It stays on. It is only locked."
+      }
+     ]
+    },
+    {
+     "type": "pick",
+     "say": "How do you get back in?",
+     "options": [
+      {
+       "text": "Sign in again, like when you turn it on",
+       "right": true,
+       "why": "Your password or PIN gets you right back."
+      },
+      {
+       "text": "Restart the computer",
+       "right": false,
+       "why": "No need. Just sign in."
+      },
+      {
+       "text": "Call for help",
+       "right": false,
+       "why": "You can do this one yourself. Just sign in."
+      }
+     ],
+     "effect": {
+      "view": "normal"
+     }
+    }
+   ],
+   "takeaway": "Windows key and L locks your computer in one move."
+  },
+  {
+   "id": "p5",
+   "level": 6,
+   "power": true,
+   "title": "Unfreeze it",
+   "collect": [
+    "unfreeze"
+   ],
+   "setup": "Your web browser froze. Nothing you click does anything.",
+   "scene": {
+    "focus": "web",
+    "windows": [
+     {
+      "id": "web",
+      "title": "Web browser (Not responding)",
+      "body": "The page stopped moving, and clicking does nothing."
+     }
+    ]
+   },
+   "tasks": [
+    {
+     "type": "press",
+     "sc": "unfreeze",
+     "say": "Open Task Manager.",
+     "after": "Task Manager opened, with a list of your apps.",
+     "effect": {
+      "view": "taskman"
+     }
+    },
+    {
+     "type": "pick",
+     "say": "Which one do you close?",
+     "options": [
+      {
+       "text": "The web browser, the one that froze",
+       "right": true,
+       "why": "Pick the stuck app, then click End task."
+      },
+      {
+       "text": "Every app on the list",
+       "right": false,
+       "why": "Only the stuck one. Leave the rest alone."
+      },
+      {
+       "text": "The first one on the list",
+       "right": false,
+       "why": "Pick the app that froze, wherever it sits."
+      }
+     ]
+    },
+    {
+     "type": "pick",
+     "say": "Anything you had not saved in that app may be lost. So when do you use this?",
+     "options": [
+      {
+       "text": "Only when an app is truly stuck",
+       "right": true,
+       "why": "Give it a minute first. If it stays frozen, close it."
+      },
+      {
+       "text": "Every time you finish with an app",
+       "right": false,
+       "why": "Close apps the normal way. This is for stuck ones."
+      },
+      {
+       "text": "Whenever the computer feels slow",
+       "right": false,
+       "why": "Slow is not stuck. Give it a moment first."
+      }
+     ]
+    }
+   ],
+   "takeaway": "Ctrl, Shift and Esc opens Task Manager for a stuck app."
+  }
+ ],
+ "source": "Microsoft Support: Keyboard shortcuts in Windows, Snap your windows, Snipping Tool (read November 21, 2026); the Power User shortcuts read on Keyboard shortcuts in Windows on November 25, 2026."
+}

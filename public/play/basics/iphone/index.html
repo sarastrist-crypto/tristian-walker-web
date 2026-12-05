@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="/play/mark.svg?v=tw3">
+<link rel="apple-touch-icon" href="/play/apple-touch-icon.png?v=tw3">
+<meta name="theme-color" content="#F7F0E4">
+<link rel="manifest" href="/play/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Shortcuts">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iPhone Basics</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tristian Walker">
+<meta property="og:title" content="iPhone Basics">
+<meta property="og:description" content="A calm first guide to the iPhone from Tristian Walker: turning it on and off, the buttons, unlocking it, charging it, calls, bigger words, and what to do when it freezes. One step at a time, with the button to press lit on a drawing.">
+<meta property="og:url" content="https://tristianwalker.com/play/basics/iphone/">
+<meta property="og:image" content="https://tristianwalker.com/kit/text-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two women laughing together on a porch swing over a phone, with the Starter Kit mark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tristianwalker.com/kit/text-card.jpg">
+<meta name="description" content="A calm first guide to the iPhone from Tristian Walker: turning it on and off, the buttons, unlocking it, charging it, calls, bigger words, and what to do when it freezes. One step at a time, with the button to press lit on a drawing.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/play/kit/frame.css">
+<link rel="stylesheet" href="/play/game.css">
+<link rel="stylesheet" href="/play/fun.css">
+<link rel="stylesheet" href="/play/phone/guide.css">
+<link rel="stylesheet" href="/play/kit/orb-moment.css">
+<link rel="stylesheet" href="/play/basics/basics.css">
+<link rel="stylesheet" href="/play/tw-theme.css">
+<script src="/play/tw-compat.js" defer></script>
+</head>
+<body>
+<main>
+  <div id="bx-app" aria-live="polite"><noscript><p class="lede">This guide needs JavaScript turned on to show its drawings.</p></noscript></div>
+</main>
+<script src="/play/fun.js"></script>
+<script src="/play/kit/frame.js"></script>
+<script src="/play/kit/orb-moment.js"></script>
+<script src="/play/kit/music.js" data-track="/play/music/guide.mp3" data-key="shortcuts-music" data-on="main" data-vol="0.13" data-into-frame defer></script>
+<script>
+  GameKit.init({ name: 'Shortcut Climb', edition: 'iPhone basics', companion: { text: 'It follows up your Tristian Walker CE course and lunch and learn.' } });
+  window.BASICS = {
+    device: 'iphone',
+    title: 'Your iPhone, *from the very start*',
+    lede: 'Turning it on and off, the buttons on the sides, and the few moves you use every day. One small step at a time.',
+    calm: 'Nothing in these lessons can hurt your iPhone. If a step doesn’t work, you can simply try it again, or tap “I’m stuck” for an easier way.',
+    stuckDefault: 'Take a slow breath and try it once more. If it still doesn’t go, skip to the next step. Nothing is broken.',
+    model: {
+      ask: 'Which iPhone do you have? Lesson 1 shows you how to tell.',
+      short: 'Showing the steps for:',
+      options: [
+        { id: 'faceid', label: 'No Home button', sub: 'The screen reaches almost to the edges. You unlock it with Face ID.' },
+        { id: 'home', label: 'A round Home button', sub: 'There’s a round button below the screen, like on iPhone SE.' }
+      ]
+    },
+    lessons: [
+      { key: 'which', icon: 'which', title: 'Which iPhone do I have?', sub: 'One look at the front tells you', src: ['ip-gestures', 'ip-models'],
+        why: 'A few steps are a little different on each kind of iPhone, so let’s find out which one is yours.',
+        steps: [
+          { say: 'Hold your iPhone with the screen facing you. Look just below the screen, at the bottom of the phone.', art: { s: 'lock' },
+            stuck: 'If the screen is dark, that’s fine. You’re only looking at the shape of the front, so you don’t need it switched on.' },
+          { say: 'Is there a round button under the screen? Then you have an iPhone with a Home button. If the screen reaches almost to the edges with no round button, you have an iPhone with Face ID.', pick: true,
+            art: { s: 'lock' }, stuck: 'If you still can\u2019t tell, choose \u201cNo Home button\u201d for now. You can change your answer at any time.' },
+          { say: { faceid: 'Your iPhone has no Home button, so you’ll swipe up from the bottom of the screen to go home. Every lesson from here shows your kind of iPhone.', home: 'Your iPhone has a Home button, and you’ll press it to go home. Every lesson from here shows your kind of iPhone.' },
+            art: { faceid: { s: 'home', hl: ['homebar'], label: 'Bottom edge', g: 'swipeup' }, home: { s: 'home', hl: ['homebtn'], label: 'Home button' } },
+            stuck: 'You can change your answer at any time with the two buttons under the drawing.' }
+        ],
+        note: 'If your iPhone folds open like a book, it’s an iPhone Duo. Its buttons work a little differently, so Apple’s own help pages are the best guide for it.' },
+
+      { key: 'turn-on', icon: 'power', title: 'Turn it on', sub: 'Hold one button', src: ['ip-onoff'],
+        why: 'If the screen stays dark when you press a button, your iPhone may be switched off. Here’s how to wake it all the way up.',
+        steps: [
+          { say: 'Find the *side button*. It’s the long button on the right edge of your iPhone.', art: { s: 'off', hl: ['side'], label: 'Side button' },
+            orb: { v: 'spotlight', on: 'side', t: 'This is the only button you need to turn your iPhone on.' },
+            stuck: 'Hold the iPhone with the screen facing you. The side button is on the right, by your thumb if you hold it in your right hand.' },
+          { say: 'Press and hold the side button until you see the Apple logo. Then you can let go.', art: { s: 'logo', hl: ['side'], label: 'Keep holding' },
+            stuck: 'If nothing shows up, the battery may be empty. Plug in the charger, wait 10 minutes, and try again.' },
+          { say: 'Give it a minute to start up. When the time and date appear, it’s ready.', art: { s: 'lock' },
+            stuck: 'Starting up can take a little while. Leave it alone for a minute, because it’s working even when nothing seems to happen.' }
+        ] },
+
+      { key: 'turn-off', icon: 'off', title: 'Turn it off', sub: 'Two buttons and a slider', src: ['ip-onoff'],
+        why: 'You rarely need to turn an iPhone off, but it’s good to know how, and it’s the first half of a restart.',
+        steps: [
+          { only: 'faceid', say: 'Press and hold the *side button* and either *volume button* at the same time. Keep holding until sliders appear on the screen.', art: { s: 'lock', hl: ['side', 'volup'], label: 'Side button', label2: 'Volume button' },
+            orb: { v: 'spotlight', on: 'side', t: 'Hold this one together with a volume button on the other edge.' },
+            stuck: 'Squeeze both edges at once, like you’re picking the phone up by its sides, and keep holding for a few seconds.' },
+          { only: 'home', say: 'Press and hold the *side button* until a slider appears on the screen.', art: { s: 'lock', hl: ['side'], label: 'Side button' },
+            stuck: 'Keep holding a little longer. The slider comes up after a few seconds.' },
+          { say: 'Slide the *power off* slider all the way across with one finger. The screen goes dark, and your iPhone is off.', art: { s: 'slider', hl: ['slider'], g: 'drag' },
+            stuck: 'Put your finger on the round button at the left end of the slider, then drag it slowly to the right without lifting your finger.' }
+        ],
+        note: 'There’s another way too. Open Settings, tap General, scroll down, and tap Shut Down.' },
+
+      { key: 'restart', icon: 'restart', title: 'Restart it when it acts up', sub: 'Off, wait, then on', src: ['ip-restart', 'ip-onoff'],
+        why: 'When your iPhone isn\u2019t working the way it should, Apple suggests turning it off and back on. It\u2019s the first thing to try.',
+        steps: [
+          { say: { faceid: 'Turn it off the way you just learned. Hold the side button and a volume button, then slide the power off slider.', home: 'Turn it off the way you just learned. Hold the side button, then slide the power off slider.' },
+            art: { s: 'slider', hl: ['slider'], g: 'drag' }, stuck: 'If the slider won’t come up, go back to the lesson called Turn it off and try it again slowly.' },
+          { say: 'Wait about 30 seconds, so it has time to turn all the way off.', art: { s: 'off' },
+            stuck: 'Counting slowly to 30 works fine. You don’t need to watch the screen.' },
+          { say: 'Press and hold the *side button* until the Apple logo appears. Your iPhone starts up fresh.', art: { s: 'logo', hl: ['side'], label: 'Side button' },
+            stuck: 'If the screen stays dark, plug the iPhone in to charge for a while, then try again.' }
+        ] },
+
+      { key: 'wake-lock', icon: 'wake', title: 'Wake it up and put it to sleep', sub: 'The side button again', src: ['ip-wake'],
+        why: 'Your iPhone darkens its screen to save the battery. It’s still on, just resting.',
+        steps: [
+          { say: { faceid: 'To wake it, press the *side button* once. You can also lift the phone up, or tap the screen.', home: 'To wake it, press the *side button* once. You can also lift the phone up.' },
+            art: { s: 'lock', hl: ['side'], label: 'Press once' }, orb: { v: 'spotlight', on: 'side', t: 'A quick press wakes it, and the same quick press puts it back to sleep.' },
+            stuck: 'Press quickly and let go. A long hold does something else, like starting Siri.' },
+          { say: 'To lock it and put it to sleep, press the side button once more. If you leave it alone for a minute or so, it locks by itself.', art: { s: 'off', hl: ['side'] },
+            stuck: 'A dark screen is normal. Your iPhone hasn’t turned off, it’s only resting.' }
+        ] },
+
+      { key: 'unlock', icon: 'unlock', title: 'Unlock it', sub: { faceid: 'Face ID or your passcode', home: 'Touch ID or your passcode' }, src: ['ip-wake'],
+        why: 'Locking keeps your iPhone private. Unlocking takes a second once you know the move.',
+        steps: [
+          { only: 'faceid', say: 'Wake your iPhone and look at the screen. The little lock at the top opens when it sees your face.', art: { s: 'lock', hl: ['lockicon'], label: 'The lock opens' },
+            stuck: 'Hold the phone in front of your face and look straight at the screen. If it doesn\u2019t open, you can use your passcode instead.' },
+          { only: 'faceid', say: 'Now swipe up from the bottom edge of the screen. Your Home Screen appears.', art: { s: 'lock', hl: ['homebar'], g: 'swipeup', label: 'Swipe up from here' },
+            orb: { v: 'spotlight', on: 'homebar', t: 'Start right at the bottom edge and slide your finger up.' },
+            stuck: 'Start your finger at the very bottom, on the little line, and slide it up in one smooth move.' },
+          { only: 'home', say: 'Press the *Home button* with the finger you set up for Touch ID, and leave it there for a moment.', art: { s: 'lock', hl: ['homebtn'], label: 'Home button' },
+            stuck: 'Rest your finger flat on the button. If it doesn’t know your finger, you can use your passcode instead.' },
+          { say: { faceid: 'If it asks for your *passcode*, type the numbers you chose when you set up your iPhone.', home: 'If it asks for your *passcode*, type the numbers you chose when you set up your iPhone.' }, art: { s: 'passcode', hl: ['keypad'] },
+            stuck: 'If you\u2019ve forgotten your passcode, stop here and call someone who can help, rather than guessing.' }
+        ] },
+
+      { key: 'charge', icon: 'battery', title: 'Charge it and check the battery', sub: 'The cable and the battery picture', src: ['ip-charge', 'ip-percent'],
+        why: 'A charged iPhone is a happy iPhone. Here’s how to charge it and see how full it is.',
+        steps: [
+          { say: 'Plug the charging cable into your iPhone, and plug the other end into a power adapter in the wall.', art: { s: 'charging', cable: true, hl: ['cable'], label: 'Charging cable' },
+            stuck: 'Check that both ends are pushed in all the way. Do it gently, without forcing them.' },
+          { say: 'Look at the battery picture at the top of the screen. A small *charging* symbol on it means power is going in.', art: { s: 'charging', cable: true, hl: ['battery'], label: 'Battery' },
+            orb: { v: 'spotlight', on: 'battery', t: 'The fuller this little battery looks, the more charge you have.' },
+            stuck: 'If the battery was very low, the screen may stay dark for up to 2 minutes after you plug it in. That’s normal, so give it time.' },
+          { say: 'To see the battery as a number, open *Settings*, tap *Battery*, then turn on *Battery Percentage*.', art: { s: 'settings', hl: ['battrow'], label: 'Battery' },
+            stuck: 'Settings is one of the apps on your Home Screen, with its name written under its picture.' }
+        ] },
+
+      { key: 'volume', icon: 'volume', title: 'Louder, softer, and silent', sub: { faceid: 'The volume buttons and the Action button', home: 'The volume buttons and the silent switch' }, src: ['ip-buttons', 'ip-silent', 'ip-volume'],
+        why: 'The buttons on the left edge control the sound.',
+        steps: [
+          { say: 'The two buttons on the left edge are the *volume buttons*. Press the top one to make it louder, and the lower one to make it softer.', art: { s: 'lock', hl: ['volup', 'voldown'], label: 'Volume up', label2: 'Volume down' },
+            orb: { v: 'annotate', on: 'volup', t: 'Up is louder and down is softer, for music, videos and the ringer.' },
+            stuck: 'Hold the phone with the screen facing you. The volume buttons are on the left edge, toward the top.' },
+          { only: 'faceid', say: 'Newer iPhones have an *Action button* above the volume buttons. Press and hold it to turn Silent mode on. Press and hold it again to turn the sound back on.', art: { s: 'lock', hl: ['action'], label: 'Action button' },
+            stuck: 'Some iPhones have a small switch there instead of a button. Flip it toward the back of the phone for silent, and toward the front for sound.' },
+          { only: 'home', say: 'Above the volume buttons there’s a small *Ring/Silent switch*. Flip it toward the back of the phone to silence it, and toward the front to turn the sound back on.', art: { s: 'lock', hl: ['switch'], label: 'Ring/Silent switch' },
+            stuck: 'When you can see a little orange on the switch, the phone is silent. Alarms you set in the Clock app still ring.' }
+        ] },
+
+      { key: 'home', icon: 'home', title: 'Go back to the Home Screen', sub: 'From anywhere, any time', src: ['ip-gestures'],
+        why: 'The Home Screen is where all your apps live. Whenever you feel lost, going home is a safe place to start.',
+        steps: [
+          { say: { faceid: 'From any app, swipe up from the very bottom edge of the screen. You’re back on the Home Screen.', home: 'From any app, press the *Home button* once. You’re back on the Home Screen.' },
+            art: { faceid: { s: 'app', hl: ['homebar'], g: 'swipeup', label: 'Swipe up' }, home: { s: 'app', hl: ['homebtn'], label: 'Home button' } },
+            orb: { faceid: { v: 'spotlight', on: 'homebar', t: 'This little line is always your way home.' }, home: { v: 'spotlight', on: 'homebtn', t: 'One press of this button always takes you home.' } },
+            stuck: { faceid: 'Start your finger right on the bottom edge, on the little line, and slide up quickly.', home: 'A single quick press is all it takes. Two quick presses open a different screen, so press just once.' } }
+        ] },
+
+      { key: 'apps', icon: 'apps', title: 'Open an app, and close one that’s stuck', sub: 'Tap to open, swipe up to close', src: ['ip-quit', 'ip-close'],
+        why: 'Every square picture on the Home Screen is an app. Here’s how to open one, and how to close one that stops working.',
+        steps: [
+          { say: 'To open an app, tap its picture once on the Home Screen.', art: { s: 'home', hl: ['apps'] },
+            stuck: 'A light, quick tap works best. If something unexpected opens, go back to the Home Screen and try again.' },
+          { say: { faceid: 'If an app stops working, swipe up from the bottom edge and pause in the middle of the screen. You’ll see all your open apps.', home: 'If an app stops working, press the Home button twice quickly. You’ll see all your open apps.' },
+            art: { faceid: { s: 'switcher', hl: ['homebar'], g: 'swipeupshort' }, home: { s: 'switcher', hl: ['homebtn'], label: 'Press twice' } },
+            stuck: { faceid: 'Slide up slowly from the bottom and stop halfway, holding your finger still for a moment before you lift it.', home: 'Press twice, quickly, the way you’d knock twice on a door.' } },
+          { say: 'Swipe left or right to find the app, then swipe up on it to close it. Tap it on the Home Screen to open it fresh.', art: { s: 'switcher', hl: ['card'], g: 'swipecard' },
+            stuck: 'Closing apps doesn’t save battery, so you only need this when an app isn’t working.' }
+        ] },
+
+      { key: 'control-center', icon: 'controls', title: 'Wi-Fi and screen brightness', sub: 'Control Center', src: ['ip-cc'],
+        why: 'Control Center holds the switches you reach for most, like Wi-Fi, brightness and volume.',
+        steps: [
+          { say: { faceid: 'Swipe down from the *top-right corner* of the screen. Control Center opens.', home: 'Swipe up from the bottom edge of the screen. Control Center opens.' },
+            art: { faceid: { s: 'cc', g: 'swipedown' }, home: { s: 'cc', g: 'swipeupshort' } },
+            stuck: { faceid: 'Start your finger on the far right of the very top edge, above the battery picture, and slide down.', home: 'Start your finger on the bottom edge and slide up. On a Home button iPhone, that’s where Control Center lives.' } },
+          { say: 'Drag the *brightness* slider up to make the screen brighter, or down to make it dimmer.', art: { s: 'cc', hl: ['brightness'], label: 'Brightness' },
+            orb: { v: 'spotlight', on: 'brightness', t: 'This tall slider with the little sun is the brightness.' },
+            stuck: 'Put one finger on the slider and slide it slowly up or down without lifting.' },
+          { say: 'Tap the *Wi-Fi* button to disconnect from Wi-Fi, and tap it again to reconnect.', art: { s: 'cc', hl: ['wifi'], label: 'Wi-Fi' },
+            stuck: 'Tap it once and wait a moment. Tap it again if you change your mind.' },
+          { say: { faceid: 'To close Control Center, swipe up from the bottom of the screen.', home: 'To close Control Center, press the Home button.' },
+            art: { faceid: { s: 'cc', hl: ['homebar'], g: 'swipeupshort' }, home: { s: 'cc', hl: ['homebtn'] } }, stuck: 'You can also just wait. Nothing you changed will be lost.' }
+        ] },
+
+      { key: 'calls', icon: 'call', title: 'Answer a call and hang up', sub: 'The green and red buttons', src: ['ip-answer', 'ip-call'],
+        why: 'When the phone rings, two big buttons do almost everything.',
+        steps: [
+          { say: 'When a call comes in, tap the green *Answer* button. If the phone is locked, slide the slider instead.', art: { s: 'call', hl: ['answer'], label: 'Answer' },
+            orb: { v: 'spotlight', on: 'answer', t: 'Green answers the call. Red sends it to voicemail.' },
+            stuck: 'If you’re not ready, that’s all right. Press the side button once to quiet the ringing, and call them back when you are.' },
+          { say: 'To hang up when you’re done, tap the red *End Call* button.', art: { s: 'oncall', hl: ['end'], label: 'End Call' },
+            stuck: 'Tap it once and wait a moment. If the call is still going, tap it once more.' }
+        ] },
+
+      { key: 'bigger-words', icon: 'text', title: 'Make the words bigger', sub: 'One slider in Settings', src: ['font'],
+        why: 'If the words are hard to read, you can make them bigger in Mail, Messages, Notes and many other apps.',
+        steps: [
+          { say: 'Open *Settings*, then tap *Display & Brightness*.', art: { s: 'settings', hl: ['display'], label: 'Display & Brightness' },
+            stuck: 'Settings is one of the apps on your Home Screen, with its name written under its picture.' },
+          { say: 'Tap *Text Size*, then drag the slider to the right. The words grow as you go.', art: { s: 'textsize', hl: ['textslider'], label: 'Drag right' },
+            orb: { v: 'annotate', on: 'textslider', t: 'Slide right for bigger words and left for smaller ones.' },
+            stuck: 'If the words get so big that buttons are hard to tap, slide back to the left a little.' }
+        ],
+        note: 'Want them even bigger? Open Settings, tap Accessibility, then Display & Text Size, then *Larger Text*.' },
+
+      { key: 'frozen', icon: 'frozen', title: 'When the screen freezes', sub: 'A firm restart', src: ['ip-force', 'ip-black'],
+        why: 'If the screen won’t respond to anything, Apple\u2019s answer is a firm restart, called a force restart.',
+        steps: [
+          { say: 'First, wait a moment. Then try closing the app you were in, the way you learned in the lesson on apps.', art: { s: 'switcher', hl: ['card'], g: 'swipecard' },
+            stuck: 'If nothing on the screen moves at all, go on to the next step.' },
+          { say: 'Press and quickly let go of *volume up*. Then press and quickly let go of *volume down*.', art: { s: 'app', hl: ['volup', 'voldown'], label: 'Volume up', label2: 'Volume down' },
+            orb: { v: 'annotate', on: 'volup', t: 'Two quick taps, up and then down, and don’t hold either one.' },
+            stuck: 'These are quick taps, one after the other. It’s fine to try the whole thing again from the start.' },
+          { say: 'Now press and hold the *side button*. Keep holding until the Apple logo appears, which can take more than 10 seconds.', art: { s: 'logo', hl: ['side'], label: 'Hold' },
+            stuck: 'Keep holding even when the screen goes dark. Let go only when you see the Apple logo. If it still won’t start, charge it for an hour and try again.' }
+        ],
+        note: { faceid: 'These are Apple\u2019s steps for iPhones with up-to-date software. On an older iPhone 7, hold the side button and volume down together instead.', home: 'These are Apple\u2019s steps for iPhone SE and other iPhones with up-to-date software. On an older iPhone 7, hold the side button and volume down together. On an iPhone 6s or older, hold the Home button and the side or top button together.' } }
+    ],
+    help: {
+      lede: 'Some things are better with a person to ask. Ask for help when:',
+      when: [
+        'The screen stays dark even after charging for an hour.',
+        'It asks for a passcode or a password you don’t know.',
+        'A message you didn’t expect asks you to pay, or to call a number.',
+        'You’ve tried a lesson twice and it still won’t go.'
+      ],
+      person: 'A person is always glad to help, so please don’t wait. Email help@tristianwalker.com from any phone or computer. Say which device you have and what you see on the screen.',
+      src: ['ip-black']
+    },
+    next: { title: 'Ready for the next climb?', text: 'When these feel easy, the iPhone guidebook shows you shortcuts like taking a picture of your screen and talking instead of typing.', href: '/play/phone/iphone/', button: 'Go to the iPhone guidebook' }
+  };
+</script>
+<script src="/play/basics/basics.js"></script>
+<script src="/play/kit/install.js" data-sw="/play/sw.js" data-scope="/play/" data-name="Shortcut Climb" data-icon="/play/apple-touch-icon.png?v=tw3" data-mount="main" data-where="afterbegin" data-flush defer></script>
+</body>
+</html>

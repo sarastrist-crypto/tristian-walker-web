@@ -4,7 +4,7 @@
 //   node scripts/social-kit/render.mjs --guides   writes *-guides.png review copies
 //                                                 with the platform safe areas drawn
 //
-// Fonts: Merriweather and Lato are fetched from Google Fonts with curl (curl
+// Fonts: Instrument Serif and Manrope are fetched from Google Fonts with curl (curl
 // honours the session proxy and CA bundle; Chromium does not), cached under
 // .fonts/, and inlined as base64 woff2 so the render cannot silently fall back.
 // Before any file is written, every face the kit uses is measured against a
@@ -27,7 +27,7 @@ const GUIDES = process.argv.includes('--guides');
 // --only=<id> renders one format and leaves every other file untouched.
 const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
 const FONT_DIR = path.join(HERE, '.fonts');
-const CSS_URL = 'https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@400;700;900&display=block';
+const CSS_URL = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=block';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
 
 function curl(url, out) {
@@ -53,12 +53,26 @@ function fontFaces() {
 
 // [family, weight, style] for every face the kit actually renders.
 const FACES = [
-  ['Merriweather', 900, 'normal'], ['Merriweather', 700, 'normal'], ['Merriweather', 700, 'italic'],
-  ['Lato', 400, 'normal'], ['Lato', 700, 'normal'],
+  ['Instrument Serif', 400, 'normal'], ['Instrument Serif', 400, 'italic'],
+  ['Manrope', 500, 'normal'], ['Manrope', 700, 'normal'], ['Manrope', 800, 'normal'],
 ];
 
 const P = 'public/brand/social';
 const FORMATS = [
+  // Episode tiles for the Show section, drawn in the site's own look (December 5, 2026).
+  { id: 'episode-1', out: 'public/uploads/episode-1-tile.jpg', kind: 'tile', w: 1600, h: 900, u: 1,
+    safe: { x: 110, y: 120, w: 820, h: 660 }, arch: { x: 990, y: 70, w: 520, h: 830 },
+    orbs: [[0, 0, 0], [0, 0, 0], [0, 0, 0]],
+    tag: 'Episode 1', title: 'Talk.<br><em>Don’t type.</em>',
+    line: 'Say what you saw on the job, and let<br>your phone write the quote. You set the prices.' },
+  // The /starter-kit page: a tile with the porch photo in the arch.
+  { id: 'share-card-kit', out: 'public/brand/share-card-kit.jpg', kind: 'tile', w: 1200, h: 630, u: 0.64,
+    photo: 'public/kit/porch-together.jpg', photoPos: '38% 30%',
+    safe: { x: 80, y: 95, w: 620, h: 440 }, arch: { x: 760, y: 60, w: 360, h: 520 },
+    orbs: [[0, 0, 0], [0, 0, 0], [0, 0, 0]],
+    tag: 'Free for beginners', title: 'The Plain English<br><em>Starter Kit.</em>',
+    line: 'Practice games and guides for your<br>phone and computer. No cost.' },
+
   { id: 'share-card', out: 'public/brand/share-card.jpg', kind: 'card', w: 1200, h: 630, u: 1,
     portraitW: 520, safe: { x: 80, y: 60, w: 580, h: 510 },
     orbs: [[-340, -300, 620], [360, 360, 520], [-220, 380, 460]] },
@@ -125,7 +139,7 @@ try {
   for (const f of FORMATS.filter(x => !ONLY || x.id === ONLY)) {
     const html = template
       .replace('%%FONTS%%', () => fontsCss)
-      .replace('%%PORTRAIT%%', () => portrait)
+      .replace('%%PORTRAIT%%', () => f.photo ? 'data:image/jpeg;base64,' + fs.readFileSync(path.join(ROOT, f.photo)).toString('base64') : portrait)
       .replace('%%FORMAT%%', () => JSON.stringify({ ...f, guides: GUIDES }));
     const page = await browser.newPage({ viewport: { width: f.w, height: f.h }, deviceScaleFactor: 1 });
     await page.setContent(html, { waitUntil: 'load' });

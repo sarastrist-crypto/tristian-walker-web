@@ -1,0 +1,3018 @@
+{
+ "_note": "Shortcut Climb teaching videos, Windows edition: one short per shortcut, played by /play/kit/intro.js. Every key, effect and claim is from shortcuts/windows/rounds.json (shortcuts, rounds, setup, after lines, pick options and why lines, takeaways), read November 25, 2026. Tone follows the coach voice rewrite of the same day. Narration audio is recorded separately.",
+ "videos": [
+  {
+   "key": "copy",
+   "title": "Copy",
+   "sub": "Ctrl + C",
+   "level": 1,
+   "practice": "r1",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "copy",
+     "num": "Ctrl + C",
+     "title": "*Copy*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Makes a copy of what is highlighted and holds it, ready to paste."
+      },
+      {
+       "k": "b",
+       "text": "Nothing moves until you paste."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Welcome to Copy, and it's a friendly one. It makes a copy of whatever you've highlighted, and holds it for you, ready to paste.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "Nothing moves or disappears when you copy, so it's a safe one to try.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "Email from Ellie",
+      "html": "Hi! The recital is <mark data-k=\"hl\">Saturday at 2 o'clock</mark>. See you there! Love, Ellie"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Ctrl"
+      },
+      {
+       "k": "k2",
+       "label": "C"
+      }
+     ],
+     "toast": "Copied. Your computer is holding it for you, out of sight.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Here's Ellie's email about her piano recital, and we'd like to keep the time. So first we highlight it, and it turns blue.",
+       "do": [
+        "cls:hl:on"
+       ],
+       "hold": 0.6
+      },
+      {
+       "who": "grace",
+       "say": "Now hold down Control with one finger, and keep it held down the whole time.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "While you're still holding it, give the C key one quick tap, and that's the whole trick.",
+       "do": [
+        "cls:k2:tap"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "You won't see anything move, and that's normal. Let go, and your computer is quietly holding the time for you.",
+       "do": [
+        "rm:k1:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Copy never removes anything. The email is just as it was."
+      },
+      {
+       "k": "b",
+       "text": "Nothing is sent. Copy stays on your computer."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Some people worry that copying takes the words out of the email, but it doesn't. The email stays exactly as it was.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And nothing gets sent to Ellie, either, because a copy stays right there on your own computer.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Ctrl + C",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Highlight it, then Ctrl + C."
+      },
+      {
+       "k": "b",
+       "text": "Nothing moves until you paste."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So to recap, highlight what you want, hold Control, and tap C. Nothing moves until you paste.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Level 1: The Big Three",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Copy the recital time",
+     "setup": "Your granddaughter Ellie emailed the time of her piano recital. Keep a copy of it.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Now it's your turn, and I'll be right here with you. Highlight the time, hold Control, and tap C.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "paste",
+   "title": "Paste",
+   "sub": "Ctrl + V",
+   "level": 1,
+   "practice": "r2",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "paste",
+     "num": "Ctrl + V",
+     "title": "*Paste*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Drops in whatever you copied, right where your cursor is."
+      },
+      {
+       "k": "b",
+       "text": "Paste it as many times as you like."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Paste is the partner to Copy. It drops in whatever you copied, right where your cursor is, so you never have to retype a thing.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And you can paste the same words again and again, until you copy something new.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "My notes",
+      "html": "Recital: <span class=\"ins\" data-k=\"ins\">Saturday at 2 o'clock</span>"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Ctrl"
+      },
+      {
+       "k": "k2",
+       "label": "V"
+      }
+     ],
+     "toast": "There it is. No typing.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Ellie's recital time is still copied, and now your notes are open, with the cursor waiting right after the word Recital."
+      },
+      {
+       "who": "grace",
+       "say": "So hold down Control, and keep it held down while we do the next part.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Now, while you're still holding it, give the V key one quick tap, and watch your notes.",
+       "do": [
+        "cls:k2:tap",
+        "cls:ins:on"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "And there it is, with no typing at all! Let go of both keys, and the time is sitting right in your notes.",
+       "do": [
+        "rm:k1:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "It is not used up. Paste it as many times as you like."
+      },
+      {
+       "k": "b",
+       "text": "No restart needed."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Some people think a paste uses up what you copied, but it doesn't. You can paste it as many times as you like.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And there's no need to restart anything. What you copied stays put until you copy something new.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Ctrl + V",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Ctrl + V drops in what you copied."
+      },
+      {
+       "k": "b",
+       "text": "As many times as you like."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So that's Paste. Hold Control, and tap V, and it drops in what you copied, as many times as you like.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Level 1: The Big Three",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Paste it in",
+     "setup": "You copied the recital time. Now put it in your notes so you do not forget.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! The time is already copied, so open your notes, hold Control, and tap V. I'll be cheering you on.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "undo",
+   "title": "Undo",
+   "sub": "Ctrl + Z",
+   "level": 1,
+   "practice": "r3",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "undo",
+     "num": "Ctrl + Z",
+     "title": "*Undo*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Takes back your last step."
+      },
+      {
+       "k": "b",
+       "text": "Press again to go back further."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Undo is your safety net. It takes back your last step, so if something lands in the wrong place, you can simply undo it.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "Press it again, and it goes back further, so try things freely.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "Grocery list",
+      "html": "Milk, eggs, and bread. <span class=\"gone\" data-k=\"gone\">Saturday at 2 o'clock</span>"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Ctrl"
+      },
+      {
+       "k": "k2",
+       "label": "Z"
+      }
+     ],
+     "toast": "Gone, as if it never happened.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Oh dear, the recital time landed in your grocery list by mistake. But no harm done, because this is where Undo comes in."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down Control first, the same as before, and keep it held down.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Now, while you're still holding it, tap the Z key just once.",
+       "do": [
+        "cls:k2:tap",
+        "cls:gone:off"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "And it's gone, as if it never happened! Let go of both keys, and your list is just how it was.",
+       "do": [
+        "rm:k1:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "No need to start the whole list over. Undo again."
+      },
+      {
+       "k": "b",
+       "text": "Undo is quicker and keeps your work."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Made two mistakes in a row? No need to start the list over. In most programs, you press Undo again to go back one more step.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And please don't close the window without saving, either. Undo is quicker, and it keeps all of your work.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Ctrl + Z",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Ctrl + Z is your safety net."
+      },
+      {
+       "k": "b",
+       "text": "Try things. You can always take it back."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So remember, hold Control, and tap Z. It's your safety net, so go ahead and try things, because you can always take it back.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Level 1: The Big Three",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Oops, take it back",
+     "setup": "The recital time landed in your grocery list by mistake. No harm done.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! Take back that last paste with Control and Z. And remember, you can always undo it again if you need to.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cut",
+   "title": "Cut",
+   "sub": "Ctrl + X",
+   "level": 2,
+   "practice": "r4",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "cut",
+     "num": "Ctrl + X",
+     "title": "*Cut*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Lifts out what is highlighted so you can paste it somewhere else."
+      },
+      {
+       "k": "b",
+       "text": "Copy leaves the original in place."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Cut is how you move words from one place to another. It lifts out whatever is highlighted, so you can paste it somewhere else.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "Think of Cut as Copy's cousin. Copy leaves the original in place, but Cut takes it out.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "Church newsletter",
+      "html": "<mark data-k=\"hl\"><span class=\"gone\" data-k=\"gone\">Bake sale is Sunday after service.</span></mark> Welcome to our November newsletter."
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Ctrl"
+      },
+      {
+       "k": "k2",
+       "label": "X"
+      }
+     ],
+     "toast": "Lifted out and held, ready to paste.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "You're typing the church newsletter, and the bake sale sentence belongs at the end. So first we highlight it.",
+       "do": [
+        "cls:hl:on"
+       ],
+       "hold": 0.6
+      },
+      {
+       "who": "grace",
+       "say": "Now hold down Control, the way you did for Copy, and keep it held down.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "While you're still holding it, give the X key one quick tap.",
+       "do": [
+        "cls:k2:tap",
+        "cls:gone:off"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "The sentence lifts out and waits for you, ready to paste. Let go of both keys, and next you'd paste it at the end.",
+       "do": [
+        "rm:k1:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Cut takes it out. Copy leaves it."
+      },
+      {
+       "k": "b",
+       "text": "Cut does not delete it forever. It is held in the clipboard until you paste."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Cut and Copy feel alike, but they're not the same. Cut takes the words out, while Copy leaves them right where they were.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And Cut doesn't delete anything for good, either. It holds your words in the clipboard until you paste them.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Ctrl + X",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Ctrl + X then Ctrl + V."
+      },
+      {
+       "k": "b",
+       "text": "Moves words from one place to another."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So to move words without retyping them, hold Control and tap X, then hold Control and tap V where you want them to land.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Level 2: Tidy Up",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Move a sentence",
+     "setup": "You are typing the church newsletter, and one sentence is in the wrong place.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! Cut the bake sale sentence with Control and X, and then paste it at the end. You've got this.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "selectall",
+   "title": "Select all",
+   "sub": "Ctrl + A",
+   "level": 2,
+   "practice": "r5",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "all",
+     "num": "Ctrl + A",
+     "title": "Select *all*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Highlights everything in the window, top to bottom."
+      },
+      {
+       "k": "b",
+       "text": "Then you can copy it all in one go."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Select all highlights everything in the window, from the very top to the very bottom, in one move.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "It's just right when you want to copy a whole recipe to share.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "Aunt June's pound cake",
+      "html": "<mark data-k=\"hl\">2 cups flour, 1 cup butter, 1 cup sugar, 4 eggs, 1 teaspoon vanilla. Bake at 325 for one hour.</mark>"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Ctrl"
+      },
+      {
+       "k": "k2",
+       "label": "A"
+      }
+     ],
+     "toast": "Everything is highlighted, top to bottom.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Aunt June sent her pound cake recipe, and you'd like to share all of it with your sister. Let's grab the whole thing."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down Control first, and keep it held down while you do the next step.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Then, while you're still holding it, tap the A key just once.",
+       "do": [
+        "cls:k2:tap",
+        "cls:hl:on"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Everything's highlighted, from the top to the bottom! Let go of both keys, and you're ready to copy it with Control and C.",
+       "do": [
+        "rm:k1:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Typing over highlighted words replaces them. Undo brings them back."
+      },
+      {
+       "k": "b",
+       "text": "No need to ask Aunt June again. Undo is right there."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "If everything is highlighted and you bump a key, typing over highlighted words replaces them, and your recipe seems to vanish.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "Don't worry, and there's no need to ask Aunt June to send it again. Hold Control, tap Z, and it comes right back.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Ctrl + A",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Ctrl + A then Ctrl + C."
+      },
+      {
+       "k": "b",
+       "text": "Grabs everything in one go."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So hold Control and tap A to highlight everything, then hold Control and tap C to copy it. That grabs everything in one go.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Level 2: Tidy Up",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Grab the whole recipe",
+     "setup": "Aunt June sent her pound cake recipe. Copy all of it to share with your sister.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! Highlight the whole recipe with Control and A, and then copy it. Take your time, and I'll be right here.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "redo",
+   "title": "Redo",
+   "sub": "Ctrl + Y",
+   "level": 2,
+   "practice": "r6",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "redo",
+     "num": "Ctrl + Y",
+     "title": "*Redo*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Puts back what Undo took away."
+      },
+      {
+       "k": "b",
+       "text": "Undo steps back. Redo steps forward."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Redo is Undo's partner. It puts back whatever Undo took away, so if you went one step too far, you can walk forward again.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "Undo steps back, and Redo steps forward. They make a lovely pair.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "My notes",
+      "html": "Doctor visit Tuesday<span class=\"ins\" data-k=\"ins\">&nbsp;at 10</span>."
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Ctrl"
+      },
+      {
+       "k": "k2",
+       "label": "Y"
+      }
+     ],
+     "toast": "Back again. Redo walks forward.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Oops, you pressed Undo one time too many, and the appointment time disappeared. All that's left is Doctor visit Tuesday."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down Control first, just like you did with Undo, and keep it held.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Now, while you're still holding it, give the Y key one tap.",
+       "do": [
+        "cls:k2:tap",
+        "cls:ins:on"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "And the time is back! Let go of both keys, and your note says exactly what it did before.",
+       "do": [
+        "rm:k1:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Ctrl + Z steps back, so it won't bring the time back."
+      },
+      {
+       "k": "b",
+       "text": "Ctrl + V drops in what you copied."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "It's easy to reach for the wrong pair. Control and Z steps back, so that's the one that took your time away.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And Control and V is Paste, which drops in what you copied. So for walking forward again, it's Control and Y.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Ctrl + Y",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Ctrl + Z steps back."
+      },
+      {
+       "k": "b",
+       "text": "Ctrl + Y steps forward."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So Control and Z steps back, and Control and Y steps forward. Keep that pair in mind, and you'll never lose a step.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Level 2: Tidy Up",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Put it back",
+     "setup": "You pressed Undo one time too many, and the appointment time disappeared.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! Bring the appointment back with Control and Y. And if you ever go too far, you know just what to do.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "find",
+   "title": "Find",
+   "sub": "Ctrl + F",
+   "level": 3,
+   "practice": "r7",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "find",
+     "num": "Ctrl + F",
+     "title": "*Find*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Opens a small search box to find a word on the page."
+      },
+      {
+       "k": "b",
+       "text": "Type a word and it lights up."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Find opens a small search box, so you can look for any word on the page you're reading.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "You type a word, and every match lights up, so your eye can go straight to it.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "From your pharmacy",
+      "html": "Thank you for choosing us. Our hours have changed for the holidays. Your <mark data-k=\"hl\">refill</mark> number is 40817. Please bring your card when you pick up."
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Ctrl"
+      },
+      {
+       "k": "k2",
+       "label": "F"
+      }
+     ],
+     "toast": "A small box opened. Type a word and it lights up on the page.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "The pharmacy sent a long email, and somewhere in it is your refill number. Let's find it without reading every line."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down Control first, and keep it held down for the next step.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Then give the F key a quick tap, and a small box opens.",
+       "do": [
+        "cls:k2:tap"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Now you type the word refill, and every refill on the page lights up. Then your eye goes straight to the number.",
+       "do": [
+        "rm:k1:down",
+        "cls:hl:on",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Find only looks. It never changes anything."
+      },
+      {
+       "k": "b",
+       "text": "Find looks only at the page in front of you."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Find only looks, and it never changes a thing, so your email is perfectly safe.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And it searches only the page in front of you, not the whole internet.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Ctrl + F",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Ctrl + F finds any word on the page."
+      },
+      {
+       "k": "b",
+       "text": "It takes a second."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So hold Control, and tap F, and then type the word you want. It finds any word on the page in a second.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Level 3: Find Your Way",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Find the refill number",
+     "setup": "The pharmacy sent a long email. Somewhere in it is your refill number.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! Open the find box with Control and F, and type the word refill. Then you can copy the number you find.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "switch",
+   "title": "Switch windows",
+   "sub": "Alt + Tab",
+   "level": 3,
+   "practice": "r8",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "windows",
+     "num": "Alt + Tab",
+     "title": "Switch *windows*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Jumps between your open windows."
+      },
+      {
+       "k": "b",
+       "text": "Hold Alt, tap Tab, let go."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Alt and Tab jumps between the windows you have open, so you can hop from one to another without reaching for the mouse.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "The trick is easy to remember. Hold Alt, tap Tab, and then let go.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "Two windows are open",
+      "html": "Email: Can you send me the beach pictures?<br>Photos: Beach trip, 48 photos<br><span class=\"ins\" data-k=\"ins\">Photos are in front now.</span>"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Alt"
+      },
+      {
+       "k": "k2",
+       "label": "Tab"
+      }
+     ],
+     "toast": "You did not touch the mouse once.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your email and your photos are both open, and you're reading the email. Let's hop over to the photos."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down the Alt key, and keep holding it down the whole time.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Now, while you're still holding Alt, tap Tab once, and your photos come to the front.",
+       "do": [
+        "cls:k2:tap",
+        "cls:ins:on"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Then let go of both keys to choose that window. And that's a hop, without touching the mouse once.",
+       "do": [
+        "rm:k1:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Four windows open? Hold Alt, tap Tab twice, then let go."
+      },
+      {
+       "k": "b",
+       "text": "Hold the first key the whole time."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "With 4 windows open, you can reach the third by holding Alt, tapping Tab twice, and letting go. Each tap steps one window further.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "There's no need to close anything first, but do keep holding the first key the whole time.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Alt + Tab",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Alt + Tab."
+      },
+      {
+       "k": "b",
+       "text": "Hold the first key, tap the second, let go to choose."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So hold Alt, tap Tab, and let go to choose. Tap Tab again before you let go, and you'll step through more windows.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Level 3: Find Your Way",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Hop between windows",
+     "setup": "Your email and your photos are both open. Hop between them without the mouse.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! You're reading your email, so hop over to your photos with Alt and Tab. Then hop right back.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "search",
+   "title": "Search your computer",
+   "sub": "Windows key + S",
+   "level": 3,
+   "practice": "r9",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "find",
+     "num": "Windows key + S",
+     "title": "Search your *computer*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Opens search."
+      },
+      {
+       "k": "b",
+       "text": "Type the name of an app, a file or a setting."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Search looks across your whole computer, so when you can't remember where something lives, you just ask for it by name.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "You type the name of an app, a file or a setting, and your computer goes to find it.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "Your screen",
+      "html": "Email: Your share of the dinner bill is below.<br><span class=\"ins\" data-k=\"ins\">Search is open.</span>"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Windows key"
+      },
+      {
+       "k": "k2",
+       "label": "S"
+      }
+     ],
+     "toast": "A search box is waiting. Type what you want.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "You need the calculator, and you have no idea where it lives. No problem, because we can search for it."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down the Windows key first, and keep it held down for the next step.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Then, while you're still holding it, tap the S key just once.",
+       "do": [
+        "cls:k2:tap",
+        "cls:ins:on"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "And a search box is waiting for you. Type a few letters, like calc, press Enter, and you're on your way.",
+       "do": [
+        "rm:k1:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Windows key + S looks across the whole computer."
+      },
+      {
+       "k": "b",
+       "text": "Ctrl + F looks inside the page you are reading."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Here's a pair that gets mixed up. The Windows key and S searches your whole computer, but to find a word inside the page you're reading, it's Control and F.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And Alt and Tab is a different job again. That one hops between your open windows.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Windows key + S",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Windows key + S finds apps and files."
+      },
+      {
+       "k": "b",
+       "text": "Ctrl + F finds words on a page."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So the Windows key and S finds apps and files, while Control and F finds words on a page. Two shortcuts, two different jobs.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Level 3: Find Your Way",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Find the calculator",
+     "setup": "You need the calculator and have no idea where it lives. Search for it.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! Open search with the Windows key and S, and look for the calculator. A few letters is plenty.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "snap",
+   "title": "Snap left",
+   "sub": "Windows key + Left arrow",
+   "level": 4,
+   "practice": "r10",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "split",
+     "num": "Windows key + Left arrow",
+     "title": "Snap *left*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Sends the window to the left half of the screen."
+      },
+      {
+       "k": "b",
+       "text": "Put two things side by side."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Snap left sends the window you're in to the left half of your screen, so two things can sit side by side.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "It's lovely for reading a recipe while you write a shopping list.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "Aunt June's pound cake",
+      "html": "2 cups flour, 1 cup butter, 1 cup sugar, 4 eggs, 1 teaspoon vanilla.<br><span class=\"ins\" data-k=\"ins\">Recipe is on the left.</span>"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Windows key"
+      },
+      {
+       "k": "k2",
+       "label": "Left arrow"
+      }
+     ],
+     "toast": "Windows offers to fill the right side.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "You want to read Aunt June's recipe while you write your shopping list, so let's put the two side by side."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down the Windows key first, and keep it held down for the next step.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Now, while you're still holding it, tap the Left arrow just once.",
+       "do": [
+        "cls:k2:tap",
+        "cls:ins:on"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "The recipe slides to the left half, and Windows offers to fill the right side. Click your list, and it takes the other half.",
+       "do": [
+        "rm:k1:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Windows key + Right arrow sends a window to the right half."
+      },
+      {
+       "k": "b",
+       "text": "Alt + Tab hops between windows. It does not move them."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "To send a window to the right half instead, use the same keys with the other arrow. That's the Windows key and the Right arrow.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "Alt and Tab is great for hopping between windows, but remember that it only hops. It doesn't move a window.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Windows key + Left arrow",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Windows key + Left arrow."
+      },
+      {
+       "k": "b",
+       "text": "An arrow puts a window on that half of the screen."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So the Windows key and an arrow put a window on that half of the screen. For the left half, tap the Left arrow.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Level 4: Two Windows",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Side by side",
+     "setup": "You want to read a recipe while you write the shopping list. Put them side by side.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! The recipe is in front, so send it to the left half with the Windows key and the Left arrow.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "desktop",
+   "title": "Show desktop",
+   "sub": "Windows key + D",
+   "level": 4,
+   "practice": "r11",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "desktop",
+     "num": "Windows key + D",
+     "title": "Show *desktop*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Tucks every window away."
+      },
+      {
+       "k": "b",
+       "text": "Press again to bring them back."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Show desktop tucks every open window out of the way, so you can see your desktop.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And when you're ready, you press it again, and they all come back, just as you left them.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "Your screen",
+      "html": "<span class=\"gone\" data-k=\"gone\">Email, Photos and My notes are all open.</span><br><span class=\"ins\" data-k=\"ins\">Your desktop is clear.</span>"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Windows key"
+      },
+      {
+       "k": "k2",
+       "label": "D"
+      }
+     ],
+     "toast": "Every window is tucked away. Nothing was closed.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Too many windows are open, and you need a file that's sitting on your desktop. So let's clear the way."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down the Windows key first, and keep it held down for the next step.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Then, while you're still holding it, tap the D key just once.",
+       "do": [
+        "cls:k2:tap",
+        "cls:gone:off",
+        "cls:ins:on"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Every window is tucked away, and nothing was closed. Press the same keys again, and they all come right back.",
+       "do": [
+        "rm:k1:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "They were only hidden. Nothing was lost."
+      },
+      {
+       "k": "b",
+       "text": "All of them were tucked away, and none closed."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "It can look like your windows closed, but they were only tucked away. Nothing was lost, and your work is still there.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And it hides all of them at once, not just the email. Press the same keys, and every one comes right back.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Windows key + D",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Windows key + D hides everything."
+      },
+      {
+       "k": "b",
+       "text": "Press again to bring it back."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So the Windows key and D hides everything, and the same keys bring it all back. Nothing gets closed along the way.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Level 4: Two Windows",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Clear the clutter",
+     "setup": "Too many windows are open and you need a file sitting on your desktop.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! Clear the way with the Windows key and D, and then bring everything back with the same two keys.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "shot",
+   "title": "Screenshot",
+   "sub": "Windows key + Shift + S",
+   "level": 4,
+   "practice": "r12",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "camera",
+     "num": "Windows key + Shift + S",
+     "title": "*Screenshot*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Drag a box around part of the screen."
+      },
+      {
+       "k": "b",
+       "text": "The picture goes to the clipboard."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Screenshot lets you take a picture of part of your screen, so you can show someone exactly what you're seeing.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "You drag a box around the part you want, and the picture goes to the clipboard.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "watch",
+     "screen": {
+      "os": "windows",
+      "app": "Mail",
+      "card": {
+       "head": "Low disk space.",
+       "text": "You are running out of disk space on Local Disk (C:)."
+      },
+      "target": {
+       "x": 8,
+       "y": 36,
+       "w": 46,
+       "h": 22
+      },
+      "chat": {
+       "title": "Your AI chat",
+       "ask": "What does this message mean?"
+      },
+      "dest": {
+       "x": 66,
+       "y": 64.5,
+       "w": 17
+      },
+      "alt": "A drawn Windows screen: the screen dims, the crosshair drags a box around a message, and the picture is pasted into an AI chat with a question under it."
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Windows"
+      },
+      {
+       "k": "k2",
+       "label": "Shift"
+      },
+      {
+       "k": "k3",
+       "label": "S"
+      }
+     ],
+     "then": {
+      "label": "Then paste it",
+      "keys": [
+       {
+        "k": "k4",
+        "label": "Ctrl"
+       },
+       {
+        "k": "k5",
+        "label": "V"
+       }
+      ]
+     },
+     "toast": "The picture went to the clipboard.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "A strange message popped up. Let's take a picture of it, and ask an AI chat what it means.",
+       "hold": 0.6
+      },
+      {
+       "who": "grace",
+       "say": "Hold down the Windows key and the Shift key together, and keep them both held down.",
+       "do": [
+        "cls:k1:down",
+        "cls:k2:down"
+       ],
+       "hold": 0.6
+      },
+      {
+       "who": "grace",
+       "say": "Now tap the S key just once. The screen dims, and your pointer turns into a crosshair.",
+       "do": [
+        "cls:k3:tap",
+        "cls:scr:dim",
+        "cls:ptr:cross",
+        "cls:ptr:p1"
+       ],
+       "hold": 0.6
+      },
+      {
+       "who": "grace",
+       "say": "Press and hold, and drag a box around just the message.",
+       "do": [
+        "in:box",
+        "cls:box:drag",
+        "cls:ptr:p2"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Let go, and click! The picture goes to the clipboard, ready to paste.",
+       "do": [
+        "rm:k1:down",
+        "rm:k2:down",
+        "cls:box:done",
+        "rm:scr:dim",
+        "in:flash",
+        "in:clip",
+        "rm:ptr:cross",
+        "in:toast"
+       ],
+       "hold": 0.6
+      },
+      {
+       "who": "grace",
+       "say": "Now click in your AI chat, and press Control and V to paste it in.",
+       "do": [
+        "in:chat",
+        "cls:ptr:p3",
+        "cls:input:hot",
+        "in:thenlab",
+        "cls:k4:down",
+        "cls:k5:tap",
+        "cls:clip:fly",
+        "cls:clip:gone",
+        "in:att"
+       ],
+       "hold": 0.6
+      },
+      {
+       "who": "grace",
+       "say": "There it is. Now type your question, and send it.",
+       "do": [
+        "rm:k4:down",
+        "in:type",
+        "cls:ptr:away"
+       ],
+       "hold": 0.8
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "The picture waits in the clipboard, the same holding spot as copied words."
+      },
+      {
+       "k": "b",
+       "text": "It is not sent until you paste it and send the email."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "After you take the picture, it waits in the clipboard, the same holding spot your copied words go to. Nothing goes to the trash.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And nothing is sent to Sam yet. It only goes when you paste it into your email and send it.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Windows key + Shift + S",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Windows key + Shift + S."
+      },
+      {
+       "k": "b",
+       "text": "Drag a box, then paste it anywhere."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So hold the Windows key and Shift together, tap S, and drag a box. Then you can paste the picture anywhere you like.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Level 4: Two Windows",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "A picture of the screen",
+     "setup": "A strange message popped up. Take a picture of it and send it to your grandson.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! Take a picture of just the message with the Windows key, Shift and S. Then paste it into your email to Sam.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "plain",
+   "title": "Paste plain text",
+   "sub": "Ctrl + Shift + V",
+   "level": 6,
+   "practice": "p1",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "text",
+     "num": "Ctrl + Shift + V",
+     "title": "Paste *plain* text",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Pastes just the words, without the fancy fonts and colors."
+      },
+      {
+       "k": "b",
+       "text": "Works in most apps."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Paste plain text pastes just the words, without the fancy fonts and colors that came along for the ride.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "It works in most apps, and it's handy for an email, a form, or an AI helper.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "AI helper",
+      "html": "<span class=\"ins\" data-k=\"ins\">Just the words came across.</span>"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Ctrl"
+      },
+      {
+       "k": "k2",
+       "label": "Shift"
+      },
+      {
+       "k": "k3",
+       "label": "V"
+      }
+     ],
+     "toast": "The big letters and colors stayed behind.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "You copied a recipe from a website, and it came with big fancy letters and colors. Now your AI helper is open and waiting."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down Control and Shift together, and keep them both held down.",
+       "do": [
+        "cls:k1:down",
+        "cls:k2:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Now, while you're still holding them, tap the V key just once.",
+       "do": [
+        "cls:k3:tap",
+        "cls:ins:on"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Just the words came across, and the big letters and colors stayed behind. Let go of all three keys, and that's it.",
+       "do": [
+        "rm:k1:down",
+        "rm:k2:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "It is for words. A picture has no fonts to remove."
+      },
+      {
+       "k": "b",
+       "text": "A normal paste is fine most days. Plain is the fix when the look comes along too."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "This one is for words, so it won't help with a picture, because a picture has no fonts to remove.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And a normal paste is perfectly fine most days. Reach for plain paste when the fancy look comes along too.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Ctrl + Shift + V",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Ctrl + Shift + V."
+      },
+      {
+       "k": "b",
+       "text": "Pastes just the words, in most apps."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So hold Control and Shift, and tap V. It pastes just the words, in most apps, and leaves the fancy look behind.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Power User",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Just the words",
+     "setup": "You copied a recipe from a website, and it came with big fancy letters and colors. Paste just the words into your AI helper.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! The recipe line is copied, so paste just the words into your AI helper with Control, Shift and V.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "voice",
+   "title": "Talk instead of type",
+   "sub": "Windows key + H",
+   "level": 6,
+   "practice": "p2",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "mic",
+     "num": "Windows key + H",
+     "title": "Talk instead of *type*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Starts voice typing."
+      },
+      {
+       "k": "b",
+       "text": "Speak, and your words appear wherever the cursor is."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Voice typing lets you speak instead of type. You talk, and your words appear wherever the cursor is.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "It's a gentle way to ask a long question, because you can just say it out loud.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "AI helper",
+      "html": "<span class=\"ins\" data-k=\"mic\">A microphone appeared.</span><br><span class=\"gone off\" data-k=\"words\">What does prior authorization mean on my insurance letter?</span>"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Windows key"
+      },
+      {
+       "k": "k2",
+       "label": "H"
+      }
+     ],
+     "toast": "Your words appear right in the box.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Typing a long question is slow, so let's ask your AI helper out loud. The cursor is already in the AI box."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down the Windows key first, and keep it held down for the next step.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Then, while you're still holding it, tap the H key just once.",
+       "do": [
+        "cls:k2:tap",
+        "cls:mic:on"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "A microphone appears. You say your question out loud, and your words show up in the box, right where the cursor is.",
+       "do": [
+        "rm:k1:down",
+        "rm:words:off",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "The words are typed right into the box. No file, and nothing is sent."
+      },
+      {
+       "k": "b",
+       "text": "It can mishear a name or two, so read it over before you send."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Click where you want the words first. They're typed right into the box, not saved as a recording, and nothing gets sent to anyone.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "Before you send it, give it a quick read, because voice typing can mishear a name or two. There's no need to shout.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Windows key + H",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Windows key + H starts voice typing."
+      },
+      {
+       "k": "b",
+       "text": "Click where the words should go first."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So click where you want the words, then press the Windows key and H, and start talking. Then read it over before you send.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Power User",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Talk instead of type",
+     "setup": "Typing a long question is slow. Ask your AI helper out loud instead.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! Start voice typing with the Windows key and H, and ask your question out loud. Take your time with it.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bigger",
+   "title": "Make it bigger",
+   "sub": "Windows key + Plus (+)",
+   "level": 6,
+   "practice": "p3",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "zoom",
+     "num": "Windows key + Plus (+)",
+     "title": "Make it *bigger*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Opens Magnifier, which zooms in on the screen."
+      },
+      {
+       "k": "b",
+       "text": "Windows key + Esc closes it."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Make it bigger opens Magnifier, which zooms in on the screen, so small print becomes easy to read.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "There's no prize for squinting, so use it any time the print is too small to read comfortably.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "Pharmacy refill",
+      "html": "Your refill of lisinopril is ready for pickup after 3 PM on Thursday.<br><span class=\"ins\" data-k=\"ins\">Magnifier is open.</span>"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Windows key"
+      },
+      {
+       "k": "k2",
+       "label": "Plus"
+      }
+     ],
+     "toast": "Magnifier opened, and everything is zoomed in.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "The print on your pharmacy page is tiny, so let's make it bigger."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down the Windows key first, and keep it held down for the next step.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Then, while you're still holding it, tap the Plus key just once.",
+       "do": [
+        "cls:k2:tap",
+        "cls:ins:on"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Magnifier opens, and everything is zoomed in. To put it back, you press the Windows key and Esc.",
+       "do": [
+        "rm:k1:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Windows key + Esc closes Magnifier."
+      },
+      {
+       "k": "b",
+       "text": "Undo is for words, so Ctrl + Z will not close it."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "To put things back to normal, press the Windows key and Esc, which closes Magnifier. Control and Z is for words, so it won't close it.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And you can use it on words, pictures and whole pages, as often as you like. There's no need to turn anything off.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Windows key + Plus (+)",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Windows key + Plus zooms in."
+      },
+      {
+       "k": "b",
+       "text": "Windows key + Esc puts it back."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So the Windows key and Plus zooms in, and the Windows key and Esc puts it back. Use it as often as you like.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Power User",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Make it bigger",
+     "setup": "The print on your pharmacy page is tiny. Make it bigger so you can read it.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! Make the page bigger with the Windows key and Plus, and then put it back to normal when you're ready.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lock",
+   "title": "Lock your screen",
+   "sub": "Windows key + L",
+   "level": 6,
+   "practice": "p4",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "lock",
+     "num": "Windows key + L",
+     "title": "Lock your *screen*",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Locks the computer while you step away."
+      },
+      {
+       "k": "b",
+       "text": "Everything stays open underneath."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Lock your screen locks the computer while you step away, so nobody can read what's on it.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And everything stays open underneath, so you can pick up right where you left off.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "Email from your bank",
+      "html": "<span class=\"gone\" data-k=\"gone\">Your statement for November is ready to view.</span><br><span class=\"ins\" data-k=\"ins\">Locked. Sign in to continue.</span>"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Windows key"
+      },
+      {
+       "k": "k2",
+       "label": "L"
+      }
+     ],
+     "toast": "Locked. Your email is hidden until you sign back in.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "You're stepping away from the computer at the library, and you don't want anyone reading your email. So let's lock it."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down the Windows key first, and keep it held down for the next step.",
+       "do": [
+        "cls:k1:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Then, while you're still holding it, tap the L key just once.",
+       "do": [
+        "cls:k2:tap",
+        "cls:gone:off",
+        "cls:ins:on"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Locked, and your email is hidden until you sign back in. It all stays open underneath, just as you left it.",
+       "do": [
+        "rm:k1:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Locking only hides it. Nothing closed, and the computer stays on."
+      },
+      {
+       "k": "b",
+       "text": "Sign in again with your password or PIN."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Locking doesn't close anything, and it doesn't turn the computer off. It only hides your work, and the computer stays on.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "To get back in, just sign in again, like when you turn it on. Your password or PIN gets you right back, so there's no need to restart.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Windows key + L",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Windows key + L."
+      },
+      {
+       "k": "b",
+       "text": "Locks your computer in one move."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So the Windows key and L locks your computer in one move. Everything stays open underneath, ready for when you're back.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Power User",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Lock up",
+     "setup": "You are stepping away from the computer at the library. Lock it so nobody can read your email.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! You're stepping away at the library, so lock the computer with the Windows key and L.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "unfreeze",
+   "title": "Unfreeze a stuck app",
+   "sub": "Ctrl + Shift + Esc",
+   "level": 6,
+   "practice": "p5",
+   "scenes": [
+    {
+     "kind": "lesson",
+     "icon": "bolt",
+     "num": "Ctrl + Shift + Esc",
+     "title": "Unfreeze a *stuck* app",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Opens Task Manager."
+      },
+      {
+       "k": "b",
+       "text": "End an app that has stopped responding."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Unfreeze opens Task Manager, where you can end an app that has stopped responding.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "Anything you hadn't saved in that app may be lost, so use it only when an app is truly stuck.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "keys",
+     "doc": {
+      "label": "Web browser (Not responding)",
+      "html": "The page stopped moving, and clicking does nothing.<br><span class=\"ins\" data-k=\"ins\">Task Manager is open.</span>"
+     },
+     "keys": [
+      {
+       "k": "k1",
+       "label": "Ctrl"
+      },
+      {
+       "k": "k2",
+       "label": "Shift"
+      },
+      {
+       "k": "k3",
+       "label": "Esc"
+      }
+     ],
+     "toast": "Task Manager opened, with a list of your apps.",
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your web browser froze, and nothing you click does anything. So it's time to open Task Manager."
+      },
+      {
+       "who": "grace",
+       "say": "Hold down Control and Shift together, and keep them both held down.",
+       "do": [
+        "cls:k1:down",
+        "cls:k2:down"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Now, while you're still holding them, tap the Esc key just once.",
+       "do": [
+        "cls:k3:tap",
+        "cls:ins:on"
+       ],
+       "hold": 0.8
+      },
+      {
+       "who": "grace",
+       "say": "Task Manager opens, with a list of your apps. Pick the browser that froze, and then click End task.",
+       "do": [
+        "rm:k1:down",
+        "rm:k2:down",
+        "in:toast"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "shield",
+     "num": "A slip to avoid",
+     "title": "Watch out for *this*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Only the stuck one. Leave the rest alone."
+      },
+      {
+       "k": "b",
+       "text": "Slow is not stuck. Give it a minute first."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Only close the app that froze, wherever it sits on the list, and leave all the others alone.",
+       "do": [
+        "in:card",
+        "in:a"
+       ]
+      },
+      {
+       "who": "grace",
+       "say": "And give it a minute first. Slow isn't the same as stuck, and unsaved work in that app may be lost.",
+       "do": [
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "lesson",
+     "icon": "key",
+     "num": "Ctrl + Shift + Esc",
+     "title": "One more *look*.",
+     "lines": [
+      {
+       "k": "a",
+       "text": "Ctrl + Shift + Esc."
+      },
+      {
+       "k": "b",
+       "text": "Opens Task Manager for a stuck app."
+      }
+     ],
+     "beats": [
+      {
+       "who": "grace",
+       "say": "So hold Control and Shift, and tap Escape, and Task Manager opens for a stuck app. Give it a minute first, though.",
+       "do": [
+        "in:card",
+        "in:a",
+        "in:b"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ready",
+     "eyebrow": "Power User",
+     "title": "Try it yourself",
+     "with": "grace",
+     "role": "Unfreeze it",
+     "setup": "Your web browser froze. Nothing you click does anything.",
+     "button": "Back to the game",
+     "practice": true,
+     "beats": [
+      {
+       "who": "grace",
+       "say": "Your turn! The browser froze, so open Task Manager with Control, Shift and Escape, and pick the one that's stuck.",
+       "do": [
+        "in:card",
+        "in:go"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
