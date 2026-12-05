@@ -1146,8 +1146,8 @@
   }
   function helpCard() {
     var H = B.help;
-    return '<section class="card bx-help" id="help" aria-labelledby="bxHelp">' + tile('help') + '<div><h2 id="bxHelp">When to call for help</h2><p>' + em(H.lede) + '</p><ul>' + H.when.map(function (w) { return '<li>' + em(v(w)) + '</li>'; }).join('') + '</ul>' +
-      '<p class="bx-person">' + em(H.person) + '</p><a class="gk-btn blue bx-tel" href="tel:+18139556273">Call 813-955-6273</a>' + srcLine(H.src) + '</div></section>';
+    return '<section class="card bx-help" id="help" aria-labelledby="bxHelp">' + tile('help') + '<div><h2 id="bxHelp">When to ask for help</h2><p>' + em(H.lede) + '</p><ul>' + H.when.map(function (w) { return '<li>' + em(v(w)) + '</li>'; }).join('') + '</ul>' +
+      '<p class="bx-person">' + em(H.person) + '</p><a class="gk-btn blue bx-tel" href="mailto:help@tristianwalker.com">Email for help</a>' + srcLine(H.src) + '</div></section>';
   }
 
   var cur = null, si = 0;
@@ -1177,7 +1177,7 @@
       '<div class="bx-ask"><p class="bx-q">' + (last ? 'Did that work?' : 'Did that work?') + '</p><div class="bx-acts">' +
       '<button type="button" class="gk-btn gold" data-bx="yes">' + (last ? 'Yes. I finished this lesson' : 'Yes, it worked. Next step') + '</button>' +
       '<button type="button" class="gk-btn plain" data-bx="stuck" aria-expanded="false" aria-controls="bxStuck">I&#8217;m stuck</button></div>' +
-      '<div class="bx-stuck" id="bxStuck" hidden><p>' + em(v(s.stuck) || B.stuckDefault) + '</p><p class="bx-stuck-more">Still stuck? That&#8217;s all right. <a href="#help" data-bx="help">See when to call for help</a>.</p></div></div>' +
+      '<div class="bx-stuck" id="bxStuck" hidden><p>' + em(v(s.stuck) || B.stuckDefault) + '</p><p class="bx-stuck-more">Still stuck? That&#8217;s all right. <a href="#help" data-bx="help">See when to ask for help</a>.</p></div></div>' +
       (si > 0 ? '<button type="button" class="bx-backstep" data-bx="prev">&#8592; Go back a step</button>' : '') +
       (cur.note && last ? '<p class="pg-note">' + em(v(cur.note)) + '</p>' : '') +
       srcLine(v(s.src) || cur.src) + '</div></section>';

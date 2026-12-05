@@ -132,7 +132,7 @@ export default function OlderPhones() {
           </p>
           <p>
             If your phone can’t update, a computer or tablet works just as well. If you get stuck, email{' '}
-            <a href="mailto:tristian@cobbledworks.com">tristian@cobbledworks.com</a>.
+            <a href="mailto:help@tristianwalker.com">help@tristianwalker.com</a>.
           </p>
           <a href="/starter-kit" className="btn btn-ink">Back to the Starter Kit <span className="arrow" aria-hidden>→</span></a>
         </div>

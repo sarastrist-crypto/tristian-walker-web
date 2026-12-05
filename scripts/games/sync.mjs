@@ -113,7 +113,14 @@ function rewrite(s, rel) {
     .replace(/\/game-kit\//g, '/play/kit/')
     .replace(/\/shortcuts\//g, '/play/')
     .replace(/(["'])\/shortcuts\1/g, '$1/play$1')
-    .replace(/Call or text CobbledWorks at/g, 'Call or text Tristian at')
+    // Help is email only, at help@tristianwalker.com (Tristian, December 5, 2026:
+    // "Email only making a general like help@tristianwalker.com"). No phone line.
+    .replace(/Call or text CobbledWorks at 813-955-6273, and if no one picks up, leave a message\./g,
+      'Email help@tristianwalker.com from any phone or computer. Say which device you have and what you see on the screen.')
+    .replace(/href="tel:\+18139556273">Call 813-955-6273</g, 'href="mailto:help@tristianwalker.com">Email for help<')
+    .replace(/When to call for help/g, 'When to ask for help')
+    .replace(/See when to call for help/g, 'See when to ask for help')
+    .replace(/Some things are better with a person beside you\. Call for help when:/g, 'Some things are better with a person to ask. Ask for help when:')
     .replace(/to go with your class\./g, 'to go with the Starter Kit.')
     .replace(/CobbledWorks/g, 'Tristian Walker')
     .replace(/Playfair Display/g, 'Instrument Serif')
@@ -168,7 +175,7 @@ const left = [];
     if (e.isDirectory()) { walk(p); continue; }
     if (!TEXT.test(e.name)) continue;
     const t = fs.readFileSync(p, 'utf8');
-    for (const re of [/CobbledWorks/, /cobbledworks\.com/, /["'(]\/shortcuts\//, /["'(]\/game-kit\//, /\/agent-line\/assets/, /comet-mark/, /Playfair/])
+    for (const re of [/813-955-6273/, /tel:\+1813/, /CobbledWorks/, /cobbledworks\.com/, /["'(]\/shortcuts\//, /["'(]\/game-kit\//, /\/agent-line\/assets/, /comet-mark/, /Playfair/])
       if (re.test(t)) left.push(`${path.relative(ROOT, p)}: ${re}`);
   }
 })(OUT);

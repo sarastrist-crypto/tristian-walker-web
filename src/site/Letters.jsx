@@ -76,7 +76,7 @@ export default function Letters() {
                 {status === 'loading' ? 'Saving…' : <>Send me the letters <span className="arrow" aria-hidden>→</span></>}
               </button>
               {status === 'error' && (
-                <p className="letters-err" role="alert">That didn’t save. Please try again, or email tristian@cobbledworks.com.</p>
+                <p className="letters-err" role="alert">That didn’t save. Please try again, or email help@tristianwalker.com.</p>
               )}
             </form>
           )}

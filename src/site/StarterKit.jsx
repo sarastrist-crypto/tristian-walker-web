@@ -114,7 +114,7 @@ function Gate({ onDone }) {
         {status === 'loading' ? 'Opening…' : <>Open my Starter Kit <span className="arrow" aria-hidden>→</span></>}
       </button>
       {status === 'error' && (
-        <p className="kit-err" role="alert">That didn’t save. Please try again, or email tristian@cobbledworks.com and I’ll send the links myself.</p>
+        <p className="kit-err" role="alert">That didn’t save. Please try again, or email help@tristianwalker.com and we’ll send the links to you.</p>
       )}
       <p className="kit-fine">No cost and nothing to install from an app store. I’ll send a short note now and then, and you can leave whenever you like.</p>
     </form>
