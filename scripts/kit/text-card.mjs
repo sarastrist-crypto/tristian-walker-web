@@ -7,7 +7,7 @@
 //
 // Four of the kit's own photos, each with a slow push, joined by soft dissolves, ending on
 // the porch photo as it eases back to rest and the kit mark fades in on the sky.
-//   node scripts/kit/text-card.mjs
+//   node scripts/kit/text-card.mjs [kit | watch]
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -21,19 +21,29 @@ const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'kitcard-'));
 const W = 1200, H = 630, FPS = 30, X = 0.7;   // X: dissolve length in seconds
 
 // fx, fy: where the push heads, as a fraction of the slack (0 left/top, 1 right/bottom)
-const SHOTS = [
-  { img: 'kit/iphone-in-hand.jpg', sec: 2.3, z: [1, 1.09], fx: 0.6, fy: 0.45 },
-  { img: 'kit/at-the-computer.jpg', sec: 2.3, z: [1, 1.08], fx: 0.55, fy: 0.5 },
-  { img: 'kit/learning-at-home.jpg', sec: 2.3, z: [1, 1.08], fx: 0.35, fy: 0.3 },
-  { img: 'kit/porch-together.jpg', sec: 3.6, z: [1.1, 1], fx: 0.5, fy: 0.4, settle: 2.3 },
-];
+const CARDS = {
+  kit: { out: 'kit/text-card', mark: 'play/mark.svg', shots: [
+    { img: 'kit/iphone-in-hand.jpg', sec: 2.3, z: [1, 1.09], fx: 0.6, fy: 0.45 },
+    { img: 'kit/at-the-computer.jpg', sec: 2.3, z: [1, 1.08], fx: 0.55, fy: 0.5 },
+    { img: 'kit/learning-at-home.jpg', sec: 2.3, z: [1, 1.08], fx: 0.35, fy: 0.3 },
+    { img: 'kit/porch-together.jpg', sec: 3.6, z: [1.1, 1], fx: 0.5, fy: 0.4, settle: 2.3 },
+  ] },
+  // The commercial's card (/watch): the truck home at five, the evening table, then him.
+  watch: { out: 'watch/text-card', mark: 'brand/favicon.svg', shots: [
+    { img: 'watch/truck.jpg', sec: 2.6, z: [1, 1.08], fx: 0.45, fy: 0.6 },
+    { img: 'watch/table.jpg', sec: 2.6, z: [1.02, 1.09], fx: 0.55, fy: 0.45 },
+    { img: 'watch/portrait.jpg', sec: 3.8, z: [1.1, 1], fx: 0.5, fy: 0.35, settle: 2.5 },
+  ] },
+};
+const CARD = CARDS[process.argv[2] || 'kit'];
+const SHOTS = CARD.shots;
 
 // The kit mark, drawn from public/play/mark.svg, for the last shot's sky.
 const MARK = path.join(TMP, 'mark.png'), MS = 92;
 {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: MS, height: MS } });
-  const svg = fs.readFileSync(path.join(PUB, 'play/mark.svg'), 'utf8').replace('<svg ', `<svg width="${MS}" height="${MS}" `);
+  const svg = fs.readFileSync(path.join(PUB, CARD.mark), 'utf8').replace('<svg ', `<svg width="${MS}" height="${MS}" `);
   await p.setContent(`<body style="margin:0;background:transparent">${svg}</body>`);
   await p.screenshot({ path: MARK, omitBackground: true });
   await b.close();
@@ -61,11 +71,11 @@ parts.slice(1).forEach((p, i) => {
 const total = parts.reduce((s, p) => s + p.sec, 0) - X * (parts.length - 1);
 const fadeAt = (total - 1.5).toFixed(2);
 chain += `[${parts.length}:v]format=rgba,fade=in:st=${fadeAt}:d=0.9:alpha=1[m];${last}[m]overlay=x=${W - MS - 40}:y=36:shortest=0[v]`;
-const MP4 = path.join(PUB, 'kit/text-card.mp4'), JPG = path.join(PUB, 'kit/text-card.jpg');
+const MP4 = path.join(PUB, CARD.out + '.mp4'), JPG = path.join(PUB, CARD.out + '.jpg');
 ff([...parts.flatMap((p) => ['-i', p.out]), '-loop', '1', '-t', total.toFixed(3), '-i', MARK,
   '-filter_complex', chain, '-map', '[v]', '-t', total.toFixed(3), '-c:v', 'libx264', '-preset', 'slow', '-crf', '21',
   '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', MP4]);
 // The still card is the film's own last frame, so the two can never disagree.
 ff(['-sseof', '-0.05', '-i', MP4, '-frames:v', '1', '-q:v', '3', JPG]);
 const mb = (f) => (fs.statSync(f).size / 1e6).toFixed(2);
-console.log(`wrote public/kit/text-card.mp4 (${total.toFixed(1)}s, ${mb(MP4)} MB) and text-card.jpg (${mb(JPG)} MB)`);
+console.log(`wrote public/${CARD.out}.mp4 (${total.toFixed(1)}s, ${mb(MP4)} MB) and .jpg (${mb(JPG)} MB)`);
