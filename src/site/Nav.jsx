@@ -39,7 +39,7 @@ export default function Nav() {
           {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>
         <a href={BOOK_MAIL} className="btn btn-ink nav-cta">Book a talk</a>
-        <a href={BOOK_MAIL} className="btn btn-marker nav-book">Book</a>
+        <a href={BOOK_MAIL} className="btn btn-marker nav-book">Book a talk</a>
         <button
           type="button"
           className="nav-burger"
@@ -60,7 +60,7 @@ export default function Nav() {
         .nav-mark { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; margin-right: auto; min-height: 44px; }
         .nav-mono { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: var(--marker); font-family: var(--mono); font-weight: 600; font-size: 14px; letter-spacing: .02em; }
         .nav-name { font-weight: 800; font-size: 16px; letter-spacing: -.01em; white-space: nowrap; }
-        @media (max-width: 359px) { .nav-name { display: none; } }
+        @media (max-width: 419px) { .nav-name { display: none; } }
         .nav-links { display: flex; gap: .25rem; }
         .nav-links a { text-decoration: none; font-weight: 600; font-size: 15px; padding: .7rem .8rem; border-radius: 8px; color: var(--slate); transition: color .2s ease, background-color .2s ease; }
         .nav-links a:hover { color: var(--ink); background: rgba(255,211,110,0.45); }

@@ -46,7 +46,7 @@ export default function Show() {
         .show-play { position: absolute; right: 5%; bottom: 7%; width: clamp(52px, 7vw, 76px); height: clamp(52px, 7vw, 76px); display: grid; place-items: center;
           border-radius: 50%; background: var(--marker); color: var(--ink); box-shadow: 0 0 0 10px rgba(255,211,110,.28); transition: transform .4s var(--ease); }
         .show-poster:hover .show-play { transform: scale(1.08); }
-        @media (max-width: 900px) { .show-grid { grid-template-columns: 1fr; } .show-media { order: -1; } }
+        @media (max-width: 900px) { .show-grid { grid-template-columns: 1fr; } }
         @media (max-width: 480px) { .show-ctas .btn { width: 100%; } }
         @media (prefers-reduced-motion: reduce) { .show-poster, .show-play { transition: none; } .show-poster:hover, .show-poster:hover .show-play { transform: none; } }
       `}</style>
