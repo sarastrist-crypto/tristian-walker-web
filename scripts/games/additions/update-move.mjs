@@ -40,7 +40,7 @@ export const MOVES = {
   },
   android: {
     key: 'update-phone', icon: 'update', scene: 'update', level: 'start',
-    title: 'Update your phone and Chrome', sub: 'Settings › Play Store',
+    title: 'Update your phone and Chrome', sub: 'Phone: Settings › System · Chrome: Play Store',
     why: 'An up-to-date phone is safer, and Chrome shows these lessons the way they should look.',
     alt: 'A drawn Android phone: Wi-Fi and charging come on, About phone shows the Android version, System then Software updates downloads an update, and the Play Store updates Chrome.',
     steps: [
@@ -92,7 +92,7 @@ export const SCENE = `update: function (os) {
         '<div class="panel" data-k="psu"><div class="sc-top">Software updates</div><div class="upd-card"><b>System update</b>' +
         '<p>An update is ready for your phone.</p><span class="upd-btn" data-k="dl">Download and install</span>' +
         '<div class="upd-prog" data-k="prog"><div class="ubar" data-k="bar"><b></b></div><small class="dling">Downloading</small><small class="dled">Downloaded. Follow the steps to install.</small></div></div></div>' +
-        '<div class="panel" data-k="pplay"><div class="sc-top">Google Play<span class="pfp" data-k="pfp"></span></div>' +
+        '<div class="panel" data-k="pplay"><div class="sc-top">Google Play<span class="pfp" data-k="pfp">M</span></div>' +
         '<div class="play-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
         '<div class="menu pmenu" data-k="pmenu"><span data-k="mad">Manage apps &amp; device</span><span>Settings</span></div></div>' +
         '<div class="panel" data-k="pmanage"><div class="sc-top">Manage apps &amp; device</div><p class="upd-h">Updates available</p>' +
@@ -102,7 +102,7 @@ export const SCENE = `update: function (os) {
 
 export const CSS = `
 /* ---- Update your phone (this edition, December 5, 2026) ---- */
-.sc-top .st-ic { margin-left: auto; font: 800 4cqw/1 Manrope, sans-serif; padding: 1.6cqw 2.8cqw; border-radius: 99px; background: #E9DFD2; color: #2B211A; opacity: 0; transform: scale(.7); transition: opacity .35s, transform .35s; }
+.sc-top .st-ic { margin-left: auto; font: 800 4.4cqw/1 Manrope, sans-serif; padding: 1.6cqw 2.4cqw; border-radius: 99px; background: #E9DFD2; color: #2B211A; opacity: 0; transform: scale(.7); transition: opacity .35s, transform .35s; }
 .sc-top .st-ic + .st-ic { margin-left: 1.4cqw; }
 .sc-top .st-ic.bolt { background: #2F7D4F; color: #fff; }
 .sc-top .st-ic.on { opacity: 1; transform: none; }
@@ -110,7 +110,7 @@ export const CSS = `
 .set-row.hot .val { color: #2B211A; }
 .upd-card { margin: 4cqw; padding: 4.4cqw; border-radius: 4cqw; background: #FFFBF4; box-shadow: 0 .6cqw 2.4cqw rgba(43, 33, 26, .12); }
 .upd-card b { display: block; font: 800 6cqw/1.2 Manrope, sans-serif; }
-.upd-card small { display: block; font: 700 4.4cqw/1.3 Manrope, sans-serif; color: #6B5B4E; margin-top: 1.4cqw; }
+.upd-card small { display: block; font: 700 4.6cqw/1.3 Manrope, sans-serif; color: #6B5B4E; margin-top: 1.4cqw; }
 .upd-card p { margin: 2.4cqw 0 3cqw; font: 500 4.6cqw/1.4 Manrope, sans-serif; color: #3A2D24; }
 .upd-btn { display: inline-block; font: 800 4.8cqw/1 Manrope, sans-serif; color: #A2412A; padding: 2.6cqw 0; transition: color .3s, background .3s; border-radius: 2cqw; }
 .upd-btn.hot { background: #F4E3CF; padding: 2.6cqw 2cqw; }
@@ -131,12 +131,12 @@ export const CSS = `
 .app-bar { margin: 0 6cqw; opacity: 0; transition: opacity .3s; }
 .app-bar.run { opacity: 1; }
 .app-bar b { background: #2F7D4F; }
-.upd-h { margin: 4cqw 6cqw 1cqw; font: 800 4cqw/1.2 Manrope, sans-serif; }
+.upd-h { margin: 4cqw 6cqw 1cqw; font: 800 4.6cqw/1.2 Manrope, sans-serif; }
 .app-row i.chrome { border-radius: 50%; background: conic-gradient(#D9483B 0 33%, #F2B42C 0 66%, #2F9B57 0); box-shadow: inset 0 0 0 1.6cqw #fff, inset 0 0 0 2.6cqw #4A86E8; }
 .sc-top .back { font: 700 4.4cqw/1 Manrope, sans-serif; color: #A2412A; padding: 1.6cqw 2cqw 1.6cqw 0; margin-right: 1cqw; border-radius: 2cqw; transition: background .3s; }
 .sc-top .back.arrow { font-size: 6cqw; }
 .sc-top .back.hot { background: #F4E3CF; padding-left: 2cqw; }
-.sc-top .pfp { margin-left: auto; width: 8cqw; height: 8cqw; border-radius: 50%; background: linear-gradient(150deg, #FFD36E, #E0673F); }
+.sc-top .pfp { margin-left: auto; width: 9cqw; height: 9cqw; border-radius: 50%; background: linear-gradient(150deg, #FFD36E, #E0673F); display: grid; place-items: center; font: 800 4.6cqw/1 Manrope, sans-serif; color: #2B211A; }
 .play-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4cqw; padding: 6cqw; }
 .play-grid i { aspect-ratio: 1; border-radius: 4cqw; background: #E9DFD2; }
 .pmenu { right: 5%; top: 14%; left: auto; flex-direction: column; align-items: stretch; }

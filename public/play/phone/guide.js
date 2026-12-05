@@ -120,7 +120,7 @@
         '<div class="panel" data-k="psu"><div class="sc-top">Software updates</div><div class="upd-card"><b>System update</b>' +
         '<p>An update is ready for your phone.</p><span class="upd-btn" data-k="dl">Download and install</span>' +
         '<div class="upd-prog" data-k="prog"><div class="ubar" data-k="bar"><b></b></div><small class="dling">Downloading</small><small class="dled">Downloaded. Follow the steps to install.</small></div></div></div>' +
-        '<div class="panel" data-k="pplay"><div class="sc-top">Google Play<span class="pfp" data-k="pfp"></span></div>' +
+        '<div class="panel" data-k="pplay"><div class="sc-top">Google Play<span class="pfp" data-k="pfp">M</span></div>' +
         '<div class="play-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
         '<div class="menu pmenu" data-k="pmenu"><span data-k="mad">Manage apps &amp; device</span><span>Settings</span></div></div>' +
         '<div class="panel" data-k="pmanage"><div class="sc-top">Manage apps &amp; device</div><p class="upd-h">Updates available</p>' +
