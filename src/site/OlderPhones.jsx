@@ -80,7 +80,9 @@ export default function OlderPhones() {
           check, one step at a time.
         </p>
 
-        <div className="op-tabs" role="radiogroup" aria-label="Your phone">
+        <fieldset className="op-pick">
+        <legend className="op-legend">Choose your phone, and the steps below change to match it:</legend>
+        <div className="op-tabs">
           {[['iphone', 'iPhone'], ['android', 'Android phone']].map(([v, l]) => (
             <label key={v} className={`door${os === v ? ' door-on' : ''}`}>
               <input type="radio" name="os" value={v} checked={os === v} onChange={() => setOs(v)} />
@@ -88,6 +90,7 @@ export default function OlderPhones() {
             </label>
           ))}
         </div>
+        </fieldset>
 
         {os === 'iphone' ? (
           <>
@@ -148,7 +151,9 @@ export default function OlderPhones() {
         .op-h1 { font-size: clamp(2.8rem, 6vw, 4.8rem); margin: 1.2rem 0 1.2rem; letter-spacing: -0.02em; }
         .op-h1 em { color: var(--signal); }
         .op-lede { font-size: clamp(1.15rem, 1.6vw, 1.3rem); line-height: 1.6; color: var(--slate); max-width: 34em; }
-        .op-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0 1.6rem; }
+        .op-pick { border: 0; padding: 0; margin: 2rem 0 1.6rem; }
+        .op-legend { font-weight: 700; font-size: 1.08rem; margin-bottom: .8rem; padding: 0; }
+        .op-tabs { display: flex; flex-wrap: wrap; gap: .6rem; }
         .op-tabs .door { min-height: 52px; font-size: 17px; padding: 0 1.4rem; }
         .op-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
         .op-step { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.4rem 1.4rem 1.5rem; box-shadow: var(--shadow); }
@@ -171,7 +176,7 @@ export default function OlderPhones() {
         .op-kit-h { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1rem; }
         .op-kit p { font-size: 1.1rem; line-height: 1.65; color: var(--ink-2); margin-bottom: 1rem; }
         .op-kit .btn { margin-top: .4rem; }
-        .op-src { margin-top: 2rem; font-size: 15px; line-height: 1.6; color: var(--slate); }
+        .op-src { margin-top: 2rem; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
         @media (max-width: 480px) { .op-step { grid-template-columns: 1fr; gap: .4rem; } .op-kit .btn { width: 100%; } }
       `}</style>
     </section>
