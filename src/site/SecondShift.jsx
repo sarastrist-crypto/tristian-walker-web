@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Mark, Reveal, useOn } from './useOn';
 
 // Sourced from his own bio on this site (CILB resume, November 2026).
@@ -13,15 +14,21 @@ const CREDS = [
 const CHORES = ['Quotes.', 'Invoices.', 'The angry email.', 'Next week’s schedule.', 'A review to answer.', 'The tech who didn’t show.'];
 
 export function Creds() {
+  const [paused, setPaused] = useState(false);
   const row = CREDS.map((c) => <li key={c}>{c}</li>);
   return (
-    <div className="creds on-ink" aria-label="Credentials">
+    <div className={`creds on-ink${paused ? ' creds-paused' : ''}`} aria-label="Credentials">
+      <button type="button" className="creds-btn" aria-pressed={paused} onClick={() => setPaused((v) => !v)}>
+        {paused ? 'Play' : 'Pause'}<span className="sr-only"> the moving credentials</span>
+      </button>
       <ul className="creds-track">
         {row}
         {CREDS.map((c) => <li key={`b-${c}`} aria-hidden>{c}</li>)}
       </ul>
       <style>{`
-        .creds { overflow: hidden; border-block: 2px solid var(--ink); }
+        .creds { overflow: hidden; border-block: 2px solid var(--ink); position: relative; }
+        .creds-btn { position: absolute; right: 0; top: 0; bottom: 0; z-index: 2; min-width: 88px; padding: 0 1.1rem; border: 0; background: var(--ink); color: var(--marker); font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; box-shadow: -24px 0 24px var(--ink); }
+        .creds-paused .creds-track, .creds:focus-within .creds-track { animation-play-state: paused; }
         .creds-track { list-style: none; margin: 0; padding: 1.1rem 0; display: flex; width: max-content; animation: credsRoll 46s linear infinite; }
         .creds:hover .creds-track { animation-play-state: paused; }
         .creds-track li { font-family: var(--mono); font-size: 14px; letter-spacing: .06em; color: var(--paper); white-space: nowrap; padding: 0 2rem; display: flex; align-items: center; gap: 2rem; }
@@ -30,6 +37,7 @@ export function Creds() {
         @media (prefers-reduced-motion: reduce) {
           .creds-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; padding: 1.1rem 1rem; row-gap: .6rem; }
           .creds-track li[aria-hidden] { display: none; }
+          .creds-btn { display: none; }
         }
       `}</style>
     </div>

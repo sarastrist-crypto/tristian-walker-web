@@ -79,6 +79,7 @@ export default function Nav() {
         }
         @media (prefers-reduced-motion: reduce) {
           .sheet-links a:not(.btn) { opacity: 1; transform: none; transition: none; }
+          .nav, .burger i, .nav-links a { transition: none; }
         }
       `}</style>
     </header>

@@ -11,6 +11,7 @@
   --slate:      #565B63;   /* muted text on paper, 6.2:1 */
   --stone:      #9EA2A8;   /* muted text on ink, 7.4:1 */
   --rule:       rgba(20, 22, 26, 0.12);
+  --edge:       rgba(20, 22, 26, 0.42);  /* control borders at rest, 3:1 on white */
   --marker:     #FFDF3D;   /* the highlighter */
   --signal:     #E5481F;   /* large type and marks only, never small text on paper */
 
@@ -24,6 +25,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
   background: var(--paper);

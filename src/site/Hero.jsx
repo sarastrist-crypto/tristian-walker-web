@@ -52,7 +52,10 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">Speaker · Educator · Host of AI in Plain English</p>
+          <div className="hero-top">
+            <img className="hero-avatar" src="/brand/tristian-portrait-2026-12.jpg" alt="" width="64" height="64" />
+            <p className="eyebrow">Speaker · Educator · Host of AI in Plain English</p>
+          </div>
           <h1 className="hero-h1">
             AI, in <em className="hero-em">plain English.</em>
           </h1>
@@ -89,6 +92,8 @@ export default function Hero() {
           -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 60%, transparent);
                   mask-image: linear-gradient(180deg, transparent, #000 20%, #000 60%, transparent); }
         .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+        .hero-top { display: flex; align-items: center; gap: .9rem; }
+        .hero-avatar { display: none; width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 8%; border: 2px solid var(--ink); background: #fff; box-shadow: 3px 3px 0 var(--marker); }
         .hero-h1 { font-size: clamp(3.5rem, 7.6vw, 7.6rem); margin: 1.4rem 0 1.6rem; letter-spacing: -0.03em; }
         .hero-em { background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 82% / 0% 34%; padding: 0 .06em; margin: 0 -.06em;
           -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: heroSweep 1.1s .45s var(--ease) forwards; }
@@ -127,6 +132,7 @@ export default function Hero() {
           .tr { position: relative; left: auto; right: auto; margin: -3.5rem 1rem 0; }
           .hero-frame { box-shadow: 10px 10px 0 var(--ink); }
         }
+        @media (max-width: 920px) { .hero-avatar { display: block; } .hero-top .eyebrow::before { display: none; } }
         @media (max-width: 480px) {
           .hero-ctas .btn { width: 100%; }
           .tr { margin: -3rem .5rem 0; }

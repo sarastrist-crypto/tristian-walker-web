@@ -108,7 +108,7 @@ export default function Letters() {
         .letters-lede { font-size: 1.15rem; line-height: 1.7; color: var(--slate); max-width: 30em; }
         .letters-card { background: var(--card); border: 2px solid var(--ink); border-radius: 22px; padding: clamp(1.5rem, 3.5vw, 2.4rem); box-shadow: 12px 12px 0 var(--marker); }
         .letters-doors { border: 0; padding: 0; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: .5rem; }
-        .door { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 2px solid var(--rule); font-weight: 700; font-size: 15px; cursor: pointer; transition: border-color .2s ease, background-color .2s ease; }
+        .door { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 2px solid var(--edge); font-weight: 700; font-size: 15px; cursor: pointer; transition: border-color .2s ease, background-color .2s ease; }
         .door input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
         .door-on { border-color: var(--ink); background: var(--marker); }
         .door:has(input:focus-visible) { outline: 3px solid var(--signal); outline-offset: 3px; }
@@ -116,13 +116,14 @@ export default function Letters() {
         .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
         @media (max-width: 420px) { .field-row { grid-template-columns: 1fr; } }
         .field span { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); margin-bottom: .4rem; }
-        .field input { width: 100%; min-height: 54px; padding: 0 1rem; border-radius: 12px; border: 2px solid var(--rule); background: var(--paper); font: 500 17px var(--sans); color: var(--ink); transition: border-color .2s ease; }
+        .field input { width: 100%; min-height: 54px; padding: 0 1rem; border-radius: 12px; border: 2px solid var(--edge); background: var(--paper); font: 500 17px var(--sans); color: var(--ink); transition: border-color .2s ease; }
         .field input:focus { border-color: var(--ink); outline: none; }
         .letters-btn { width: 100%; margin-top: .4rem; }
         .letters-btn[disabled] { opacity: .7; cursor: progress; }
         .letters-err { margin-top: 1rem; color: #A32E10; font-weight: 600; }
         .letters-done-h { font-family: var(--serif); font-size: 2.2rem; line-height: 1.1; margin-bottom: .6rem; }
         .letters-done p:not(.letters-done-h) { color: var(--slate); }
+        @media (prefers-reduced-motion: reduce) { .door, .field input { transition: none; } }
         @media (max-width: 860px) { .letters-grid { grid-template-columns: 1fr; } .letters-card { box-shadow: 8px 8px 0 var(--marker); } }
       `}</style>
     </section>
