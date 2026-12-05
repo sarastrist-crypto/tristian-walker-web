@@ -50,7 +50,8 @@ fs.mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch();
 try {
   for (const which of ['mac', 'windows']) {
-    const html = template.replace('%%FONTS%%', () => fonts).replace('%%DATA%%', () => JSON.stringify({ ...data, which }));
+    const mark = fs.readFileSync(path.join(HERE, '../../public/brand/favicon.svg'), 'utf8').trim();
+    const html = template.replaceAll('%%MARK%%', () => mark).replace('%%FONTS%%', () => fonts).replace('%%DATA%%', () => JSON.stringify({ ...data, which }));
     const page = await browser.newPage({ viewport: { width: 816, height: 1056 } });
     await page.setContent(html, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);

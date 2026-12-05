@@ -14,7 +14,8 @@ body { font-family: 'Manrope', sans-serif; color: #2B211A; -webkit-print-color-a
 .top { position: relative; display: flex; align-items: center; justify-content: space-between; }
 .kit { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #6B5B4E; display: flex; align-items: center; gap: 9px; }
 .kit i { display: inline-block; width: 24px; height: 8px; background: #FFD36E; border-radius: 2px; }
-.mono { width: 40px; height: 40px; border-radius: 10px; background: #2B211A; color: #FFD36E; display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+.mono { width: 40px; height: 40px; display: block; }
+.mono svg { width: 40px; height: 40px; display: block; }
 h1 { position: relative; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 44px; line-height: 1; margin: .12in 0 .05in; }
 h1 em { font-style: italic; background: linear-gradient(#FFD36E, #FFD36E) no-repeat 0 86% / 100% 36%; padding: 0 .05em; }
 .lede { position: relative; font-size: 16px; line-height: 1.45; color: #3A2D24; max-width: 6.6in; }
@@ -49,14 +50,14 @@ const foot = (n) => `<div class="foot">
     <span class="r"><b style="color:#2B211A">Tristian Walker</b>, AI in Plain English<br>Page ${n} of 2</span></div>`;
 document.getElementById('root').innerHTML = `
 <section class="page">
-  <div class="top"><span class="kit"><i></i>The Plain English Starter Kit</span><span class="mono">TW</span></div>
+  <div class="top"><span class="kit"><i></i>The Plain English Starter Kit</span><span class="mono">%%MARK%%</span></div>
   <h1>Keyboard card, <em>${ed.title}.</em></h1>
   <p class="trick">Keep this beside your keyboard. The trick for every one: <b>hold the first key, tap the next, then let go.</b> For Copy, hold ${holdKey} and give C one quick tap.</p>
   ${ed.groups.slice(0, 3).map(grp).join('')}
   ${foot(1)}
 </section>
 <section class="page">
-  <div class="top"><span class="kit"><i></i>Keyboard card, ${ed.title}, continued</span><span class="mono">TW</span></div>
+  <div class="top"><span class="kit"><i></i>Keyboard card, ${ed.title}, continued</span><span class="mono">%%MARK%%</span></div>
   ${ed.groups.slice(3).map(grp).join('')}
   ${foot(2)}
 </section>`;
