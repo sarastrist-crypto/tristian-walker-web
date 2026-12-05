@@ -4,7 +4,7 @@
 //   node scripts/social-kit/render.mjs --guides   writes *-guides.png review copies
 //                                                 with the platform safe areas drawn
 //
-// Fonts: Merriweather and Lato are fetched from Google Fonts with curl (curl
+// Fonts: Instrument Serif and Manrope are fetched from Google Fonts with curl (curl
 // honours the session proxy and CA bundle; Chromium does not), cached under
 // .fonts/, and inlined as base64 woff2 so the render cannot silently fall back.
 // Before any file is written, every face the kit uses is measured against a
@@ -27,7 +27,7 @@ const GUIDES = process.argv.includes('--guides');
 // --only=<id> renders one format and leaves every other file untouched.
 const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
 const FONT_DIR = path.join(HERE, '.fonts');
-const CSS_URL = 'https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@400;700;900&display=block';
+const CSS_URL = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=block';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
 
 function curl(url, out) {
@@ -53,8 +53,8 @@ function fontFaces() {
 
 // [family, weight, style] for every face the kit actually renders.
 const FACES = [
-  ['Merriweather', 900, 'normal'], ['Merriweather', 700, 'normal'], ['Merriweather', 700, 'italic'],
-  ['Lato', 400, 'normal'], ['Lato', 700, 'normal'],
+  ['Instrument Serif', 400, 'normal'], ['Instrument Serif', 400, 'italic'],
+  ['Manrope', 500, 'normal'], ['Manrope', 700, 'normal'], ['Manrope', 800, 'normal'],
 ];
 
 const P = 'public/brand/social';

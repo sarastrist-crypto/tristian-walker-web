@@ -1,67 +1,35 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
+import Nav from './site/Nav';
+import Hero from './site/Hero';
+import SecondShift, { Creds } from './site/SecondShift';
+import Show from './site/Show';
+import Speaking from './site/Speaking';
+import Rules from './site/Rules';
+import About from './site/About';
+import Letters from './site/Letters';
+import Footer from './site/Footer';
 
-import Navigation from './components/Navigation';
-import Hero from './components/Hero';
-import About from './components/About';
-import Library from './components/Library';
-import AudienceCards from './components/AudienceCards';
-import Writing from './components/Writing';
-import ShowFeature from './components/ShowFeature';
-import Newsletter from './components/Newsletter';
-import Footer from './components/Footer';
-import QuietLineBridge from './components/QuietLineBridge';
-import AmbientBackground from './components/AmbientBackground';
-import ScrollProgress from './components/ScrollProgress';
-import EssayPage from './components/EssayPage';
-import EssayIndex from './components/EssayIndex';
-
-function HomePage() {
+// One page. Every path (including the old /writing links and /guest)
+// renders it, through the hosts' catch-all rewrite.
+export default function App() {
   return (
     <>
-      <AmbientBackground />
-      <Navigation />
-      <main style={{ position: 'relative', zIndex: 1 }}>
+      <a href="#main" className="skip">Skip to content</a>
+      <Nav />
+      <main id="main">
         <Hero />
-        <ShowFeature />
-        <Library />
+        <Creds />
+        <SecondShift />
+        <Show />
+        <Speaking />
+        <Rules />
         <About />
-        <AudienceCards />
-        <Writing />
-        <Newsletter />
+        <Letters />
       </main>
       <Footer />
-      <QuietLineBridge />
+      <style>{`
+        .skip { position: absolute; left: 1rem; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: .8rem 1.2rem; border-radius: 10px; font-weight: 700; }
+        .skip:focus { top: 1rem; }
+      `}</style>
     </>
   );
 }
-
-function App() {
-  // Note: we deliberately do NOT animate page background on scroll. The previous
-  // setup combined a framer-motion useTransform with a CSS transition on the
-  // same property, which caused a constant ~0.5s lag during scroll and felt
-  // janky on mobile. Static base color + per-section gradients is smoother.
-  return (
-    <MotionConfig reducedMotion="user">
-    <Router>
-      <ScrollProgress />
-      <div
-        style={{
-          backgroundColor: 'var(--bg-base)',
-          minHeight: '100vh',
-          position: 'relative',
-        }}
-      >
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/writing" element={<EssayIndex />} />
-          <Route path="/writing/:slug" element={<EssayPage />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
-      </div>
-    </Router>
-    </MotionConfig>
-  );
-}
-
-export default App;
