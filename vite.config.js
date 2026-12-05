@@ -9,7 +9,11 @@ import path from 'node:path';
 // dist/<route>/index.html with that page's title, description and image.
 // Netlify and Vercel both serve a real file before the catch-all rewrite to
 // /index.html, and the copy boots the same app, so the page itself is unchanged.
-const SITE = 'https://tristianwalker.com';
+// On a Netlify deploy preview the cards point at the preview itself, so a preview
+// link texted to someone unfurls with its own picture and film rather than with
+// production's, which may not have them yet.
+const LIVE = 'https://tristianwalker.com';
+const SITE = process.env.CONTEXT === 'deploy-preview' && process.env.DEPLOY_PRIME_URL ? process.env.DEPLOY_PRIME_URL : LIVE;
 const PAGES = [
   {
     route: 'guest',
@@ -21,7 +25,10 @@ const PAGES = [
     route: 'starter-kit',
     title: 'The Plain English Starter Kit | Tristian Walker',
     description: 'Free practice games and step-by-step guides for anyone just getting comfortable with a phone or a computer. Learn the moves that make AI easy to use.',
-    image: '/brand/share-card-kit.jpg',
+    // The moving text card (scripts/kit/text-card.mjs): Messages plays the film in
+    // the bubble and it settles into the still, which every other app shows.
+    image: '/kit/text-card.jpg',
+    video: '/kit/text-card.mp4',
   },
   {
     route: 'starter-kit/older-phones',
@@ -63,9 +70,27 @@ function routeShareCards() {
           const re = new RegExp(`<meta ${attr}="${key}" content="[^"]*" \\/>`);
           html = set(html, re, `<meta ${attr}="${key}" content="${esc(value)}" />`, key);
         }
+        if (p.video) {
+          const v = SITE + p.video;
+          html = html.replace('</head>', ['og:video', 'og:video:url', 'og:video:secure_url'].map((k) => `<meta property="${k}" content="${esc(v)}" />`).join('') +
+            '<meta property="og:video:type" content="video/mp4" /><meta property="og:video:width" content="1200" /><meta property="og:video:height" content="630" /></head>');
+        }
         const dir = path.join(outDir, p.route);
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, 'index.html'), html);
+      }
+      // The games' own pages are static files; on a preview, point their cards here too.
+      if (SITE !== LIVE) {
+        const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
+          const f = path.join(d, e.name);
+          if (e.isDirectory()) walk(f);
+          else if (e.name.endsWith('.html')) {
+            const h = fs.readFileSync(f, 'utf8');
+            const n = h.replace(/(<meta (?:property|name)="(?:og|twitter):[^"]*" content=")https:\/\/tristianwalker\.com/g, `$1${SITE}`);
+            if (n !== h) fs.writeFileSync(f, n);
+          }
+        });
+        walk(path.join(outDir, 'play'));
       }
     },
   };

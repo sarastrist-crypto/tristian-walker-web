@@ -135,7 +135,10 @@ function rewrite(s, rel) {
   if (rel.endsWith('.css')) s = mixFallback(s);
   if (rel.endsWith('.html')) {
     s = s.replace(/(<meta name="theme-color" content=")[^"]*/g, '$1#F7F0E4')
-      .replace(/(<meta (?:property|name)="(?:og|twitter):image" content=")[^"]*/g, '$1https://tristianwalker.com/brand/share-card-kit.jpg')
+      .replace(/(<meta (?:property|name)="(?:og|twitter):image" content=")[^"]*/g, '$1https://tristianwalker.com/kit/text-card.jpg')
+      // The house film is not shipped (SKIP); the kit's own moving card stands in for it.
+      .replace(/(<meta (?:property|name)="og:video(?::secure_url|:url)?" content=")[^"]*/g, '$1https://tristianwalker.com/kit/text-card.mp4?v=1')
+      .replace(/(<meta (?:property|name)="(?:og|twitter):image:alt" content=")[^"]*/g, '$1Two women laughing together on a porch swing over a phone, with the Starter Kit mark.')
       .replace(/<\/head>/, '<link rel="stylesheet" href="/play/tw-theme.css">\n<script src="/play/tw-compat.js" defer></script>\n</head>');
   }
   if (rel.endsWith('.webmanifest')) s = s.replace(/("(?:theme|background)_color"\s*:\s*")[^"]*/g, '$1#F7F0E4');
