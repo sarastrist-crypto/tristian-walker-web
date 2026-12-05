@@ -1,0 +1,637 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "start": 0.5,
+   "dur": 4.911,
+   "show": "The trucks come home around five, and for a small business owner, that's when the other job starts.",
+   "words": [
+    {
+     "w": "The",
+     "t": 0.58
+    },
+    {
+     "w": "trucks",
+     "t": 0.68
+    },
+    {
+     "w": "come",
+     "t": 0.96
+    },
+    {
+     "w": "home",
+     "t": 1.12
+    },
+    {
+     "w": "around",
+     "t": 1.28
+    },
+    {
+     "w": "5:00,",
+     "t": 1.58
+    },
+    {
+     "w": "and",
+     "t": 2.4
+    },
+    {
+     "w": "for",
+     "t": 2.56
+    },
+    {
+     "w": "a",
+     "t": 2.66
+    },
+    {
+     "w": "small",
+     "t": 2.78
+    },
+    {
+     "w": "business",
+     "t": 3.04
+    },
+    {
+     "w": "owner,",
+     "t": 3.4
+    },
+    {
+     "w": "that's",
+     "t": 4.0
+    },
+    {
+     "w": "when",
+     "t": 4.26
+    },
+    {
+     "w": "the",
+     "t": 4.4
+    },
+    {
+     "w": "other",
+     "t": 4.52
+    },
+    {
+     "w": "job",
+     "t": 4.76
+    },
+    {
+     "w": "starts.",
+     "t": 5.04
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 5.761,
+   "dur": 3.082,
+   "show": "The paperwork eats your evening and follows you right into Sunday.",
+   "words": [
+    {
+     "w": "The",
+     "t": 5.88
+    },
+    {
+     "w": "paperwork",
+     "t": 6.0
+    },
+    {
+     "w": "eats",
+     "t": 6.6
+    },
+    {
+     "w": "your",
+     "t": 6.82
+    },
+    {
+     "w": "evening",
+     "t": 7.02
+    },
+    {
+     "w": "and",
+     "t": 7.3
+    },
+    {
+     "w": "follows",
+     "t": 7.52
+    },
+    {
+     "w": "you",
+     "t": 7.84
+    },
+    {
+     "w": "right",
+     "t": 8.02
+    },
+    {
+     "w": "into",
+     "t": 8.2
+    },
+    {
+     "w": "Sunday.",
+     "t": 8.44
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "start": 9.193,
+   "dur": 6.609,
+   "show": "Meet Tristian Walker. He teaches small business owners to use AI on the work they already do, in plain English.",
+   "words": [
+    {
+     "w": "Meet",
+     "t": 9.33
+    },
+    {
+     "w": "Tristan",
+     "t": 9.55
+    },
+    {
+     "w": "Walker.",
+     "t": 9.97
+    },
+    {
+     "w": "He",
+     "t": 10.93
+    },
+    {
+     "w": "teaches",
+     "t": 11.05
+    },
+    {
+     "w": "small",
+     "t": 11.41
+    },
+    {
+     "w": "business",
+     "t": 11.67
+    },
+    {
+     "w": "owners",
+     "t": 11.99
+    },
+    {
+     "w": "to",
+     "t": 12.27
+    },
+    {
+     "w": "use",
+     "t": 12.37
+    },
+    {
+     "w": "AI",
+     "t": 12.65
+    },
+    {
+     "w": "on",
+     "t": 12.95
+    },
+    {
+     "w": "the",
+     "t": 13.07
+    },
+    {
+     "w": "work",
+     "t": 13.19
+    },
+    {
+     "w": "they",
+     "t": 13.41
+    },
+    {
+     "w": "already",
+     "t": 13.57
+    },
+    {
+     "w": "do",
+     "t": 13.87
+    },
+    {
+     "w": "in",
+     "t": 14.59
+    },
+    {
+     "w": "plain",
+     "t": 14.75
+    },
+    {
+     "w": "English.",
+     "t": 14.99
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "start": 16.152,
+   "dur": 9.639,
+   "show": "There's no jargon and no pressure. He shows real jobs from your trade, click by click: the upset customer, the quote you keep putting off, and training a new tech.",
+   "words": [
+    {
+     "w": "There's",
+     "t": 16.21
+    },
+    {
+     "w": "no",
+     "t": 16.37
+    },
+    {
+     "w": "jargon",
+     "t": 16.59
+    },
+    {
+     "w": "and",
+     "t": 16.99
+    },
+    {
+     "w": "no",
+     "t": 17.15
+    },
+    {
+     "w": "pressure.",
+     "t": 17.33
+    },
+    {
+     "w": "He",
+     "t": 18.15
+    },
+    {
+     "w": "shows",
+     "t": 18.29
+    },
+    {
+     "w": "real",
+     "t": 18.77
+    },
+    {
+     "w": "jobs",
+     "t": 19.07
+    },
+    {
+     "w": "from",
+     "t": 19.41
+    },
+    {
+     "w": "your",
+     "t": 19.57
+    },
+    {
+     "w": "trade,",
+     "t": 19.73
+    },
+    {
+     "w": "click",
+     "t": 20.47
+    },
+    {
+     "w": "by",
+     "t": 20.77
+    },
+    {
+     "w": "click.",
+     "t": 20.97
+    },
+    {
+     "w": "The",
+     "t": 21.79
+    },
+    {
+     "w": "upset",
+     "t": 21.91
+    },
+    {
+     "w": "customer,",
+     "t": 22.29
+    },
+    {
+     "w": "the",
+     "t": 22.81
+    },
+    {
+     "w": "quote",
+     "t": 22.99
+    },
+    {
+     "w": "you",
+     "t": 23.27
+    },
+    {
+     "w": "keep",
+     "t": 23.39
+    },
+    {
+     "w": "putting",
+     "t": 23.61
+    },
+    {
+     "w": "off,",
+     "t": 23.89
+    },
+    {
+     "w": "and",
+     "t": 24.59
+    },
+    {
+     "w": "training",
+     "t": 24.77
+    },
+    {
+     "w": "a",
+     "t": 25.11
+    },
+    {
+     "w": "new",
+     "t": 25.19
+    },
+    {
+     "w": "tech.",
+     "t": 25.41
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "start": 26.142,
+   "dur": 7.158,
+   "show": "Every room leaves with four safety rules and seven questions to ask anyone who tries to sell them AI.",
+   "words": [
+    {
+     "w": "Every",
+     "t": 26.26
+    },
+    {
+     "w": "room",
+     "t": 26.54
+    },
+    {
+     "w": "leaves",
+     "t": 26.76
+    },
+    {
+     "w": "with",
+     "t": 27.06
+    },
+    {
+     "w": "four",
+     "t": 27.3
+    },
+    {
+     "w": "safety",
+     "t": 27.66
+    },
+    {
+     "w": "rules",
+     "t": 28.06
+    },
+    {
+     "w": "and",
+     "t": 28.76
+    },
+    {
+     "w": "seven",
+     "t": 29.04
+    },
+    {
+     "w": "questions",
+     "t": 29.36
+    },
+    {
+     "w": "to",
+     "t": 29.92
+    },
+    {
+     "w": "ask",
+     "t": 30.1
+    },
+    {
+     "w": "anyone",
+     "t": 30.46
+    },
+    {
+     "w": "who",
+     "t": 30.8
+    },
+    {
+     "w": "tries",
+     "t": 30.94
+    },
+    {
+     "w": "to",
+     "t": 31.22
+    },
+    {
+     "w": "sell",
+     "t": 31.38
+    },
+    {
+     "w": "them",
+     "t": 31.6
+    },
+    {
+     "w": "AI.",
+     "t": 32.26
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "start": 33.649,
+   "dur": 5.068,
+   "show": "And if you're just getting comfortable with a phone, his free Starter Kit gets you going one step at a time.",
+   "words": [
+    {
+     "w": "And",
+     "t": 33.79
+    },
+    {
+     "w": "if",
+     "t": 33.87
+    },
+    {
+     "w": "you're",
+     "t": 33.97
+    },
+    {
+     "w": "just",
+     "t": 34.09
+    },
+    {
+     "w": "getting",
+     "t": 34.25
+    },
+    {
+     "w": "comfortable",
+     "t": 34.49
+    },
+    {
+     "w": "with",
+     "t": 34.89
+    },
+    {
+     "w": "a",
+     "t": 35.03
+    },
+    {
+     "w": "phone,",
+     "t": 35.17
+    },
+    {
+     "w": "his",
+     "t": 35.63
+    },
+    {
+     "w": "free",
+     "t": 35.93
+    },
+    {
+     "w": "starter",
+     "t": 36.25
+    },
+    {
+     "w": "kit",
+     "t": 36.59
+    },
+    {
+     "w": "gets",
+     "t": 36.77
+    },
+    {
+     "w": "you",
+     "t": 36.97
+    },
+    {
+     "w": "going",
+     "t": 37.09
+    },
+    {
+     "w": "one",
+     "t": 37.77
+    },
+    {
+     "w": "step",
+     "t": 38.05
+    },
+    {
+     "w": "at",
+     "t": 38.25
+    },
+    {
+     "w": "a",
+     "t": 38.35
+    },
+    {
+     "w": "time.",
+     "t": 38.45
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "start": 39.067,
+   "dur": 2.429,
+   "show": "If you can send a text, you can do this.",
+   "words": [
+    {
+     "w": "If",
+     "t": 39.21
+    },
+    {
+     "w": "you",
+     "t": 39.37
+    },
+    {
+     "w": "can",
+     "t": 39.49
+    },
+    {
+     "w": "send",
+     "t": 39.71
+    },
+    {
+     "w": "a",
+     "t": 39.93
+    },
+    {
+     "w": "text,",
+     "t": 40.09
+    },
+    {
+     "w": "you",
+     "t": 40.53
+    },
+    {
+     "w": "can",
+     "t": 40.63
+    },
+    {
+     "w": "do",
+     "t": 40.97
+    },
+    {
+     "w": "this.",
+     "t": 41.21
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "start": 41.846,
+   "dur": 4.676,
+   "show": "Book Tristian for your group, or grab the free Starter Kit, at tristianwalker.com.",
+   "words": [
+    {
+     "w": "Book",
+     "t": 41.91
+    },
+    {
+     "w": "Tristan",
+     "t": 42.11
+    },
+    {
+     "w": "for",
+     "t": 42.49
+    },
+    {
+     "w": "your",
+     "t": 42.61
+    },
+    {
+     "w": "group",
+     "t": 42.75
+    },
+    {
+     "w": "or",
+     "t": 43.37
+    },
+    {
+     "w": "grab",
+     "t": 43.51
+    },
+    {
+     "w": "the",
+     "t": 43.75
+    },
+    {
+     "w": "free",
+     "t": 43.89
+    },
+    {
+     "w": "starter",
+     "t": 44.15
+    },
+    {
+     "w": "kit",
+     "t": 44.51
+    },
+    {
+     "w": "at",
+     "t": 45.07
+    },
+    {
+     "w": "tristanwalker.com.",
+     "t": 45.21
+    }
+   ]
+  }
+ ],
+ "total": 50.12
+}
