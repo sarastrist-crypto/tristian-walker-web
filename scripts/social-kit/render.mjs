@@ -117,7 +117,7 @@ try {
   fontsCss = fontsourceFaces(process.env.FONTSOURCE_DIR);
 }
 const portrait = 'data:image/jpeg;base64,' +
-  fs.readFileSync(path.join(ROOT, 'public/brand/tristian-portrait-new.jpg')).toString('base64');
+  fs.readFileSync(path.join(ROOT, 'public/brand/tristian-portrait-2026-12.jpg')).toString('base64');
 const template = fs.readFileSync(path.join(HERE, 'kit.html'), 'utf8');
 
 const browser = await chromium.launch();

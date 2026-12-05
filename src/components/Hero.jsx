@@ -217,7 +217,7 @@ export default function Hero() {
             }}
           >
             <img
-              src="/brand/tristian-portrait-new.jpg"
+              src="/brand/tristian-portrait-2026-12.jpg"
               alt="Tristian Walker"
               loading="eager"
               decoding="async"
@@ -317,7 +317,7 @@ export default function Hero() {
             </span>
 
             <img
-              src="/brand/tristian-portrait-new.jpg"
+              src="/brand/tristian-portrait-2026-12.jpg"
               alt="Tristian Walker"
               style={{
                 width: '100%',
