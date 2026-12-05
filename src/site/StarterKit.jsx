@@ -6,9 +6,10 @@ import { saveSignup } from './signup';
 // Every count and description below is read off the games' own pages and data
 // in cobbled-works (site/public/shortcuts), December 5, 2026: 5 levels and 20
 // practice rounds per computer edition, 14 iPhone moves, 11 Android moves.
-// The games are served from cobbledworks.com; the keyboard cards are built by
+// The games are served from this site's /play/ (copied and re-dressed from
+// cobbled-works by scripts/games/sync.mjs); the keyboard cards are built by
 // scripts/kit/render-card.mjs from the same shortcut data.
-const CW = 'https://cobbledworks.com/shortcuts';
+const CW = '/play'; // Tristian's edition, synced from cobbled-works by scripts/games/sync.mjs
 const UNLOCK_KEY = 'tw-starter-kit';
 
 const INSIDE = [
@@ -141,7 +142,7 @@ function Unlocked({ who, already }) {
       <ul className="kit-links">
         {d.links.map((l) => (
           <li key={l.href}>
-            <a href={l.href} target="_blank" rel="noreferrer" className="kit-link" {...(l.download ? { download: '' } : {})}>
+            <a href={l.href} className="kit-link" {...(l.download ? { download: '' } : {})}>
               <span className="kit-link-t">{l.title}</span>
               <span className="kit-link-n">{l.note}</span>
               <span className="kit-link-go" aria-hidden>{l.download ? '↓' : '→'}</span>

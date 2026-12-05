@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+    <link rel="icon" type="image/svg+xml" href="/play/mark.svg?v=2">
+    <link rel="apple-touch-icon" href="/play/apple-touch-icon.png?v=2">
+    <meta name="theme-color" content="#F7F0E4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Shortcuts">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shortcut Climb, Windows edition</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tristian Walker">
+<meta property="og:title" content="Shortcut Climb, Windows edition">
+<meta property="og:description" content="A gentle practice game from Tristian Walker: learn the keyboard shortcuts that make a Windows computer, and AI, easier to use.">
+<meta property="og:url" content="https://tristianwalker.com/play/windows/">
+<meta property="og:image" content="https://tristianwalker.com/brand/share-card-kit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shortcut Climb: your phone, tablet and computer, one step at a time.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tristianwalker.com/brand/share-card-kit.jpg">
+<meta name="description" content="A gentle practice game from Tristian Walker: learn the keyboard shortcuts that make a Windows computer, and AI, easier to use.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/play/windows/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/play/kit/frame.css">
+<link rel="stylesheet" href="/play/game.css">
+<link rel="stylesheet" href="/play/fun.css">
+<link rel="stylesheet" href="/play/kit/intro.css">
+<link rel="stylesheet" href="/play/tw-theme.css">
+</head>
+<body>
+<main>
+  <a class="pg-basics" href="/play/basics/windows/" style="display:flex;align-items:center;gap:8px;min-height:52px;padding:10px 16px;margin:0 0 16px;border-radius:16px;border:2px solid var(--sun);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600">New to your computer? <b style="color:var(--link)">Start with the basics first</b> &#8250;</a>
+  <div id="home" class="screen"><p class="lede">Loading your game.</p></div>
+  <div id="play" class="screen" hidden></div>
+  <div id="result" class="screen" hidden></div>
+  <div id="sheet" class="screen" hidden></div>
+</main>
+<script>
+window.SHORTCUTS = {
+  os: 'windows',
+  data: '/play/windows/rounds.json',
+  photo: { src: '/play/assets/photos/windows-laptop.webp', alt: 'A man smiling as he types on a Windows laptop' },
+  other: '/play/mac/',
+  companion: { text: 'It follows up your Tristian Walker CE course and lunch and learn.' }
+};
+</script>
+<script src="/play/kit/climb.js"></script>
+<script src="/play/fun.js"></script>
+<script src="/play/kit/frame.js"></script>
+<script src="/play/game.js"></script>
+<script src="/play/kit/music.js" data-track="/play/music/theme.mp3" data-key="shortcuts-music" data-on="#home, #result" data-alt-track="/play/music/focus.mp3" data-alt-on="#play, #sheet" data-alt-vol="0.12" data-into-frame defer></script>
+<script src="/play/kit/intro.js" data-intro="/play/intro.json" defer></script>
+<script src="/play/kit/install.js" data-sw="/play/sw.js" data-scope="/play/" data-name="Shortcut Climb" data-icon="/play/apple-touch-icon.png?v=2" data-mount="main" data-where="afterbegin" data-flush defer></script>
+</body>
+</html>

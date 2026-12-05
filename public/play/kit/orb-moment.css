@@ -1,0 +1,30 @@
+/* Orb moments (orb-moment.js). The note is page text, in the flow, read by a
+   screen reader and shown still when motion is off. The effects layer is
+   decoration: aria-hidden, no pointer events, built only when motion is on. */
+
+.cwm-note.cwm-note{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;max-width:48ch;
+  font:600 15px/1.45 var(--fu,Manrope,system-ui,sans-serif);letter-spacing:0;text-transform:none;color:inherit;text-align:left}
+.cwm-seat{flex:0 0 24px;width:24px;height:24px;margin-top:-1px;border-radius:50%;
+  background:url(/play/kit/orby.webp) center/cover no-repeat,radial-gradient(circle at 32% 28%,#FFFBF4 0 9%,#FFF1C4 18%,#FFD36E 38%,#D36544 70%,#883820 100%);
+  box-shadow:inset -3px -4px 7px rgba(43, 33, 26,.4),0 0 10px rgba(255, 197, 61,.55),0 0 18px rgba(192, 80, 45,.35)}
+.cwm-t{flex:1;min-width:0}
+/* while an orb is running, the line appears when the orb lands on its seat */
+html.cwm-live .cwm-note .cwm-t{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+html.cwm-live .cwm-note:not(.cwm-said) .cwm-t{opacity:0;transform:translateX(-6px)}
+html.cwm-live .cwm-note .cwm-seat{transition:opacity .3s ease}
+html.cwm-live .cwm-note.cwm-here .cwm-seat{opacity:0}
+
+.cwm-fx{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;contain:strict}
+html.og-on .cwm-fx{z-index:28}
+.cwm-spot,.cwm-ring{position:absolute;left:0;top:0;opacity:0;will-change:transform,width,height,opacity}
+.cwm-spot{box-shadow:0 0 0 200vmax rgba(20, 15, 11,.42),0 0 0 3px rgba(255, 214, 107,.95),0 0 26px 6px rgba(255, 197, 61,.45)}
+.cwm-ring{border:2.5px solid #FFD36E;box-shadow:0 0 0 4px rgba(255, 197, 61,.18),0 0 22px rgba(255, 197, 61,.5)}
+.cwm-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0}
+.cwm-path{fill:none;stroke:#FFD36E;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255, 197, 61,.7))}
+.cwm-dot{fill:#FFD36E;stroke:#2B211A;stroke-width:2}
+/* reduced motion or the film's own switch: every line shows, still, and nothing is drawn */
+@media (prefers-reduced-motion:reduce){.cwm-fx{display:none !important}html.cwm-live .cwm-note .cwm-t{opacity:1 !important;transform:none !important;transition:none !important}html.cwm-live .cwm-note .cwm-seat{opacity:1 !important}}
+html[data-motion="off"] .cwm-fx{display:none !important}
+html[data-motion="off"].cwm-live .cwm-note .cwm-t{opacity:1 !important;transform:none !important;transition:none !important}
+html[data-motion="off"].cwm-live .cwm-note .cwm-seat{opacity:1 !important}
+@media print{.cwm-fx{display:none !important}.cwm-seat{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

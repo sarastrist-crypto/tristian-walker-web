@@ -1,0 +1,187 @@
+/* =========================================================================
+   Shortcut Climb, the basics (November 27, 2026). Built for a person who is
+   nervous about the device itself: big words (body never under 19px), big
+   targets (48px and up), one step on the screen at a time, and the button to
+   press lit in gold on a drawing of the device. Sits on frame.css, game.css
+   and the phone guide's guide.css, and only adds what the basics need.
+   ========================================================================= */
+:root { --bx-body: 20px; --bx-art-bg: linear-gradient(160deg, #F7F0E5, #F1E3CE); --bx-label: #2B211A; --bx-label-bg: rgba(255, 255, 255, .94); --bx-stuck-bg: #FFF4D6; --bx-stuck-ink: #4A3500; --bx-stuck-edge: #F0C55A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bx-art-bg: linear-gradient(160deg, #392E26, #2C231C); --bx-label: #FFFBF4; --bx-label-bg: rgba(43, 33, 26, .92); --bx-stuck-bg: #3A2E0C; --bx-stuck-ink: #FFE7A8; --bx-stuck-edge: #8A6A1C; } }
+:root[data-theme="dark"] { --bx-art-bg: linear-gradient(160deg, #392E26, #2C231C); --bx-label: #FFFBF4; --bx-label-bg: rgba(43, 33, 26, .92); --bx-stuck-bg: #3A2E0C; --bx-stuck-ink: #FFE7A8; --bx-stuck-edge: #8A6A1C; }
+
+#bx-app { font-size: var(--bx-body); line-height: 1.5; }
+#bx-app p, #bx-app li { font-size: 1em; }
+main:has(#bx-app) { max-width: 1080px; }
+
+/* ---------------- the head of a device guide ---------------- */
+.bx-head { position: relative; overflow: hidden; border-radius: 26px; padding: 24px 24px 24px 22px; margin-bottom: 18px; color: #FFFBF4; display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 18px; align-items: center;
+  background: radial-gradient(90% 80% at 100% 0%, rgba(255, 197, 61, .5), transparent 55%), radial-gradient(70% 70% at 0% 100%, rgba(211, 101, 68, .5), transparent 60%), linear-gradient(155deg, #2B211A 0%, #883820 58%, #BF4E2C 100%);
+  box-shadow: 0 18px 44px rgba(43, 33, 26, .28); }
+.bx-head::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, .15) 1.2px, transparent 1.4px); background-size: 22px 22px; pointer-events: none; }
+.bx-head > * { position: relative; }
+.bx-head > div:last-child { order: -1; }
+.bx-head .eyebrow { color: #FFE7A8; }
+.bx-head h1 { font-size: clamp(1.75em, 5.4vw, 2.5em); margin: 0 0 .25em; line-height: 1.12; }
+.bx-head h1 em { color: var(--sun); }
+.bx-head p { margin: 0; font-size: 1.04em; max-width: 30em; }
+.bx-head-art svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 14px 22px rgba(20, 15, 11, .45)); }
+@media (max-width: 560px) { .bx-head { grid-template-columns: 1fr; } .bx-head-art { display: none; } }
+
+/* ---------------- "you can't break it", said once ---------------- */
+.bx-calm { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; margin: 0 0 18px; border-radius: 20px; background: var(--card); border: 2px solid var(--line); box-shadow: 0 10px 26px rgba(43, 33, 26, .07); }
+.bx-calm h2 { font-size: 1.25em; margin: 0 0 .2em; }
+.bx-calm p { margin: 0; color: var(--ink-2); }
+.bx-calm-orb { flex: 0 0 44px; height: 44px; border-radius: 50%; margin-top: 2px;
+  background: radial-gradient(circle at 32% 28%, #FFFBF4 0 9%, #FFF1C4 18%, #FFD36E 38%, #D36544 70%, #883820 100%);
+  box-shadow: inset -4px -5px 9px rgba(43, 33, 26, .4), 0 0 14px rgba(255, 197, 61, .55), 0 0 26px rgba(192, 80, 45, .35); }
+
+/* ---------------- which model do you have ---------------- */
+.bx-model { margin: 0 0 18px; padding: 16px 18px; border-radius: 20px; background: var(--card); border: 3px solid var(--sun); }
+.bx-model p { margin: 0 0 10px; font-weight: 700; }
+.bx-model.slim { border-width: 2px; border-color: var(--line); padding: 12px 14px; margin: 14px 0 0; }
+.bx-model.slim p { font-size: .9em; font-weight: 600; color: var(--ink-2); margin-bottom: 8px; }
+.bx-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bx-opt { font: inherit; text-align: left; color: var(--ink); background: var(--bg); border: 3px solid var(--line); border-radius: 16px; padding: 12px 14px; min-height: 56px; cursor: pointer; transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
+.bx-opt b { display: block; font-size: 1em; line-height: 1.25; }
+.bx-opt small { display: block; color: var(--ink-2); font-size: .85em; margin-top: 3px; line-height: 1.35; }
+.bx-opt:hover { border-color: var(--azure); transform: translateY(-1px); }
+.bx-opt[aria-pressed="true"] { border-color: var(--azure); box-shadow: 0 0 0 5px rgba(192, 80, 45, .22); background: var(--card); }
+.bx-opt[aria-pressed="true"] b::after { content: "  \2713"; color: var(--azure); }
+.bx-model.slim .bx-opt { min-height: 48px; padding: 8px 12px; }
+.bx-opts.big { margin: 4px 0 18px; }
+.bx-opts.big .bx-opt { min-height: 76px; }
+@media (max-width: 420px) { .bx-opts { grid-template-columns: 1fr; } }
+
+/* ---------------- the list ---------------- */
+#bx-app .pg-move b { font-size: 1.08em; }
+#bx-app .pg-move small { font-size: .88em; }
+#bx-app .pg-move .num { white-space: nowrap; }
+
+/* ---------------- when to call for help ---------------- */
+.bx-help { display: flex; gap: 16px; align-items: flex-start; margin-top: 22px; border: 3px solid var(--sun); }
+.bx-help h2 { font-size: 1.35em; margin: 0 0 .3em; }
+.bx-help p { margin: 0 0 .6em; }
+.bx-help ul { margin: .2em 0 .9em; padding-left: 1.1em; }
+.bx-help li { margin: .3em 0; }
+.bx-help .bx-person { font-weight: 700; }
+.bx-tel { margin: 4px 0 6px; }
+.bx-next h2 { font-size: 1.3em; margin: 0 0 .2em; }
+@media (max-width: 520px) { .bx-help { flex-direction: column; } }
+
+/* ---------------- a lesson: the drawing beside one step ---------------- */
+.bx-lesson { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (min-width: 721px) { .bx-lesson { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; } .bx-artcol { position: sticky; top: 76px; } }
+.bx-art { margin: 0; border-radius: 24px; background: var(--bx-art-bg); padding: 14px 10px; box-shadow: inset 0 0 0 1px rgba(43, 33, 26, .08), 0 12px 30px rgba(43, 33, 26, .1); }
+.bx-art svg { width: 100%; height: auto; display: block; max-height: 62vh; }
+@media (max-width: 720px) { .bx-art svg { max-height: 46vh; } }
+.bx-txt h2 { font-size: clamp(1.5em, 4.2vw, 2em); margin: 0 0 .3em; line-height: 1.15; }
+.bx-why { color: var(--ink-2); margin: 0 0 .8em; }
+.bx-dots { list-style: none; display: flex; gap: 8px; margin: 6px 0 8px; padding: 0; }
+.bx-dots li { width: 30px; height: 10px; border-radius: 999px; background: var(--line); }
+.bx-dots li.past { background: var(--azure); }
+.bx-dots li.now { background: var(--sun); width: 44px; }
+.bx-stepno { font: 700 .72em "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 .4em; }
+.bx-say { font-size: 1.28em; font-weight: 600; line-height: 1.45; margin: 0 0 .5em; color: var(--ink); }
+.bx-say em { font-style: normal; color: var(--link); font-weight: 800; }
+#bx-app .cwm-note { font-size: .95em; max-width: none; margin: 6px 0 14px; color: var(--ink-2); }
+.bx-ask { margin-top: 14px; padding: 16px; border-radius: 20px; background: var(--card); border: 2px solid var(--line); }
+.bx-q { font-weight: 800; margin: 0 0 10px; }
+.bx-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.bx-acts .gk-btn { flex: 1 1 210px; white-space: normal; text-align: center; line-height: 1.2; padding: .5em 1em; font-size: 1em; }
+.bx-stuck { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--bx-stuck-bg); color: var(--bx-stuck-ink); border: 2px solid var(--bx-stuck-edge); outline: none; }
+.bx-stuck p { margin: 0 0 .4em; }
+.bx-stuck a { color: var(--bx-stuck-ink); font-weight: 800; }
+.bx-stuck-more { font-size: .92em; }
+.bx-backstep { margin-top: 12px; min-height: 48px; background: none; border: 0; padding: 0; font: 700 .95em Manrope, sans-serif; color: var(--link); cursor: pointer; text-decoration: underline; }
+.bx-src { font-size: .9em; color: var(--ink-2); margin: 16px 0 0; }
+.bx-src a { color: var(--link); }
+#bx-app .pg-note { font-size: .95em; }
+.bx-done h2 { font-size: 1.6em; margin: 0 0 .3em; }
+.bx-done h2 em { font-style: normal; }
+
+/* ---------------- the drawing itself ---------------- */
+.bx-btn { fill: #6F6155; stroke: #40352C; stroke-width: 1; }
+.bx-scrtext { fill: #FFFBF4; font-family: Manrope, system-ui, sans-serif; }
+.bx-dark { fill: #2B211A; font-family: Manrope, system-ui, sans-serif; }
+.bx-hl.bx-btn, rect.bx-hl, circle.bx-hl { fill: #FFD36E; stroke: #B9820E; }
+g.bx-hl > rect:first-child { stroke: #FFD36E; stroke-width: 2.5; }
+.bx-ring { fill: none; stroke: #FFD36E; stroke-width: 4; filter: drop-shadow(0 0 6px rgba(255, 197, 61, .85)); animation: bxPulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.bx-label { font: 800 19px Manrope, system-ui, sans-serif; fill: var(--bx-label); }
+.bx-labelbg { fill: var(--bx-label-bg); stroke: #FFD36E; stroke-width: 2; }
+.bx-arrow { fill: none; stroke: #FFD36E; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 10 9; animation: bxFlow 1s linear infinite; filter: drop-shadow(0 0 4px rgba(20, 15, 11, .6)); }
+.bx-tip { stroke: #FFD36E; stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bx-finger { fill: rgba(255, 255, 255, .55); stroke: #FFD36E; stroke-width: 3; animation: bxPulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes bxPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(1.06); } }
+@keyframes bxFlow { to { stroke-dashoffset: -19; } }
+
+/* ---------------- the chooser page ---------------- */
+.bx-doors { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px; }
+@media (max-width: 760px) { .bx-doors { grid-template-columns: 1fr; } }
+.bx-door { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); background: var(--card); border: 3px solid var(--line); border-radius: 24px; padding: 16px 16px 18px; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; min-width: 0; }
+.bx-door:hover { transform: translateY(-3px); border-color: var(--azure); box-shadow: 0 14px 30px rgba(43, 33, 26, .14); }
+.bx-door.suggest { border-color: var(--sun); }
+.bx-door .art { border-radius: 18px; background: var(--bx-art-bg); padding: 10px; display: grid; place-items: center; aspect-ratio: 4 / 3; }
+.bx-door .art svg { height: 100%; width: auto; max-width: 100%; display: block; }
+.bx-door h3 { font-size: 1.4em; margin: 0 0 4px; }
+.bx-door p { margin: 0; color: var(--ink-2); font-size: .95em; }
+.bx-door .gk-btn { margin-top: auto; align-self: stretch; white-space: normal; text-align: center; line-height: 1.2; padding: .5em .8em; }
+.bx-door .tag { align-self: flex-start; font-weight: 800; font-size: .78em; border-radius: 999px; padding: 4px 12px; background: var(--sun); color: #2B211A; }
+.bx-door .tag[hidden] { display: none; }
+.bx-door .gap { flex: 1; min-height: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-ring, .bx-finger, .bx-arrow { animation: none; }
+  .bx-opt, .bx-door { transition: none; }
+  .bx-opt:hover, .bx-door:hover { transform: none; }
+}
+/* numbered badges on a small drawing, with the names written underneath at full size */
+.bx-badge circle { fill: #FFD36E; stroke: #2B211A; stroke-width: 2.5; }
+.bx-badge text { fill: #2B211A; font-family: Manrope, system-ui, sans-serif; font-weight: 800; }
+.bx-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; margin: 8px 0 2px; font-weight: 700; font-size: 1em; color: var(--ink); }
+.bx-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.bx-legend b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #FFD36E; color: #2B211A; border: 2px solid #2B211A; font-size: .85em; }
+
+/* The practice slider (Nov 28, 2026): sideways drags belong to the picture, up and down still scrolls. */
+.bx-art.bx-slidable { touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.bx-art.bx-slidable:active { cursor: grabbing; }
+.bx-nudge { animation: bxNudge 1.2s ease-in-out 2; }
+@keyframes bxNudge { 50% { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(255, 197, 61, .45); } }
+@media (prefers-reduced-motion: reduce) { .bx-nudge { animation: none; box-shadow: 0 0 0 4px rgba(255, 197, 61, .6); } }
+
+/* The moving demo (Nov 29, 2026): two stacked screens, rings that follow the one showing,
+   a fingertip or pointer, and a caption under the drawing that says what is happening. */
+.bx-on-b { display: none; }
+.bx-show-b .bx-on-b { display: inline; }
+.bx-show-b .bx-on-a { display: none; }
+.bx-moved .bx-ring, .bx-moved .bx-label, .bx-moved .bx-labelbg, .bx-moved .bx-badge,
+.bx-tilting .bx-ring, .bx-tilting .bx-label, .bx-tilting .bx-labelbg, .bx-tilting .bx-badge { display: none; }
+.bx-pressed.bx-btn, path.bx-pressed { fill: #FFE29A; }
+.bx-ov { transition: opacity .25s ease; }
+.bx-playing .bx-ov { opacity: 0; }
+.bx-playing .bx-ring, .bx-playing .bx-badge, .bx-playing .bx-label, .bx-playing .bx-labelbg { opacity: 0; transition: opacity .2s ease; }
+.bx-play { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 8px; }
+.bx-cap { margin: 0 4px; min-height: 2.7em; font-weight: 700; font-size: 1.05em; line-height: 1.3; color: var(--ink); text-align: center; }
+.bx-replay { min-height: 48px; padding: .4em 1.2em; }
+.bx-replay[hidden] { display: none; }
+
+@media print { .bx-acts, .bx-model.slim, .bx-backstep { display: none; } }
+
+/* On a phone the step's words come right under the drawing and the model switch moves to the end,
+   so the instruction is on the first screen without scrolling. */
+@media (max-width: 720px) {
+  .bx-lesson { display: flex; flex-direction: column; gap: 12px; }
+  .bx-artcol { display: contents; }
+  .bx-art { order: 1; padding: 8px 6px; align-self: stretch; }
+  .bx-play { order: 1; margin-top: 0; gap: 4px; align-self: stretch; }
+  .bx-cap { font-size: .98em; min-height: 2.6em; }
+  .bx-replay { min-height: 44px; }
+  .bx-art svg { height: 38vh; max-height: 38vh; width: 100%; }
+  .bx-legend { margin-top: 4px; font-size: .9em; }
+  .bx-txt .eyebrow { margin-bottom: .2em; }
+  .bx-txt h2 { margin-bottom: .15em; }
+  .bx-dots { margin: 2px 0 4px; }
+  .bx-txt { order: 2; }
+  .bx-model.slim { order: 3; margin-top: 0; }
+  .bx-why { display: none; }
+  .bx-txt h2 { font-size: 1.45em; }
+}

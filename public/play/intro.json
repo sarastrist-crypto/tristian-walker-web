@@ -1,0 +1,121 @@
+{
+  "_note": "The Shortcut Climb intro short, both editions from one script: {mod} is Ctrl on Windows and Command on a Mac, picked from window.SHORTCUTS.os. Engine: /play/kit/intro.js. Every fact is from shortcuts/<os>/rounds.json (the level 1 rounds r1 to r3 and the intro line), read November 25, 2026. Built for readers 65 and older: big type, 60px buttons, and it never moves on by itself.",
+  "id": "shortcuts",
+  "version": 1,
+  "big": true,
+  "pace": "tap",
+  "title": "Shortcut *Climb*",
+  "mark": "/play/mark.svg?v=2",
+  "host": "grace",
+  "editionFrom": "SHORTCUTS.os",
+  "voiceBase": "/play/intro/voice/",
+  "videos": "/play/{edition}/videos.json",
+  "vars": {
+    "windows": { "mod": "Ctrl", "os": "Windows computer", "edition": "Windows edition" },
+    "mac": { "mod": "Command", "os": "Mac", "edition": "Mac edition" }
+  },
+  "theme": { "primary": "#BF4E2C", "accent": "#FFD36E", "accentInk": "#2B211A", "deep": "#2B211A" },
+  "music": "/play/music/theme.mp3",
+  "musicKey": "shortcuts-music",
+  "home": "#home",
+  "returning": {"prefix": "shortcuts-", "ignore": []},
+  "button": { "append": "#gk-bottom", "className": "gk-chip gk-intro-chip", "label": "Your coach" },
+  "startLabel": "Play the intro",
+  "gateLine": "A short intro before you start. Take it at your own pace. You tap Next whenever you're ready.",
+  "cast": {
+    "grace": { "name": "Grace", "role": "Your guide", "face": "/play/guides/grace.webp", "bg": "#FDE7C4", "voice": "NHRgOEwqx5WZNClv5sat" }
+  },
+  "scenes": [
+    {
+      "kind": "title",
+      "art": "/play/assets/photos/climber-summit.webp",
+      "tag": "A gentle game for the keyboard shortcuts that make a computer, and AI, easier to use.",
+      "beats": [
+        { "who": "grace", "say": "Hi, I'm Grace, and welcome to Shortcut Climb! Before we start, I'm going to show you the one little trick that every single shortcut uses." }
+      ]
+    },
+    {
+      "kind": "keys",
+      "keys": [ { "k": "k1", "label": "{mod}" }, { "k": "k2", "label": "C" } ],
+      "beats": [
+        { "who": "grace", "say": "A shortcut is just two keys pressed together that do a job for you, and it saves you a trip to the mouse." },
+        { "who": "grace", "say": "Okay, here's the trick, and it's an easy one. Start by holding that first key down.", "do": ["cls:k1:down"], "hold": 0.8 },
+        { "who": "grace", "say": "Keep holding it, and now give the second key one quick tap. Just once is all it takes.", "do": ["cls:k2:tap"], "hold": 0.8 },
+        { "who": "grace", "say": "Then let go of both keys, and that's it! Hold the first one, tap the next, and you've done a shortcut.", "do": ["rm:k1:down"] }
+      ]
+    },
+    {
+      "kind": "keys",
+      "doc": { "label": "Email from Ellie", "html": "Hi! The recital is <mark data-k=\"hl\">Saturday at 2 o'clock</mark>. See you there! Love, Ellie" },
+      "keys": [ { "k": "k1", "label": "{mod}" }, { "k": "k2", "label": "C" } ],
+      "toast": "Copied. Your computer is holding it for you.",
+      "beats": [
+        { "who": "grace", "say": "Here's the first one you'll learn. Your granddaughter Ellie just emailed you the time of her piano recital." },
+        { "who": "grace", "say": "Let's start by highlighting the time, so it turns blue.", "do": ["cls:hl:on"], "hold": 0.6 },
+        { "who": "grace", "say": "Now hold down {mod}, and tap the C key. That's the shortcut for Copy.", "do": ["cls:k1:down", "cls:k2:tap"], "hold": 0.6 },
+        { "who": "grace", "say": "You won't see anything move, and that's normal. Your computer is quietly holding a copy for you, just out of sight.", "do": ["rm:k1:down", "in:toast"] }
+      ]
+    },
+    {
+      "kind": "keys",
+      "doc": { "label": "My notes", "html": "Recital: <span class=\"ins\" data-k=\"ins\">Saturday at 2 o'clock</span>" },
+      "keys": [ { "k": "k1", "label": "{mod}" }, { "k": "k2", "label": "V" } ],
+      "toast": "There it is. No typing.",
+      "beats": [
+        { "who": "grace", "say": "Now let's open your notes, so you don't forget." },
+        { "who": "grace", "say": "Hold {mod} again, and this time tap V. That's Paste.", "do": ["cls:k1:down", "cls:k2:tap", "cls:ins:on"], "hold": 0.8 },
+        { "who": "grace", "say": "And there it is, with no typing at all! You can paste it again, too, as many times as you like.", "do": ["rm:k1:down", "in:toast"] }
+      ]
+    },
+    {
+      "kind": "keys",
+      "doc": { "label": "Grocery list", "html": "Milk, eggs, and bread. <span class=\"gone\" data-k=\"gone\">Saturday at 2 o'clock</span>" },
+      "keys": [ { "k": "k1", "label": "{mod}" }, { "k": "k2", "label": "Z" } ],
+      "toast": "Gone, as if it never happened.",
+      "beats": [
+        { "who": "grace", "say": "Oops, the recital time landed in your grocery list by mistake. But don't worry, no harm done." },
+        { "who": "grace", "say": "Watch this. Hold {mod}, and tap Z, which is Undo.", "do": ["cls:k1:down", "cls:k2:tap", "cls:gone:off"], "hold": 0.8 },
+        { "who": "grace", "say": "And it's gone, as if it never happened! Undo is your safety net, so go ahead and try things, because you can always take it back.", "do": ["rm:k1:down", "in:toast"] }
+      ]
+    },
+    {
+      "kind": "lesson",
+      "icon": "undo",
+      "num": "The big three",
+      "title": "Copy, Paste, and *Undo*.",
+      "lines": [
+        { "k": "a", "text": "{mod} + C copies. Nothing moves until you paste." },
+        { "k": "b", "text": "{mod} + V pastes, as many times as you like." },
+        { "k": "c", "text": "{mod} + Z takes it back. Try things without worry." }
+      ],
+      "beats": [
+        { "who": "grace", "say": "Those are the big three, and you'll be using them every single day.", "do": ["in:card"] },
+        { "who": "grace", "say": "{mod} + C copies, {mod} + V pastes, and {mod} + Z takes it back.", "do": ["in:a", "in:b", "in:c"] }
+      ]
+    },
+    {
+      "kind": "climb",
+      "levels": ["The Big Three", "Tidy Up", "Find Your Way", "Two Windows", "Working with AI"],
+      "count": "keys on your key ring to finish",
+      "beats": [
+        { "who": "grace", "say": "Here's how the game works. There are 5 levels, and everyone starts with the big three.", "do": ["cls:l1:at"] },
+        { "who": "grace", "say": "There's no clock anywhere, so take all the time you need. And if you ever get stuck, the hint is always right there." },
+        { "who": "grace", "say": "When you do a round well, you'll move up to the next level.", "do": ["cls:stars:on", "rm:l1:at", "cls:l2:at"] },
+        { "who": "grace", "say": "If a round is hard, we'll warm up on a lower level for a bit, and then you'll head right back up.", "do": ["rm:l2:at", "cls:l1:at", "cls:l2:flagged"] },
+        { "who": "grace", "say": "Every shortcut you learn goes on your key ring, and once you've filled it with 12, you've finished the game.", "do": ["in:count"] }
+      ]
+    },
+    {
+      "kind": "ready",
+      "eyebrow": "Level 1: The Big Three",
+      "title": "Ready for your first one?",
+      "with": "grace",
+      "role": "Copy the recital time",
+      "setup": "Ellie emailed the time of her piano recital. Keep a copy of it.",
+      "button": "Start level 1",
+      "beats": [
+        { "who": "grace", "say": "Your first round is the recital time. Just hold the first key and tap the next, and remember, I'll be right here with you.", "do": ["in:card", "in:go"] }
+      ]
+    }
+  ]
+}

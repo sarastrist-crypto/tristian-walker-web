@@ -1,0 +1,71 @@
+/* Shortcut Climb, the fun layer (Tristian, November 25, 2026: "Make it lots of fun"). Pairs with fun.js. */
+.scf-climb { position: relative; height: 96px; margin: 0 0 14px; border-radius: 20px; overflow: hidden;
+  background: radial-gradient(60% 90% at 85% 0%, rgba(255, 197, 61, .35), transparent 60%), linear-gradient(180deg, #F5EBDC 0%, #F7F0E4 100%);
+  box-shadow: inset 0 0 0 1px rgba(43, 33, 26, .08); }
+.scf-climb .mtn { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scf-climb .far { fill: #EBD7B9; }
+.scf-climb .near { fill: #DA7D60; }
+.scf-climb .ledge { fill: #FFFBF4; stroke: #883820; stroke-width: 1.2; }
+.scf-climb .ledge.top { fill: #FFD36E; stroke: #C99418; }
+.scf-climb .climber { position: absolute; width: 34px; height: 41px; margin-left: -17px; margin-bottom: -1px; transition: left .55s cubic-bezier(.3, 1.4, .5, 1), bottom .55s cubic-bezier(.3, 1.4, .5, 1); }
+.scf-climb .climber svg { display: block; width: 100%; height: 100%; }
+.scf-climb .climber.hop svg { animation: scf-hop .55s ease-out; }
+.scf-climb .climber.cheer svg { animation: scf-cheer 1s ease-in-out 2; }
+.scf-climb .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@keyframes scf-hop { 0% { transform: translateY(0) scale(1, 1); } 20% { transform: translateY(2px) scale(1.1, .88); } 55% { transform: translateY(-16px) scale(.95, 1.06); } 100% { transform: translateY(0) scale(1, 1); } }
+@keyframes scf-cheer { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg) translateY(-4px); } 75% { transform: rotate(8deg) translateY(-4px); } }
+
+.scf-spark { position: fixed; z-index: 79; width: 9px; height: 9px; margin: -4px 0 0 -4px; border-radius: 3px; pointer-events: none; animation: scf-burst .85s cubic-bezier(.15, .7, .3, 1) forwards; }
+@keyframes scf-burst { 0% { transform: translate(0, 0) rotate(0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(200deg) scale(.3); opacity: 0; } }
+
+.scf-pop { animation: scf-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes scf-pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+.scf-badge { position: fixed; z-index: 85; left: 50%; top: calc(76px + env(safe-area-inset-top)); transform: translateX(-50%); text-align: center; pointer-events: none;
+  padding: 12px 26px 13px; border-radius: 999px; color: #2B211A; background: linear-gradient(150deg, #FFE08A, #FFD36E 55%, #F5A623);
+  box-shadow: 0 2px 0 #C99418, 0 14px 34px rgba(201, 138, 0, .35); animation: scf-in .5s cubic-bezier(.3, 1.6, .5, 1) both; max-width: calc(100vw - 32px); }
+.scf-badge b { display: block; font: 800 1.25em Manrope, sans-serif; white-space: nowrap; }
+.scf-badge span { display: block; font: 700 1em/1.35 Manrope, sans-serif; opacity: .85; }
+.scf-badge.out { animation: scf-outb .45s ease forwards; }
+@keyframes scf-in { from { opacity: 0; transform: translate(-50%, -24px) scale(.7); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes scf-outb { to { opacity: 0; transform: translate(-50%, -16px) scale(.9); } }
+
+.scf-star { animation: scf-starpop .6s cubic-bezier(.3, 1.8, .5, 1) both; transform-origin: 50% 55%; }
+@keyframes scf-starpop { 0% { transform: scale(0) rotate(-40deg); } 70% { transform: scale(1.3) rotate(8deg); } 100% { transform: scale(1) rotate(0); } }
+
+.scf-level { display: grid; justify-items: center; gap: 10px; margin: 0 0 14px; }
+.scf-level span { font: 700 clamp(2.2em, 10vw, 3.4em)/1.1 "Instrument Serif", serif; color: #FFFBF4; padding: .12em .6em; border-radius: 22px;
+  background: linear-gradient(150deg, #2B211A, #883820 55%, #BF4E2C); box-shadow: 0 0 0 4px #FFD36E, 0 18px 40px rgba(43, 33, 26, .3);
+  animation: scf-sweep .8s cubic-bezier(.2, 1.4, .4, 1) both; }
+.scf-level small { font: 800 1em "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #2B211A;
+  background: #FFD36E; border-radius: 999px; padding: 6px 16px; animation: scf-sweep .8s .12s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes scf-sweep { from { opacity: 0; transform: translateX(-40px) skewX(-10deg) scale(.8); } to { opacity: 1; transform: none; } }
+
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scf-climb { background: radial-gradient(60% 90% at 85% 0%, rgba(255, 197, 61, .22), transparent 60%), linear-gradient(180deg, #392E26, #2F261E); }
+  :root:not([data-theme="light"]) .scf-climb .far { fill: #4F3F33; } :root:not([data-theme="light"]) .scf-climb .near { fill: #893920; }
+  }
+:root[data-theme="dark"] .scf-climb { background: radial-gradient(60% 90% at 85% 0%, rgba(255, 197, 61, .22), transparent 60%), linear-gradient(180deg, #392E26, #2F261E); }
+:root[data-theme="dark"] .scf-climb .far { fill: #4F3F33; } :root[data-theme="dark"] .scf-climb .near { fill: #893920; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* nothing moves, but every message still shows (Terra round 1) */
+  .scf-climb .climber { transition: none; } .scf-climb .climber svg, .scf-pop, .scf-star, .scf-badge, .scf-badge.out, .scf-level span, .scf-level small, .scf-chip { animation: none; }
+  .scf-spark { display: none; }
+}
+
+/* Home page: a little life on the doors and on Grace */
+.door .art.photo img { will-change: transform; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .door:hover { animation: scf-wiggle .5s ease; } }
+@keyframes scf-wiggle { 0%, 100% { transform: translateY(-3px) rotate(0); } 30% { transform: translateY(-3px) rotate(-1deg); } 65% { transform: translateY(-3px) rotate(.8deg); } }
+@media (prefers-reduced-motion: no-preference) { .grace img { animation: scf-wave 4s ease-in-out 1s infinite; transform-origin: 50% 90%; } }
+@keyframes scf-wave { 0%, 80%, 100% { transform: rotate(0); } 84% { transform: rotate(-9deg); } 88% { transform: rotate(8deg); } 92% { transform: rotate(-6deg); } 96% { transform: rotate(4deg); } }
+
+/* The streak and score, in the flow beside the answer, so it stays readable and covers nothing (Terra round 1). */
+.scf-chip { display: flex; width: fit-content; flex-direction: column; gap: 2px; margin-top: 12px; padding: 10px 18px 11px; border-radius: 16px; background: var(--card); color: var(--ink);
+  box-shadow: inset 0 0 0 2px rgba(192, 80, 45, .35); animation: scf-chipin .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+.scf-chip b { font: 800 1.15em Manrope, sans-serif; }
+.scf-chip span { font: 700 1em/1.35 Manrope, sans-serif; color: var(--ink-2); }
+.scf-chip.gold { background: linear-gradient(150deg, #FFE08A, #FFD36E 60%, #F5A623); color: #2B211A; box-shadow: 0 2px 0 #C99418, 0 10px 24px rgba(201, 138, 0, .28); }
+.scf-chip.gold span { color: #2B211A; opacity: .85; }
+.result .scf-chip { display: flex; align-items: center; margin: 12px auto 4px; width: fit-content; text-align: center; }
+@keyframes scf-chipin { from { opacity: 0; transform: translateY(8px) scale(.9); } to { opacity: 1; transform: none; } }

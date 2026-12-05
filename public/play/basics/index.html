@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="/play/mark.svg?v=2">
+<link rel="apple-touch-icon" href="/play/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#F7F0E4">
+<link rel="manifest" href="/play/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Shortcuts">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Start With Basics</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tristian Walker">
+<meta property="og:title" content="Start With Basics">
+<meta property="og:description" content="Calm first lessons from Tristian Walker for an iPhone, an iPad or a Windows computer: turning it on and off, the buttons, the screen and the mouse, one step at a time.">
+<meta property="og:url" content="https://tristianwalker.com/play/basics/">
+<meta property="og:image" content="https://tristianwalker.com/brand/share-card-kit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shortcut Climb: your phone, tablet and computer, one step at a time.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tristianwalker.com/brand/share-card-kit.jpg">
+<meta name="description" content="Calm first lessons from Tristian Walker for an iPhone, an iPad or a Windows computer: turning it on and off, the buttons, the screen and the mouse, one step at a time.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/play/kit/frame.css">
+<link rel="stylesheet" href="/play/game.css">
+<link rel="stylesheet" href="/play/fun.css">
+<link rel="stylesheet" href="/play/phone/guide.css">
+<link rel="stylesheet" href="/play/basics/basics.css">
+<link rel="stylesheet" href="/play/tw-theme.css">
+</head>
+<body>
+<main>
+  <a class="pg-back" href="/play/">&#8592; Back to Shortcut Climb</a>
+  <section class="bx-head">
+    <div class="bx-head-art" aria-hidden="true" id="bxHeroArt"></div>
+    <div>
+      <p class="eyebrow">Shortcut Climb, the basics</p>
+      <h1>Start with the <em>basics</em></h1>
+      <p>Turning it on, turning it off, the buttons and the screen. These are the first lessons, for anyone who would like to begin at the very beginning.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="bxQ">
+    <h2 id="bxQ">Which would you like to learn first?</h2>
+    <p class="lede">Each one has its own lessons, so choose the device you have in front of you. You can come back and choose another any time.</p>
+    <div class="bx-doors">
+      <a class="bx-door" id="dIphone" href="/play/basics/iphone/"><span class="tag" hidden>Looks like yours</span><h3>iPhone</h3><span class="art" data-draw="iphone"></span><p>On and off, the buttons, unlocking, charging, calls and bigger words.</p><span class="gap"></span><span class="gk-btn gold">iPhone basics</span></a>
+      <a class="bx-door" id="dIpad" href="/play/basics/ipad/"><span class="tag" hidden>Looks like yours</span><h3>iPad</h3><span class="art" data-draw="ipad"></span><p>On and off, the top button, the Dock, the keyboard and turning the screen.</p><span class="gap"></span><span class="gk-btn gold">iPad basics</span></a>
+      <a class="bx-door" id="dWin" href="/play/basics/windows/"><span class="tag" hidden>Looks like yours</span><h3>Windows computer</h3><span class="art" data-draw="laptop"></span><p>Signing in, the mouse, the Start button, windows, Wi-Fi and bigger text.</p><span class="gap"></span><span class="gk-btn gold">Windows basics</span></a>
+    </div>
+  </section>
+
+  <section class="card bx-next">
+    <h2>Already comfortable with the basics?</h2>
+    <p class="lede">Then you&#8217;re ready to climb. The shortcut guides pick up right where these lessons end.</p>
+    <a class="gk-btn plain" href="/play/">Go to the shortcut guides</a>
+  </section>
+</main>
+<script src="/play/kit/frame.js"></script>
+<script src="/play/kit/music.js" data-track="/play/music/guide.mp3" data-key="shortcuts-music" data-on="main" data-vol="0.13" data-into-frame defer></script>
+<script src="/play/basics/basics.js"></script>
+<script>
+  GameKit.init({ name: 'Shortcut Climb', edition: 'the basics', companion: { text: 'It follows up your Tristian Walker CE course and lunch and learn.' } });
+  (function () {
+    var D = window.BasicsDraw; if (!D) return;
+    document.querySelectorAll('[data-draw]').forEach(function (el) {
+      var k = el.getAttribute('data-draw');
+      el.innerHTML = D[k]({ s: k === 'laptop' ? 'window' : 'home' }, 'faceid');
+      el.setAttribute('aria-hidden', 'true');
+    });
+    var hero = document.getElementById('bxHeroArt'); if (hero) hero.innerHTML = D.ipad({ s: 'home' }, 'faceid');
+    var ua = navigator.userAgent || '', plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
+    var pad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 0), phone = /iPhone|iPod/.test(ua);
+    var hit = pad ? 'dIpad' : phone ? 'dIphone' : /win/.test(plat) ? 'dWin' : '';
+    if (hit) { var d = document.getElementById(hit); d.classList.add('suggest'); d.querySelector('.tag').hidden = false; }
+  })();
+</script>
+<script src="/play/kit/install.js" data-sw="/play/sw.js" data-scope="/play/" data-name="Shortcut Climb" data-icon="/play/apple-touch-icon.png?v=2" data-mount="main" data-where="afterbegin" data-flush defer></script>
+</body>
+</html>
