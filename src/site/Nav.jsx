@@ -34,7 +34,7 @@ export default function Nav() {
     <header className={`nav${scrolled || open ? ' nav-scrolled' : ''}`}>
       <div className="wrap nav-row">
         <a href={HOME ? '/' : '#top'} className="nav-mark" aria-label={HOME ? 'Tristian Walker, home page' : 'Tristian Walker, back to top'}>
-          <span className="nav-mono" aria-hidden>TW</span>
+          <img className="nav-mono" src="/brand/favicon.svg" alt="" aria-hidden width="38" height="38" />
           <span className="nav-name">Tristian Walker</span>
         </a>
         <nav aria-label="Main" className="nav-links">
@@ -60,7 +60,7 @@ export default function Nav() {
         .nav-scrolled { background: rgba(247,240,228,0.9); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--rule); }
         .nav-row { display: flex; align-items: center; gap: 1.5rem; min-height: 76px; padding-top: env(safe-area-inset-top); }
         .nav-mark { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; margin-right: auto; min-height: 44px; }
-        .nav-mono { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: var(--marker); font-family: var(--mono); font-weight: 600; font-size: 14px; letter-spacing: .02em; }
+        .nav-mono { display: block; width: 38px; height: 38px; border-radius: 10px; }
         .nav-name { font-weight: 800; font-size: 16px; letter-spacing: -.01em; white-space: nowrap; }
         @media (max-width: 419px) { .nav-name { display: none; } }
         .nav-links { display: flex; gap: .25rem; }

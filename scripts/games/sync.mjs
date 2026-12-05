@@ -114,6 +114,9 @@ function rewrite(s, rel) {
     .replace(/\/game-kit\//g, '/play/kit/')
     .replace(/\/shortcuts\//g, '/play/')
     .replace(/(["'])\/shortcuts\1/g, '$1/play$1')
+    // Our own marks replace the house ones (December 5, 2026 redesign), so the
+    // icon version stamp moves too, or phones keep showing the cached old mark.
+    .replace(/\/play\/(mark\.svg|apple-touch-icon\.png|icon-[a-z0-9-]+\.png)\?v=\d+/g, '/play/$1?v=tw3')
     // Help is email only, at help@tristianwalker.com (Tristian, December 5, 2026:
     // "Email only making a general like help@tristianwalker.com"). No phone line.
     .replace(/Call or text CobbledWorks at 813-955-6273, and if no one picks up, leave a message\./g,

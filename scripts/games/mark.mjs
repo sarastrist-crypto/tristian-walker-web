@@ -1,5 +1,5 @@
 // Renders the /play/ edition's icons from public/play/mark.svg (the Starter Kit
-// games' own mark: honey steps and a flag on espresso). Run once after editing the SVG.
+// games' own mark: a flashcard with an italic "a" on a honey band, on espresso). Run once after editing the SVG.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
