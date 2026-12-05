@@ -158,6 +158,7 @@ function Unlocked({ who, already }) {
             ? 'Open a guide in Safari, tap the Share button, then Add to Home Screen.'
             : 'Bookmark the game in your browser so it’s there tomorrow.'}
         {' '}That way the guides are there whenever you want them.
+        {device !== 'mac' && device !== 'windows' && <> If your phone is a few years old, <a href="/starter-kit/older-phones">check it’s up to date first</a>.</>}
       </p>
     </div>
   );
@@ -189,6 +190,7 @@ export default function StarterKit() {
               <li>No clock and no score to beat</li>
               <li>Works on iPhone, iPad, Android, Mac and Windows</li>
             </ul>
+            <p className="kit-older">Phone a few years old? <a href="/starter-kit/older-phones">Here’s how to check it’s up to date.</a></p>
           </div>
           <div className="kit-hero-side">
             <div className="kit-arch" aria-hidden>
@@ -254,6 +256,9 @@ export default function StarterKit() {
         .kit-lede { font-size: clamp(1.15rem, 1.6vw, 1.3rem); line-height: 1.6; color: var(--slate); max-width: 30em; }
         .kit-promise { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .7rem; }
         .kit-promise li { display: flex; gap: .8rem; align-items: baseline; font-weight: 600; font-size: 1.05rem; }
+        .kit-older { margin-top: 1.6rem; font-size: 1.05rem; color: var(--slate); }
+        .kit-older a { color: var(--ink); font-weight: 700; text-decoration-color: var(--marker); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+        .kit-tip a { font-weight: 700; color: var(--ink); }
         .kit-promise li::before { content: ''; flex: none; width: 18px; height: 8px; border-radius: 2px; background: var(--marker); transform: translateY(-2px); }
 
         .kit-hero-side { position: relative; }

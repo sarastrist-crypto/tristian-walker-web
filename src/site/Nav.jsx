@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { BOOK_MAIL } from './useOn';
 
-// On the Starter Kit page the section links point back to the home page.
-const HOME = typeof window !== 'undefined' && window.location.pathname.replace(/\/$/, '') === '/starter-kit' ? '/' : '';
+// Off the home page, the section links point back to it.
+const HOME = typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') !== '' ? '/' : '';
 const LINKS = [
   { href: `${HOME}#show`, label: 'The show' },
   { href: `${HOME}#speaking`, label: 'Speaking' },

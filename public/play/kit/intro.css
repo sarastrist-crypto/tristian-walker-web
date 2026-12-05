@@ -19,6 +19,9 @@
   display: flex; flex-direction: column;
   color: var(--ix-ink); font: 500 var(--ix-fs)/1.45 var(--ix-body);
   background:
+    radial-gradient(60% 40% at 85% 0%, transparent, transparent 70%),
+    radial-gradient(70% 50% at 0% 100%, transparent, transparent 70%),
+    linear-gradient(180deg, var(--ix-bg), var(--ix-bg2)); background:
     radial-gradient(60% 40% at 85% 0%, color-mix(in srgb, var(--ix-acc) 26%, transparent), transparent 70%),
     radial-gradient(70% 50% at 0% 100%, color-mix(in srgb, var(--ix-pri) 22%, transparent), transparent 70%),
     linear-gradient(180deg, var(--ix-bg), var(--ix-bg2));
@@ -27,7 +30,7 @@
 }
 .ix::before { /* the dot-grid texture */
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-  background-image: radial-gradient(color-mix(in srgb, var(--ix-ink) 14%, transparent) 1px, transparent 1.4px);
+  background-image: radial-gradient(transparent 1px, transparent 1.4px); background-image: radial-gradient(color-mix(in srgb, var(--ix-ink) 14%, transparent) 1px, transparent 1.4px);
   background-size: 32px 32px;
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%);
 }
@@ -58,12 +61,12 @@
 /* ---- top: progress segments, eyebrow, skip ---- */
 .ix-top { position: relative; z-index: 2; padding: max(12px, env(safe-area-inset-top)) 16px 4px; max-width: 860px; width: 100%; margin: 0 auto; }
 .ix-bars { display: flex; gap: 5px; }
-.ix-bars i { flex: 1; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--ix-ink) 14%, transparent); overflow: hidden; }
+.ix-bars i { flex: 1; height: 5px; border-radius: 3px; background: transparent; background: color-mix(in srgb, var(--ix-ink) 14%, transparent); overflow: hidden; }
 .ix-bars i b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ix-pri), var(--ix-acc)); transition: width .5s ease; border-radius: inherit; }
 .ix-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
 .ix-eye { flex: 1; min-width: 0; font: 700 12px/1.3 var(--ix-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ix-ink2); }
 .ix-eye b { color: var(--ix-ink); }
-.ix-chip { min-height: var(--ix-tap); padding: 0 16px; border-radius: 999px; border: 1px solid var(--ix-line); background: color-mix(in srgb, var(--ix-card) 80%, transparent); font: 700 13px/1 var(--ix-mono) !important; letter-spacing: .08em; text-transform: uppercase; box-shadow: var(--ix-shadow); }
+.ix-chip { min-height: var(--ix-tap); padding: 0 16px; border-radius: 999px; border: 1px solid var(--ix-line); background: var(--ix-card); background: color-mix(in srgb, var(--ix-card) 80%, transparent); font: 700 13px/1 var(--ix-mono) !important; letter-spacing: .08em; text-transform: uppercase; box-shadow: var(--ix-shadow); }
 .ix.big .ix-chip { font-size: 15px !important; }
 
 /* ---- the stage ---- */
@@ -87,7 +90,7 @@
 .ix-face.speaking::after { opacity: 1; transform: scale(calc(1 + var(--ix-lv, 0) * .14)); }
 /* a face on the stage moves with the live voice level the orb reads (--ix-lv, 0 to 1) */
 .ix-face.speaking { transform: scale(calc(1.02 + var(--ix-lv, 0) * .09)) rotate(calc(var(--ix-lv, 0) * -2deg));
-  box-shadow: 0 0 0 3px var(--ix-card), 0 0 0 calc(4px + var(--ix-lv, 0) * 16px) color-mix(in srgb, var(--ix-acc) 32%, transparent), var(--ix-shadow); transition: transform .08s linear, box-shadow .08s linear; }
+  box-shadow: 0 0 0 3px var(--ix-card), 0 0 0 calc(4px + var(--ix-lv, 0) * 16px) transparent, var(--ix-shadow); box-shadow: 0 0 0 3px var(--ix-card), 0 0 0 calc(4px + var(--ix-lv, 0) * 16px) color-mix(in srgb, var(--ix-acc) 32%, transparent), var(--ix-shadow); transition: transform .08s linear, box-shadow .08s linear; }
 @keyframes ix-ring { 50% { transform: scale(1.08); opacity: .55; } }
 @keyframes ix-bob { 50% { transform: translateY(-3px) rotate(-1.5deg); } }
 .ix-name { font: 700 15px/1.2 var(--ix-body); }
@@ -130,7 +133,7 @@
 
 /* a live call */
 .ix-call { width: 100%; display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
-.ix-callbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 24px; background: linear-gradient(130deg, var(--ix-deep), color-mix(in srgb, var(--ix-pri) 70%, var(--ix-deep))); color: #FFFBF4; box-shadow: var(--ix-shadow); }
+.ix-callbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 24px; background: linear-gradient(130deg, var(--ix-deep), var(--ix-pri)); background: linear-gradient(130deg, var(--ix-deep), color-mix(in srgb, var(--ix-pri) 70%, var(--ix-deep))); color: #FFFBF4; box-shadow: var(--ix-shadow); }
 .ix-callbar .ix-face { box-shadow: 0 0 0 3px rgba(255, 255, 255, .25); }
 .ix-callbar .who { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; flex: 1; }
 .ix-callbar .who span { font: 700 13px/1.2 var(--ix-body); color: #FFFBF4; }
@@ -152,10 +155,10 @@
 .ix-opt.rep-on .rep { display: flex; animation: ix-pop .4s ease both; }
 .ix-stamp { position: absolute; top: -14px; right: -6px; display: none; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; border-radius: 999px; font: 800 12px/1 var(--ix-mono); letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 8px 18px rgba(0, 0, 0, .15); }
 .ix-stamp svg { width: 18px; height: 18px; }
-.ix-opt.best { border-color: var(--ix-good); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ix-good) 20%, transparent), var(--ix-shadow); }
+.ix-opt.best { border-color: var(--ix-good); box-shadow: 0 0 0 4px transparent, var(--ix-shadow); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ix-good) 20%, transparent), var(--ix-shadow); }
 .ix-opt.best .ix-stamp.ok { display: inline-flex; background: var(--ix-good-bg); color: var(--ix-good); animation: ix-stamp .5s cubic-bezier(.2, 1.4, .4, 1) both; }
 .ix-opt.miss { border-color: var(--ix-miss); filter: saturate(.7); }
-.ix-opt.miss p { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ix-miss) 60%, transparent); text-decoration-thickness: 2px; }
+.ix-opt.miss p { text-decoration: line-through; text-decoration-color: var(--ix-miss); text-decoration-color: color-mix(in srgb, var(--ix-miss) 60%, transparent); text-decoration-thickness: 2px; }
 .ix-opt.miss .ix-stamp.no { display: inline-flex; background: var(--ix-miss-bg); color: var(--ix-miss); animation: ix-stamp .5s cubic-bezier(.2, 1.4, .4, 1) both; }
 @keyframes ix-stamp { from { transform: scale(2.2) rotate(-12deg); opacity: 0; } }
 @keyframes ix-pop { from { transform: translateY(6px); opacity: 0; } }
@@ -188,8 +191,8 @@
 .ix-steps small { display: block; margin-top: 2px; font: 500 calc(var(--ix-fs) - 3px)/1.35 var(--ix-body); color: var(--ix-ink2); }
 .ix-steps li.hot { box-shadow: 0 0 0 3px var(--ix-acc), var(--ix-shadow); }
 /* lifted November 25, 2026: the number is a jewel chip and each row carries color, not a plain white box */
-.ix-steps li { position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--ix-pri) 22%, transparent);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--ix-pri) 12%, var(--ix-card)), var(--ix-card) 55%); }
+.ix-steps li { position: relative; overflow: hidden; border: 1px solid transparent; border: 1px solid color-mix(in srgb, var(--ix-pri) 22%, transparent);
+  background: linear-gradient(90deg, var(--ix-card), var(--ix-card) 55%); background: linear-gradient(90deg, color-mix(in srgb, var(--ix-pri) 12%, var(--ix-card)), var(--ix-card) 55%); }
 .ix-steps li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, #BF4E2C, #FFD36E); }
 .ix-steps .n { border-radius: 13px; background: radial-gradient(60% 60% at 82% 14%, rgba(255, 197, 61, .6), transparent 60%), linear-gradient(150deg, #9B4024, #BF4E2C 55%, #D36544);
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -3px 0 rgba(0, 0, 0, .14), 0 8px 16px rgba(192, 80, 45, .35); text-shadow: 0 1px 0 rgba(43, 33, 26, .35); }
@@ -204,12 +207,12 @@
 @media (max-width: 560px) { .ix-fade { grid-template-columns: 1fr 1fr; } .ix-fade div { min-height: 96px; } }
 .ix-fade .ghost { color: var(--ix-ink2); font-style: italic; }
 /* lifted November 25, 2026: each level card carries its own band and a tint, so the fade reads as a climb */
-.ix-fade div { position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--ix-pri) 22%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--ix-pri) 10%, var(--ix-card)), var(--ix-card) 60%); }
+.ix-fade div { position: relative; overflow: hidden; border: 1px solid transparent; border: 1px solid color-mix(in srgb, var(--ix-pri) 22%, transparent); background: linear-gradient(180deg, var(--ix-card), var(--ix-card) 60%); background: linear-gradient(180deg, color-mix(in srgb, var(--ix-pri) 10%, var(--ix-card)), var(--ix-card) 60%); }
 .ix-fade div::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #883820, #BF4E2C); }
 .ix-fade div:nth-child(2)::before { background: linear-gradient(90deg, #BF4E2C, #D36544); }
 .ix-fade div:nth-child(3)::before { background: linear-gradient(90deg, #D36544, #FFD36E); }
 .ix-fade div:nth-child(4)::before { background: linear-gradient(90deg, #FFD36E, #FFE08A); }
-.ix-fade .lv { display: inline-block; align-self: flex-start; padding: 3px 7px; border-radius: 7px; background: color-mix(in srgb, var(--ix-pri) 14%, transparent); }
+.ix-fade .lv { display: inline-block; align-self: flex-start; padding: 3px 7px; border-radius: 7px; background: transparent; background: color-mix(in srgb, var(--ix-pri) 14%, transparent); }
 
 /* keyboard */
 .ix-keys { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
@@ -226,8 +229,8 @@
 .ix-cards { --ix-ease: cubic-bezier(.2, .9, .25, 1.15); width: 100%; display: flex; align-items: stretch; justify-content: center; gap: 8px; }
 .ix-card { position: relative; flex: 1 1 0; min-width: 0; max-width: 200px; padding: 18px 10px 16px; border-radius: 22px; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 4px;
-  background: radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--ix-pri) 16%, transparent), transparent 75%), linear-gradient(180deg, #F8F1E7, #FFFBF4 70%);
-  border: 1px solid color-mix(in srgb, var(--ix-pri) 28%, transparent);
+  background: radial-gradient(90% 60% at 50% 0%, transparent, transparent 75%), linear-gradient(180deg, #F8F1E7, #FFFBF4 70%); background: radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--ix-pri) 16%, transparent), transparent 75%), linear-gradient(180deg, #F8F1E7, #FFFBF4 70%);
+  border: 1px solid transparent; border: 1px solid color-mix(in srgb, var(--ix-pri) 28%, transparent);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 1px 0 rgba(43, 33, 26, .05), 0 16px 34px rgba(136, 56, 32, .18); }
 .ix-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #883820, #BF4E2C, #FFD36E); }
 .ix-card .ix-tile { float: none; width: 52px; height: 52px; margin: 0 0 8px; border-radius: 15px; flex: none; }
@@ -275,7 +278,7 @@
 
 /* the Climb: a staircase of bars, level 1 at the bottom, each name at full size */
 .ix-climb { width: 100%; display: flex; flex-direction: column-reverse; gap: 8px; }
-.ix-climb .st { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; border-radius: 14px; border: 1px solid var(--ix-line); background: linear-gradient(90deg, color-mix(in srgb, var(--ix-pri) 22%, var(--ix-card)), var(--ix-card)); box-shadow: var(--ix-shadow); transition: box-shadow .3s ease, border-color .3s ease; }
+.ix-climb .st { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; border-radius: 14px; border: 1px solid var(--ix-line); background: linear-gradient(90deg, var(--ix-card), var(--ix-card)); background: linear-gradient(90deg, color-mix(in srgb, var(--ix-pri) 22%, var(--ix-card)), var(--ix-card)); box-shadow: var(--ix-shadow); transition: box-shadow .3s ease, border-color .3s ease; }
 .ix-climb .st:nth-child(1) { width: 52%; } .ix-climb .st:nth-child(2) { width: 61%; } .ix-climb .st:nth-child(3) { width: 73%; } .ix-climb .st:nth-child(4) { width: 86%; } .ix-climb .st:nth-child(5) { width: 100%; }
 .ix-climb .st b { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(150deg, var(--ix-deep), var(--ix-pri-deep)); color: #FFFBF4; font: 800 15px/1 var(--ix-mono); }
 .ix-climb .st span { min-width: 0; font: 700 calc(var(--ix-fs) - 2px)/1.2 var(--ix-body); color: var(--ix-ink); }
@@ -286,7 +289,7 @@
 .ix-climb .st.flagged.at::after { content: none; }
 .ix-meter { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
 .ix-stars { display: flex; gap: 6px; }
-.ix-stars svg { width: 34px; height: 34px; fill: color-mix(in srgb, var(--ix-ink) 14%, transparent); transition: fill .3s, transform .3s; }
+.ix-stars svg { width: 34px; height: 34px; fill: transparent; fill: color-mix(in srgb, var(--ix-ink) 14%, transparent); transition: fill .3s, transform .3s; }
 .ix-stars.on svg { fill: var(--ix-acc); transform: scale(1.12); }
 .ix-stars.on svg:nth-child(2) { transition-delay: .25s; } .ix-stars.on svg:nth-child(3) { transition-delay: .5s; }
 .ix-count { padding: 10px 16px; border-radius: 16px; background: var(--ix-card); box-shadow: var(--ix-shadow); font: 600 15px/1.2 var(--ix-body); }
@@ -298,8 +301,8 @@
 .ix-ready .card .ix-face { margin-left: 6px; }
 .ix-ready .card p { margin: 4px 0 0; color: var(--ix-ink2); font-size: calc(var(--ix-fs) - 1px); }
 .ix-ready h3 { margin: 0; font: 700 clamp(30px, 8vw, 42px)/1.1 var(--ix-display); text-wrap: balance; }
-.ix-go { min-height: calc(var(--ix-tap) + 8px); padding: 0 34px; border: 0; border-radius: 18px; background: linear-gradient(180deg, color-mix(in srgb, var(--ix-acc) 72%, #FFFBF4), var(--ix-acc)); color: var(--ix-acc-ink); font: 800 20px/1 var(--ix-body) !important; box-shadow: 0 6px 0 color-mix(in srgb, var(--ix-acc) 60%, #7a5200), 0 16px 30px rgba(0, 0, 0, .2); }
-.ix-go:active { transform: translateY(4px); box-shadow: 0 2px 0 color-mix(in srgb, var(--ix-acc) 60%, #7a5200); }
+.ix-go { min-height: calc(var(--ix-tap) + 8px); padding: 0 34px; border: 0; border-radius: 18px; background: linear-gradient(180deg, var(--ix-acc), var(--ix-acc)); background: linear-gradient(180deg, color-mix(in srgb, var(--ix-acc) 72%, #FFFBF4), var(--ix-acc)); color: var(--ix-acc-ink); font: 800 20px/1 var(--ix-body) !important; box-shadow: 0 6px 0 var(--ix-acc), 0 16px 30px rgba(0, 0, 0, .2); box-shadow: 0 6px 0 color-mix(in srgb, var(--ix-acc) 60%, #7a5200), 0 16px 30px rgba(0, 0, 0, .2); }
+.ix-go:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ix-acc); box-shadow: 0 2px 0 color-mix(in srgb, var(--ix-acc) 60%, #7a5200); }
 
 /* ---- caption + controls ---- */
 .ix-foot { position: relative; z-index: 2; width: 100%; max-width: 860px; margin: 0 auto; padding: 30px 16px max(14px, env(safe-area-inset-bottom)); }
@@ -327,7 +330,7 @@
 .ix-btn svg { width: 22px; height: 22px; fill: currentColor; }
 .ix-btn.main { min-width: calc(var(--ix-tap) + 40px); background: linear-gradient(150deg, var(--ix-deep), var(--ix-pri-deep)); color: #FFFBF4; border-color: transparent; }
 .ix-btn.nudge { animation: ix-nudge 1.4s ease-in-out infinite; }
-@keyframes ix-nudge { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--ix-acc) 55%, transparent), var(--ix-shadow); } }
+@keyframes ix-nudge { 50% { box-shadow: 0 0 0 6px var(--ix-acc), var(--ix-shadow); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ix-acc) 55%, transparent), var(--ix-shadow); } }
 .ix-btn[disabled] { opacity: .4; cursor: default; }
 .ix.big .ix-btn { font-size: 17px !important; }
 
@@ -370,8 +373,8 @@
 @keyframes ix-snd-in { from { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .ix-sndpanel { animation: none; transition: none; } }
 .ix-tog { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: var(--ix-tap); padding: 0 12px; border: 0; border-radius: 12px; background: transparent; font: 700 16px/1 var(--ix-body) !important; }
-.ix-tog:hover { background: color-mix(in srgb, var(--ix-pri) 8%, transparent); }
-.ix-tog i { position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px; background: color-mix(in srgb, var(--ix-ink) 22%, transparent); transition: background-color .2s; }
+.ix-tog:hover { background: transparent; background: color-mix(in srgb, var(--ix-pri) 8%, transparent); }
+.ix-tog i { position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px; background: transparent; background: color-mix(in srgb, var(--ix-ink) 22%, transparent); transition: background-color .2s; }
 .ix-tog i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #FFFBF4; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); transition: transform .2s ease; }
 .ix-tog[aria-checked="true"] i { background: var(--ix-pri-deep); }
 .ix-tog[aria-checked="true"] i::after { transform: translateX(18px); }
@@ -395,7 +398,7 @@
 .ix-lessonbtn .go svg { width: 18px; height: 18px; fill: currentColor; }
 .ix-lessonbtn.locked { box-shadow: none; cursor: default; background: transparent; border-style: dashed; }
 .ix-lessonbtn.locked b { color: var(--ix-ink2); }
-.ix-lessonbtn.locked .n { background: color-mix(in srgb, var(--ix-ink) 18%, transparent); }
+.ix-lessonbtn.locked .n { background: transparent; background: color-mix(in srgb, var(--ix-ink) 18%, transparent); }
 .ix-lessonbtn:not(.locked):hover { box-shadow: 0 0 0 3px var(--ix-acc), var(--ix-shadow); }
 
 /* the player answers: a quiz inside a lesson */
@@ -406,10 +409,10 @@
 .ix-qmark { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(150deg, var(--ix-deep), var(--ix-pri-deep)); color: #FFFBF4; font: 800 14px/1 var(--ix-mono); }
 .ix-qtext { flex: 1; min-width: 0; }
 .ix-qopt[disabled] { cursor: default; }
-.ix-qopt.best { border-color: var(--ix-good); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ix-good) 20%, transparent), var(--ix-shadow); }
+.ix-qopt.best { border-color: var(--ix-good); box-shadow: 0 0 0 4px transparent, var(--ix-shadow); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ix-good) 20%, transparent), var(--ix-shadow); }
 .ix-qopt.best .ix-stamp.ok { display: inline-flex; background: var(--ix-good-bg); color: var(--ix-good); animation: ix-stamp .5s cubic-bezier(.2, 1.4, .4, 1) both; }
 .ix-qopt.miss { border-color: var(--ix-miss); }
-.ix-qopt.miss .ix-qtext { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ix-miss) 60%, transparent); }
+.ix-qopt.miss .ix-qtext { text-decoration: line-through; text-decoration-color: var(--ix-miss); text-decoration-color: color-mix(in srgb, var(--ix-miss) 60%, transparent); }
 .ix-qopt.miss .ix-stamp.no { display: inline-flex; background: var(--ix-miss-bg); color: var(--ix-miss); animation: ix-stamp .5s cubic-bezier(.2, 1.4, .4, 1) both; }
 .ix-qhint { margin: 2px 0 0; text-align: center; font: 600 14px/1.3 var(--ix-body); color: var(--ix-ink2); }
 .ix-readyacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -419,7 +422,7 @@
 .ix-course .t small { margin-top: 3px; }
 .ix-cprog { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 700 12px/1.2 var(--ix-mono); letter-spacing: .04em; color: var(--ix-pri-ink); }
 .ix-cprog .dots { display: inline-flex; gap: 4px; }
-.ix-cprog .dots i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--ix-ink) 18%, transparent); }
+.ix-cprog .dots i { width: 9px; height: 9px; border-radius: 50%; background: transparent; background: color-mix(in srgb, var(--ix-ink) 18%, transparent); }
 .ix-cprog .dots i.on { background: var(--ix-pri-deep); }
 .ix-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 10px 0 6px 0; }
 .ix-part { min-height: max(48px, var(--ix-tap)); display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; border-radius: 16px; border: 1px solid var(--ix-line); background: var(--ix-card); box-shadow: var(--ix-shadow); text-align: left; }

@@ -27,4 +27,4 @@ mark.on, .mk.on { background: #BFDDF7 !important; color: #0E2638 !important; }
 .dots i { background: transparent; box-shadow: inset 0 0 0 2px rgba(43, 33, 26, .45); }
 .dots i.done { background: #BF4E2C; box-shadow: none; }
 .dots i.now { background: #FFD36E; box-shadow: inset 0 0 0 2px #2B211A, 0 0 0 4px rgba(255, 211, 110, .45); }
-.ix-bars i { background: color-mix(in srgb, var(--ix-ink) 32%, transparent); height: 6px; }
+.ix-bars i { background: rgba(127, 110, 95, .35); background: color-mix(in srgb, var(--ix-ink) 32%, transparent); height: 6px; }

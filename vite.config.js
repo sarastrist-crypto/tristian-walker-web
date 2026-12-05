@@ -23,6 +23,12 @@ const PAGES = [
     description: 'Free practice games and step-by-step guides for anyone just getting comfortable with a phone or a computer. Learn the moves that make AI easy to use.',
     image: '/brand/share-card-kit.jpg',
   },
+  {
+    route: 'starter-kit/older-phones',
+    title: 'Older phone? Start here | Tristian Walker',
+    description: 'How to check and update an older iPhone or Android phone, step by step, so the free Starter Kit works the way it should.',
+    image: '/brand/share-card-kit.jpg',
+  },
 ];
 
 function routeShareCards() {

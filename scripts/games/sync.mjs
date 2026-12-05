@@ -17,6 +17,8 @@
 //            reds and purples that mean right, wrong or a real app's colour are kept
 //   mark     the comet mark and the game icons become this edition's own mark
 //   pictures scripts/games/overrides/ replaces the one illustration a colour swap cannot reach
+//   old      color-mix() gets a plain fallback; play/tw-compat.js shows a note on a browser too old
+//            for the games, pointing to /starter-kit/older-phones
 //   theme    play/tw-theme.css is linked last on every page for the few rules a
 //            colour swap cannot reach (heading weight, the em spotlight)
 // Not carried over: the coach voice behind "Hear it" calls CobbledWorks' server,
@@ -80,6 +82,24 @@ function recolor(s) {
   });
 }
 
+
+// ---------- older browsers ----------
+// color-mix() needs Safari 16.2 or Chrome 111. On an older phone a declaration
+// using it is dropped whole, so a button can lose its fill. Every such
+// declaration gets a plain fallback in front of it: the mix resolved to its
+// larger share. Old browsers keep the fallback; current ones use the mix.
+function mixFallback(css) {
+  const MIX = /color-mix\(\s*in\s+\w+\s*,\s*((?:[^(),]|\([^()]*\))+?)\s*(\d+)?%?\s*,\s*((?:[^(),]|\([^()]*\))+?)\s*(\d+)?%?\s*\)/g;
+  const plain = (v) => v.replace(MIX, (m, a, pa, b) => {
+    const share = pa !== undefined ? +pa : 50;
+    return (share >= 50 ? a : b).trim();
+  });
+  return css.replace(/([{;]\s*)([a-z-]+)(\s*:\s*)([^;{}]*color-mix\([^;{}]*)/gi, (m, lead, prop, sep, val) => {
+    const fb = plain(val);
+    return fb === val || /color-mix\(/.test(fb) ? m : `${lead}${prop}${sep}${fb}; ${prop}${sep}${val}`;
+  });
+}
+
 // ---------- text ----------
 const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap';
 function rewrite(s, rel) {
@@ -100,10 +120,11 @@ function rewrite(s, rel) {
     .replace(/JetBrains Mono/g, 'IBM Plex Mono')
     .replace(/\bInter\b(?=\s*[,"';])/g, 'Manrope');
   if (/\.(html|js|css|json|webmanifest)$/i.test(rel)) s = recolor(s);
+  if (rel.endsWith('.css')) s = mixFallback(s);
   if (rel.endsWith('.html')) {
     s = s.replace(/(<meta name="theme-color" content=")[^"]*/g, '$1#F7F0E4')
       .replace(/(<meta (?:property|name)="(?:og|twitter):image" content=")[^"]*/g, '$1https://tristianwalker.com/brand/share-card-kit.jpg')
-      .replace(/<\/head>/, '<link rel="stylesheet" href="/play/tw-theme.css">\n</head>');
+      .replace(/<\/head>/, '<link rel="stylesheet" href="/play/tw-theme.css">\n<script src="/play/tw-compat.js" defer></script>\n</head>');
   }
   if (rel.endsWith('.webmanifest')) s = s.replace(/("(?:theme|background)_color"\s*:\s*")[^"]*/g, '$1#F7F0E4');
   return s;
@@ -124,7 +145,7 @@ function copyTree(from, to, skip = new Set()) {
   return n;
 }
 
-const keep = new Set(['tw-theme.css', 'mark.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']);
+const keep = new Set(['tw-theme.css', 'tw-compat.js', 'mark.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']);
 if (fs.existsSync(OUT)) for (const e of fs.readdirSync(OUT)) if (!keep.has(e)) fs.rmSync(path.join(OUT, e), { recursive: true, force: true });
 let count = copyTree(path.join(SRC, 'shortcuts'), OUT, SKIP);
 count += copyTree(path.join(SRC, 'game-kit'), path.join(OUT, 'kit'));
