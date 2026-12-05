@@ -41,7 +41,7 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   // The real comet mark, published at /brand/ by site/scripts/sync-brand.mjs. Never redrawn.
-  var MARK = '<img src="/play/mark.svg" alt="" width="28" height="28">';
+  var MARK = '<img src="/play/mark.svg?v=tw3" alt="" width="28" height="28">';
 
   /* ---------------- the bracket ---------------- */
   function bracket() {
