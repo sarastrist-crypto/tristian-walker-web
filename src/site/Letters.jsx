@@ -118,6 +118,7 @@ export default function Letters() {
         .field span { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); margin-bottom: .4rem; }
         .field input { width: 100%; min-height: 54px; padding: 0 1rem; border-radius: 12px; border: 2px solid var(--edge); background: var(--paper); font: 500 17px var(--sans); color: var(--ink); transition: border-color .2s ease; }
         .field input:focus { border-color: var(--ink); outline: none; }
+        .field input:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
         .letters-btn { width: 100%; margin-top: .4rem; }
         .letters-btn[disabled] { opacity: .7; cursor: progress; }
         .letters-err { margin-top: 1rem; color: #A32E10; font-weight: 600; }
