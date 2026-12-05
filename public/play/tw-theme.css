@@ -22,3 +22,9 @@ em { color: #BF4E2C; }
 :root[data-theme="dark"] { --hl: #2C5F8E; --hl-ink: #FFFFFF; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hl: #2C5F8E; --hl-ink: #FFFFFF; } }
 mark.on, .mk.on { background: #BFDDF7 !important; color: #0E2638 !important; }
+/* Progress you can see (Terra, December 5): round dots and the intro bars were
+   too faint on cream for older eyes. */
+.dots i { background: transparent; box-shadow: inset 0 0 0 2px rgba(43, 33, 26, .45); }
+.dots i.done { background: #BF4E2C; box-shadow: none; }
+.dots i.now { background: #FFD36E; box-shadow: inset 0 0 0 2px #2B211A, 0 0 0 4px rgba(255, 211, 110, .45); }
+.ix-bars i { background: color-mix(in srgb, var(--ix-ink) 32%, transparent); height: 6px; }
