@@ -7,23 +7,31 @@ import Rules from './site/Rules';
 import About from './site/About';
 import Letters from './site/Letters';
 import Footer from './site/Footer';
+import StarterKit from './site/StarterKit';
+import KitTeaser from './site/KitTeaser';
 
-// One page. Every path (including the old /writing links and /guest)
-// renders it, through the hosts' catch-all rewrite.
+// Two pages. /starter-kit renders the Starter Kit; every other path (including
+// the old /writing links and /guest) renders the home page, through the hosts'
+// catch-all rewrite.
+const IS_KIT = typeof window !== 'undefined' && /^\/starter-kit\/?$/.test(window.location.pathname);
+
 export default function App() {
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
       <Nav />
       <main id="main">
+        {IS_KIT ? <StarterKit /> : <>
         <Hero />
         <Creds />
         <SecondShift />
         <Show />
         <Speaking />
         <Rules />
+        <KitTeaser />
         <About />
         <Letters />
+        </>}
       </main>
       <Footer />
       <style>{`

@@ -1,13 +1,9 @@
 import { useState } from 'react';
 import { Reveal } from './useOn';
+import { saveSignup } from './signup';
 
-// The save path is unchanged from PR #15: a row in the tristianwalker-web
-// Supabase project, success shown only after the database confirms it.
+// The save path lives in ./signup.js, shared with the Starter Kit page.
 // "door" must stay one of the values the table allows: reader, organizer, advisory.
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || 'https://skqokhaeowarshcvzxpl.supabase.co';
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNrcW9raGFlb3dhcnNoY3Z6eHBsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1MDA1OTgsImV4cCI6MjExMDA3NjU5OH0.l3BB5m08RTUflJxFjO3GHh3b3FwRQjqoTzf3EIFIgcE';
-
 const DOORS = [
   { val: 'reader', label: 'I run a business' },
   { val: 'organizer', label: 'I book speakers' },
@@ -17,7 +13,6 @@ export default function Letters() {
   const [status, setStatus] = useState('idle'); // idle | loading | success | already | error
   const [first, setFirst] = useState('');
   const [last, setLast] = useState('');
-  const name = `${first.trim()} ${last.trim()}`.trim();
   const [email, setEmail] = useState('');
   const [door, setDoor] = useState('reader');
 
@@ -25,19 +20,7 @@ export default function Letters() {
     e.preventDefault();
     setStatus('loading');
     try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/subscribers`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          Prefer: 'return=minimal',
-        },
-        body: JSON.stringify({ name, email: email.trim().toLowerCase(), door, source: window.location.pathname }),
-      });
-      if (res.ok) { setStatus('success'); return; }
-      if (res.status === 409) { setStatus('already'); return; }
-      throw new Error(`Signup save failed with HTTP ${res.status}: ${await res.text()}`);
+      setStatus(await saveSignup({ first, last, email, door }));
     } catch (err) {
       console.error(err);
       setStatus('error');
@@ -108,24 +91,12 @@ export default function Letters() {
         .letters-lede { font-size: 1.15rem; line-height: 1.7; color: var(--slate); max-width: 30em; }
         .letters-card { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: clamp(1.5rem, 3.5vw, 2.4rem); box-shadow: var(--shadow-lg); }
         .letters-doors { border: 0; padding: 0; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: .5rem; }
-        .door { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 2px solid var(--edge); font-weight: 700; font-size: 15px; cursor: pointer; transition: border-color .2s ease, background-color .2s ease; }
-        .door input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
-        .door-on { border-color: var(--ink); background: var(--marker); }
-        .door:has(input:focus-visible) { outline: 3px solid var(--signal); outline-offset: 3px; }
-        .field { display: block; margin-bottom: 1rem; }
-        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
-        @media (max-width: 420px) { .field-row { grid-template-columns: 1fr; } }
-        .field span { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); margin-bottom: .4rem; }
-        .field input { width: 100%; min-height: 54px; padding: 0 1rem; border-radius: 12px; border: 2px solid var(--edge); background: var(--paper); font: 500 17px var(--sans); color: var(--ink); transition: border-color .2s ease; }
-        .field input:focus { border-color: var(--ink); outline: none; }
-        .field input:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
         .letters-btn { width: 100%; margin-top: .4rem; }
         .letters-btn[disabled] { opacity: .7; cursor: progress; }
         .letters-err { margin-top: 1rem; color: #A32E10; font-weight: 600; }
         .letters-done-h { font-family: var(--serif); font-size: 2.2rem; line-height: 1.1; margin-bottom: .6rem; }
         .letters-done p:not(.letters-done-h) { color: var(--slate); }
-        @media (prefers-reduced-motion: reduce) { .door, .field input { transition: none; } }
-        @media (max-width: 860px) { .letters-grid { grid-template-columns: 1fr; } }
+                @media (max-width: 860px) { .letters-grid { grid-template-columns: 1fr; } }
       `}</style>
     </section>
   );

@@ -17,6 +17,12 @@ const PAGES = [
     description: 'Bio, topics and booking for your show. Tristian Walker teaches small business owners to hand everyday chores to AI.',
     image: '/brand/share-card-guest.jpg',
   },
+  {
+    route: 'starter-kit',
+    title: 'The Plain English Starter Kit | Tristian Walker',
+    description: 'Free practice games and step-by-step guides for anyone just getting comfortable with a phone or a computer. Learn the moves that make AI easy to use.',
+    image: '/brand/share-card-kit.jpg',
+  },
 ];
 
 function routeShareCards() {

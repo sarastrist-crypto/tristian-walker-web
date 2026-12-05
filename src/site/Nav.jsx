@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { BOOK_MAIL } from './useOn';
 
+// On the Starter Kit page the section links point back to the home page.
+const HOME = typeof window !== 'undefined' && window.location.pathname.replace(/\/$/, '') === '/starter-kit' ? '/' : '';
 const LINKS = [
-  { href: '#show', label: 'The show' },
-  { href: '#speaking', label: 'Speaking' },
-  { href: '#rules', label: 'What I teach' },
-  { href: '#about', label: 'About' },
-  { href: '#letters', label: 'Letters' },
+  { href: `${HOME}#show`, label: 'The show' },
+  { href: `${HOME}#speaking`, label: 'Speaking' },
+  { href: `${HOME}#rules`, label: 'What I teach' },
+  { href: '/starter-kit', label: 'Starter Kit' },
+  { href: `${HOME}#about`, label: 'About' },
 ];
 
 export default function Nav() {
@@ -31,7 +33,7 @@ export default function Nav() {
     <>
     <header className={`nav${scrolled || open ? ' nav-scrolled' : ''}`}>
       <div className="wrap nav-row">
-        <a href="#top" className="nav-mark" aria-label="Tristian Walker, back to top">
+        <a href={HOME ? '/' : '#top'} className="nav-mark" aria-label={HOME ? 'Tristian Walker, home page' : 'Tristian Walker, back to top'}>
           <span className="nav-mono" aria-hidden>TW</span>
           <span className="nav-name">Tristian Walker</span>
         </a>

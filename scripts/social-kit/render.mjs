@@ -65,6 +65,13 @@ const FORMATS = [
     orbs: [[0, 0, 0], [0, 0, 0], [0, 0, 0]],
     tag: 'Episode 1', title: 'Talk.<br><em>Don’t type.</em>',
     line: 'Say what you saw on the job, and let<br>your phone write the quote. You set the prices.' },
+  // The /starter-kit page: a tile with the porch photo in the arch.
+  { id: 'share-card-kit', out: 'public/brand/share-card-kit.jpg', kind: 'tile', w: 1200, h: 630, u: 0.64,
+    photo: 'public/kit/porch-together.jpg', photoPos: '38% 30%',
+    safe: { x: 80, y: 95, w: 620, h: 440 }, arch: { x: 760, y: 60, w: 360, h: 520 },
+    orbs: [[0, 0, 0], [0, 0, 0], [0, 0, 0]],
+    tag: 'Free for beginners', title: 'The Plain English<br><em>Starter Kit.</em>',
+    line: 'Practice games and guides for your<br>phone and computer. No cost.' },
 
   { id: 'share-card', out: 'public/brand/share-card.jpg', kind: 'card', w: 1200, h: 630, u: 1,
     portraitW: 520, safe: { x: 80, y: 60, w: 580, h: 510 },
@@ -132,7 +139,7 @@ try {
   for (const f of FORMATS.filter(x => !ONLY || x.id === ONLY)) {
     const html = template
       .replace('%%FONTS%%', () => fontsCss)
-      .replace('%%PORTRAIT%%', () => portrait)
+      .replace('%%PORTRAIT%%', () => f.photo ? 'data:image/jpeg;base64,' + fs.readFileSync(path.join(ROOT, f.photo)).toString('base64') : portrait)
       .replace('%%FORMAT%%', () => JSON.stringify({ ...f, guides: GUIDES }));
     const page = await browser.newPage({ viewport: { width: f.w, height: f.h }, deviceScaleFactor: 1 });
     await page.setContent(html, { waitUntil: 'load' });

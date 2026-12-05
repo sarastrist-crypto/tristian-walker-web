@@ -94,7 +94,7 @@ if (F.kind === 'card') {
   const a = F.arch;
   c.innerHTML = `
     <div class="glow" style="left:${a.x - 90}px;top:${a.y - 40}px;width:${a.w + 180}px;height:${a.w + 180}px"></div>
-    <div class="arch" style="left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px"><img src="${PORTRAIT}" alt=""></div>
+    <div class="arch" style="left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px"><img src="${PORTRAIT}" alt=""${F.photoPos ? ` style="object-position:${F.photoPos};mix-blend-mode:normal"` : ''}></div>
     ${box(F.safe, 'left')}
       <div class="tag">${F.tag}</div><div class="gap-l"></div>
       <div class="show">${F.title}</div><div class="gap-l"></div>
