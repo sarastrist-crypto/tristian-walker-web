@@ -56,12 +56,12 @@ const DEVICES = [
   ] },
   { id: 'mac', label: 'Mac', photo: '/kit/mac-laptop.jpg', links: [
     { href: `${CW}/mac/`, title: 'Shortcut Climb, Mac edition', note: 'Five levels and twenty practice rounds.' },
-    { href: '/kit/keyboard-card-mac.pdf', title: 'Keyboard card for Mac', note: 'One printable page. Opens as a PDF.', download: true },
+    { href: '/kit/keyboard-card-mac.pdf', title: 'Keyboard card for Mac', note: 'Two printable pages. Opens as a PDF.', download: true },
   ] },
   { id: 'windows', label: 'Windows computer', photo: '/kit/windows-laptop.jpg', links: [
     { href: `${CW}/windows/`, title: 'Shortcut Climb, Windows edition', note: 'Five levels and twenty practice rounds.' },
     { href: `${CW}/basics/windows/`, title: 'Start With Basics: Windows', note: 'Signing in, the mouse, the Start button, Wi-Fi and bigger text.' },
-    { href: '/kit/keyboard-card-windows.pdf', title: 'Keyboard card for Windows', note: 'One printable page. Opens as a PDF.', download: true },
+    { href: '/kit/keyboard-card-windows.pdf', title: 'Keyboard card for Windows', note: 'Two printable pages. Opens as a PDF.', download: true },
   ] },
 ];
 
