@@ -7,6 +7,7 @@ import { useState } from 'react';
 //   Apple, iPhone models compatible with iOS 27       support.apple.com/guide/iphone/iphe3fa5df43/ios
 //   Google, Check & update your Android version       support.google.com/android/answer/7680439
 //   Google, Update Google Chrome (Android)            support.google.com/chrome/answer/95414
+//   Samsung, How to update your Galaxy phone          samsung.com/us/support/answer/ANS10002027
 // When Apple or Google changes a page, re-read it and change the step and the
 // date together. Nothing here is written from memory.
 const READ = 'December 5, 2026';
@@ -33,7 +34,8 @@ const ANDROID = [
 const ANDROID_STUCK = [
   ['It says there isn’t enough space', 'Make some room on your phone, then try again. Google has a page on freeing up space: support.google.com/android/answer/7431795.'],
   ['The update didn’t finish', 'Your phone tries again by itself over the next few days and lets you know. Open the notice when it comes and tap the update button.'],
-  ['I can’t find these menus', 'Update times and menus can differ from one phone maker to another. Your phone maker or phone company can tell you what your phone gets.'],
+  ['I have a Samsung Galaxy', 'Open Settings and tap Software update (some models say System updates), then Download and install. While it installs you can’t use the phone, even for calls, so pick a quiet time.'],
+  ['I can’t find these menus', 'Menus can differ from one phone maker to another. Your phone maker or phone company can tell you what your phone gets.'],
 ];
 
 function Steps({ list }) {
@@ -96,7 +98,7 @@ export default function OlderPhones() {
           <span className="op-watch-play" aria-hidden>
             <svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
           </span>
-          <span><b>Watch how to update, on a drawn phone</b><small>Grace walks you through every tap, one step at a time.</small></span>
+          <span><b>Watch how to update on a drawn phone</b><small>Grace walks you through every tap, one step at a time.</small></span>
         </a>
         <p className="op-or">Or read the steps here:</p>
 
@@ -146,7 +148,7 @@ export default function OlderPhones() {
         </div>
 
         <p className="op-src">
-          These steps come from Apple’s and Google’s own help pages, read on {READ}. If your screen looks a little
+          These steps come from Apple’s, Google’s and Samsung’s own help pages, read on {READ}. If your screen looks a little
           different, your phone may be on an older version, and the words should still be close.
         </p>
       </div>

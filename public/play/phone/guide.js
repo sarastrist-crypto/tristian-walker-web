@@ -93,14 +93,14 @@
   }
   var SCENE = {
     update: function (os) {
-      var st = '<span class="st-ic" data-k="wifi">Wi-Fi</span><span class="st-ic bolt" data-k="bolt">Charging</span>';
+      var st = '<span class="st-ic" data-k="wifi">Wi-Fi</span><span class="st-ic bolt" data-k="bolt">' + (os === 'ios' ? 'Charging' : 'Charging 75%+') + '</span>';
       if (os === 'ios') {
         return '<div class="sc"><div class="sc-top">Settings' + st + '</div>' +
           '<div class="set-row" data-k="wifirow"><i></i>Wi-Fi<span class="val">Home</span></div><div class="set-row" data-k="r1"><i></i>General</div>' +
           '<div class="set-row"><i></i>Display &amp; Brightness</div><div class="set-row"><i></i>Accessibility</div></div>' +
           '<div class="panel" data-k="pgen"><div class="sc-top">General</div><div class="set-row" data-k="gabout"><i></i>About</div>' +
           '<div class="set-row" data-k="gsu"><i></i>Software Update</div><div class="set-row"><i></i>iPhone Storage</div><div class="set-row"><i></i>Keyboard</div></div>' +
-          '<div class="panel" data-k="pabout"><div class="sc-top">About</div><div class="set-row">Name<span class="val">iPhone</span></div>' +
+          '<div class="panel" data-k="pabout"><div class="sc-top"><span class="back" data-k="back1">‹ General</span>About</div><div class="set-row">Name<span class="val">iPhone</span></div>' +
           '<div class="set-row" data-k="ver">iOS Version<span class="val">26</span></div><div class="set-row">Model Name<span class="val">iPhone</span></div></div>' +
           '<div class="panel" data-k="psu"><div class="sc-top">Software Update</div><div class="upd-card"><b>iOS 27</b><small>Apple Inc.</small>' +
           '<p>A new version of iOS is ready to install.</p><span class="upd-btn" data-k="dl">Download and Install</span>' +
@@ -113,7 +113,7 @@
       return '<div class="sc"><div class="sc-top">Settings' + st + '</div>' +
         '<div class="set-row" data-k="wifirow"><i></i>Network &amp; internet<span class="val">Home</span></div><div class="set-row"><i></i>Display</div>' +
         '<div class="set-row" data-k="rsys"><i></i>System</div><div class="set-row" data-k="rabout"><i></i>About phone</div></div>' +
-        '<div class="panel" data-k="pabout"><div class="sc-top">About phone</div><div class="set-row">Device name<span class="val">Phone</span></div>' +
+        '<div class="panel" data-k="pabout"><div class="sc-top"><span class="back arrow" data-k="back1">←</span>About phone</div><div class="set-row">Device name<span class="val">Phone</span></div>' +
         '<div class="set-row" data-k="ver">Android version<span class="val">15</span></div><div class="set-row">Build number</div></div>' +
         '<div class="panel" data-k="psys"><div class="sc-top">System</div><div class="set-row"><i></i>Languages</div>' +
         '<div class="set-row" data-k="gsu"><i></i>Software updates</div><div class="set-row"><i></i>Date &amp; time</div></div>' +

@@ -8,7 +8,8 @@
 // Every step is from the vendor's own help page, read through Firecrawl on
 // December 5, 2026 (the same reads as src/site/OlderPhones.jsx):
 //   Apple 118575 Update your iPhone or iPad, Apple iOS 27 compatible models,
-//   Google 7680439 Check & update your Android version, Google 95414 Update Chrome.
+//   Google 7680439 Check & update your Android version, Google 95414 Update Chrome,
+//   Samsung ANS10002027 How to update your Galaxy phone or tablet.
 // The version numbers on the drawn screens are illustration, not a claim.
 
 export const GROUP = {
@@ -27,9 +28,9 @@ export const MOVES = {
       { text: 'Plug your iPhone into its charger, and connect to Wi-Fi.', beats: [{ do: ['in:bolt'], ms: 900 }, { do: ['in:wifi', 'cls:wifirow:hot'], ms: 1500 }, { do: ['rm:wifirow:hot'], ms: 300 }] },
       { text: 'Open *Settings*, then tap *General*.', beats: [{ do: ['go:@r1'], ms: 900 }, { do: ['tap', 'cls:r1:hot'], ms: 1200 }, { do: ['in:pgen'], ms: 1100 }] },
       { text: 'Tap *About*. The line that says *iOS Version* is the one you’re on.', beats: [{ do: ['go:@gabout'], ms: 900 }, { do: ['tap', 'cls:gabout:hot'], ms: 1100 }, { do: ['in:pabout'], ms: 900 }, { do: ['cls:ver:hot'], ms: 1800 }] },
-      { text: 'Go back, then tap *Software Update*.', beats: [{ do: ['lift', 'out:pabout'], ms: 900 }, { do: ['go:@gsu'], ms: 800 }, { do: ['tap', 'cls:gsu:hot'], ms: 1100 }, { do: ['in:psu'], ms: 1100 }] },
-      { text: 'If an update is waiting, tap *Download and Install*. It can take a while, so follow the steps on the screen.', beats: [{ do: ['go:@dl'], ms: 900 }, { do: ['tap', 'cls:dl:hot'], ms: 900 }, { do: ['lift', 'in:prog', 'cls:bar:run'], ms: 3200 }, { do: ['cls:bar:done', 'cls:prog:done'], ms: 1800 }] },
-      { text: 'Tap *Automatic Updates* and turn on *Automatically Install*. Now it updates overnight while it charges.', beats: [{ do: ['go:@auto'], ms: 900 }, { do: ['tap', 'cls:auto:hot'], ms: 700 }, { do: ['in:pauto'], ms: 900 }, { do: ['go:@autotog'], ms: 800 }, { do: ['tap', 'cls:autotog:on'], ms: 900 }, { do: ['lift', 'cls:autorow:hot'], ms: 2000 }] },
+      { text: 'Tap *General* at the top left to go back, then tap *Software Update*.', beats: [{ do: ['go:@back1'], ms: 900 }, { do: ['tap', 'cls:back1:hot'], ms: 1100 }, { do: ['out:pabout'], ms: 900 }, { do: ['go:@gsu'], ms: 800 }, { do: ['tap', 'cls:gsu:hot'], ms: 1100 }, { do: ['in:psu'], ms: 1100 }] },
+      { text: 'If an update is waiting, tap *Download and Install*. It can take a while, so follow the steps on the screen.', beats: [{ do: ['go:@dl'], ms: 900 }, { do: ['tap', 'cls:dl:hot'], ms: 1100 }, { do: ['lift', 'in:prog', 'cls:bar:run'], ms: 3200 }, { do: ['cls:bar:done', 'cls:prog:done'], ms: 1800 }] },
+      { text: 'Tap *Automatic Updates* and turn on *Automatically Install*. Now it updates overnight while it charges.', beats: [{ do: ['go:@auto'], ms: 900 }, { do: ['tap', 'cls:auto:hot'], ms: 1100 }, { do: ['in:pauto'], ms: 900 }, { do: ['go:@autotog'], ms: 800 }, { do: ['tap', 'cls:autotog:on'], ms: 1100 }, { do: ['lift', 'cls:autorow:hot'], ms: 2000 }] },
     ],
     note: 'Back up your iPhone first, with iCloud or your computer. Is your iPhone too old for the newest version? Software Update still shows the newest one your iPhone can use. *Install that one.* The newest, iOS 27, runs on the iPhone 11 and newer, and the iPhone SE (2nd generation) and newer.',
     sources: [
@@ -45,14 +46,15 @@ export const MOVES = {
     steps: [
       { text: 'Connect to Wi-Fi, and charge your phone to at least 75 percent.', beats: [{ do: ['in:bolt'], ms: 900 }, { do: ['in:wifi', 'cls:wifirow:hot'], ms: 1500 }, { do: ['rm:wifirow:hot'], ms: 300 }] },
       { text: 'Open *Settings*, tap *About phone*, then *Android version*.', beats: [{ do: ['go:@rabout'], ms: 900 }, { do: ['tap', 'cls:rabout:hot'], ms: 1100 }, { do: ['in:pabout'], ms: 900 }, { do: ['go:@ver'], ms: 700 }, { do: ['tap', 'cls:ver:hot'], ms: 1600 }] },
-      { text: 'Go back, then tap *System*, then *Software updates*.', beats: [{ do: ['lift', 'out:pabout'], ms: 900 }, { do: ['go:@rsys'], ms: 800 }, { do: ['tap', 'cls:rsys:hot'], ms: 1100 }, { do: ['in:psys'], ms: 900 }, { do: ['go:@gsu'], ms: 700 }, { do: ['tap', 'cls:gsu:hot'], ms: 1100 }, { do: ['in:psu'], ms: 900 }] },
-      { text: 'Follow the steps on the screen to download and install it. It can take a while.', beats: [{ do: ['go:@dl'], ms: 900 }, { do: ['tap', 'cls:dl:hot'], ms: 900 }, { do: ['lift', 'in:prog', 'cls:bar:run'], ms: 3200 }, { do: ['cls:bar:done', 'cls:prog:done'], ms: 1800 }] },
-      { text: 'Then update Chrome. Open the *Play Store*, tap your picture, then *Manage apps & device*.', beats: [{ do: ['out:psu', 'out:psys', 'in:pplay'], ms: 1200 }, { do: ['go:@pfp'], ms: 800 }, { do: ['tap', 'cls:pfp:hot'], ms: 700 }, { do: ['in:pmenu'], ms: 1000 }, { do: ['go:@mad'], ms: 700 }, { do: ['tap', 'cls:mad:hot'], ms: 1000 }, { do: ['out:pmenu', 'in:pmanage'], ms: 1000 }] },
-      { text: 'Under *Updates available*, find *Chrome* and tap *Update*.', beats: [{ do: ['go:@chup'], ms: 900 }, { do: ['tap', 'cls:chup:hot'], ms: 700 }, { do: ['lift', 'cls:chbar:run'], ms: 3000 }, { do: ['cls:chbar:done', 'in:chdone', 'cls:chup:gone'], ms: 2000 }] },
+      { text: 'Tap the *back arrow* at the top, then tap *System*, then *Software updates*.', beats: [{ do: ['go:@back1'], ms: 900 }, { do: ['tap', 'cls:back1:hot'], ms: 1100 }, { do: ['out:pabout'], ms: 900 }, { do: ['go:@rsys'], ms: 800 }, { do: ['tap', 'cls:rsys:hot'], ms: 1100 }, { do: ['in:psys'], ms: 900 }, { do: ['go:@gsu'], ms: 700 }, { do: ['tap', 'cls:gsu:hot'], ms: 1100 }, { do: ['in:psu'], ms: 900 }] },
+      { text: 'Follow the steps on the screen to download and install it. It can take a while.', beats: [{ do: ['go:@dl'], ms: 900 }, { do: ['tap', 'cls:dl:hot'], ms: 1100 }, { do: ['lift', 'in:prog', 'cls:bar:run'], ms: 3200 }, { do: ['cls:bar:done', 'cls:prog:done'], ms: 1800 }] },
+      { text: 'Then update Chrome. Open the *Play Store*, tap your picture, then *Manage apps & device*.', beats: [{ do: ['out:psu', 'out:psys', 'in:pplay'], ms: 1200 }, { do: ['go:@pfp'], ms: 800 }, { do: ['tap', 'cls:pfp:hot'], ms: 1100 }, { do: ['in:pmenu'], ms: 1000 }, { do: ['go:@mad'], ms: 700 }, { do: ['tap', 'cls:mad:hot'], ms: 1100 }, { do: ['out:pmenu', 'in:pmanage'], ms: 1000 }] },
+      { text: 'Under *Updates available*, find *Chrome* and tap *Update*.', beats: [{ do: ['go:@chup'], ms: 900 }, { do: ['tap', 'cls:chup:hot'], ms: 1100 }, { do: ['lift', 'cls:chbar:run'], ms: 3000 }, { do: ['cls:chbar:done', 'in:chdone', 'cls:chup:gone'], ms: 2000 }] },
     ],
-    note: 'Older phones can’t always run the newest Android version, and when updates arrive depends on who made your phone and on your phone company. *Chrome works on Android 10 and newer.*',
+    note: 'On a *Samsung Galaxy*, open Settings and tap *Software update* (some models say System updates), then *Download and install*. While an update installs, you can’t use the phone, even for calls, so pick a quiet time. Older phones can’t always run the newest Android version. *Chrome works on Android 10 and newer.*',
     sources: [
       { name: 'Google’s Android help, Check & update your Android version', url: 'https://support.google.com/android/answer/7680439' },
+      { name: 'Samsung’s help, How to update your Galaxy phone or tablet', url: 'https://www.samsung.com/us/support/answer/ANS10002027/' },
       { name: 'Google Chrome help, Update Google Chrome on Android', url: 'https://support.google.com/chrome/answer/95414?co=GENIE.Platform%3DAndroid' },
     ],
   },
@@ -63,14 +65,14 @@ export const ICON = `update: '<path d="M18.6 9.2A7 7 0 1 0 19 13.5" ' + W + '/><
 
 // The drawing. Panels slide in from the right like the other Settings moves.
 export const SCENE = `update: function (os) {
-      var st = '<span class="st-ic" data-k="wifi">Wi-Fi</span><span class="st-ic bolt" data-k="bolt">Charging</span>';
+      var st = '<span class="st-ic" data-k="wifi">Wi-Fi</span><span class="st-ic bolt" data-k="bolt">' + (os === 'ios' ? 'Charging' : 'Charging 75%+') + '</span>';
       if (os === 'ios') {
         return '<div class="sc"><div class="sc-top">Settings' + st + '</div>' +
           '<div class="set-row" data-k="wifirow"><i></i>Wi-Fi<span class="val">Home</span></div><div class="set-row" data-k="r1"><i></i>General</div>' +
           '<div class="set-row"><i></i>Display &amp; Brightness</div><div class="set-row"><i></i>Accessibility</div></div>' +
           '<div class="panel" data-k="pgen"><div class="sc-top">General</div><div class="set-row" data-k="gabout"><i></i>About</div>' +
           '<div class="set-row" data-k="gsu"><i></i>Software Update</div><div class="set-row"><i></i>iPhone Storage</div><div class="set-row"><i></i>Keyboard</div></div>' +
-          '<div class="panel" data-k="pabout"><div class="sc-top">About</div><div class="set-row">Name<span class="val">iPhone</span></div>' +
+          '<div class="panel" data-k="pabout"><div class="sc-top"><span class="back" data-k="back1">‹ General</span>About</div><div class="set-row">Name<span class="val">iPhone</span></div>' +
           '<div class="set-row" data-k="ver">iOS Version<span class="val">26</span></div><div class="set-row">Model Name<span class="val">iPhone</span></div></div>' +
           '<div class="panel" data-k="psu"><div class="sc-top">Software Update</div><div class="upd-card"><b>iOS 27</b><small>Apple Inc.</small>' +
           '<p>A new version of iOS is ready to install.</p><span class="upd-btn" data-k="dl">Download and Install</span>' +
@@ -83,7 +85,7 @@ export const SCENE = `update: function (os) {
       return '<div class="sc"><div class="sc-top">Settings' + st + '</div>' +
         '<div class="set-row" data-k="wifirow"><i></i>Network &amp; internet<span class="val">Home</span></div><div class="set-row"><i></i>Display</div>' +
         '<div class="set-row" data-k="rsys"><i></i>System</div><div class="set-row" data-k="rabout"><i></i>About phone</div></div>' +
-        '<div class="panel" data-k="pabout"><div class="sc-top">About phone</div><div class="set-row">Device name<span class="val">Phone</span></div>' +
+        '<div class="panel" data-k="pabout"><div class="sc-top"><span class="back arrow" data-k="back1">←</span>About phone</div><div class="set-row">Device name<span class="val">Phone</span></div>' +
         '<div class="set-row" data-k="ver">Android version<span class="val">15</span></div><div class="set-row">Build number</div></div>' +
         '<div class="panel" data-k="psys"><div class="sc-top">System</div><div class="set-row"><i></i>Languages</div>' +
         '<div class="set-row" data-k="gsu"><i></i>Software updates</div><div class="set-row"><i></i>Date &amp; time</div></div>' +
@@ -131,6 +133,9 @@ export const CSS = `
 .app-bar b { background: #2F7D4F; }
 .upd-h { margin: 4cqw 6cqw 1cqw; font: 800 4cqw/1.2 Manrope, sans-serif; }
 .app-row i.chrome { border-radius: 50%; background: conic-gradient(#D9483B 0 33%, #F2B42C 0 66%, #2F9B57 0); box-shadow: inset 0 0 0 1.6cqw #fff, inset 0 0 0 2.6cqw #4A86E8; }
+.sc-top .back { font: 700 4.4cqw/1 Manrope, sans-serif; color: #A2412A; padding: 1.6cqw 2cqw 1.6cqw 0; margin-right: 1cqw; border-radius: 2cqw; transition: background .3s; }
+.sc-top .back.arrow { font-size: 6cqw; }
+.sc-top .back.hot { background: #F4E3CF; padding-left: 2cqw; }
 .sc-top .pfp { margin-left: auto; width: 8cqw; height: 8cqw; border-radius: 50%; background: linear-gradient(150deg, #FFD36E, #E0673F); }
 .play-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4cqw; padding: 6cqw; }
 .play-grid i { aspect-ratio: 1; border-radius: 4cqw; background: #E9DFD2; }
