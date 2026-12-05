@@ -91,6 +91,7 @@ function routeShareCards() {
           }
         });
         walk(path.join(outDir, 'play'));
+        walk(path.join(outDir, 'watch'));
       }
     },
   };
