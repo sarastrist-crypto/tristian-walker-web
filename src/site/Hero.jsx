@@ -140,6 +140,10 @@ export default function Hero() {
         }
         @media (prefers-reduced-motion: reduce) {
           .hero-em { animation: none; background-size: 100% 34%; }
+          .tr-body .tr-jargon s, .tr-body .tr-plain, .tr-body .tr-mk { animation: none !important; }
+          .tr-body .tr-jargon s { text-decoration-color: var(--signal); }
+          .tr-body .tr-plain { opacity: 1; transform: none; }
+          .tr-body .tr-mk { background-size: 100% 40%; }
         }
       `}</style>
     </section>
