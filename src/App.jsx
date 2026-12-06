@@ -27,8 +27,8 @@ export default function App() {
       <Nav />
       <main id="main">
         {IS_OLDER ? <OlderPhones /> : IS_KIT ? <StarterKit /> : <>
-        <Commercial />
         <Hero />
+        <Commercial />
         <Creds />
         <SecondShift />
         <Show />
