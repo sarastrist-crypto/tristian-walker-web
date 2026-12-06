@@ -24,11 +24,11 @@ const PAGES = [
   {
     route: 'starter-kit',
     title: 'The Plain English Starter Kit | Tristian Walker',
-    description: 'Free practice games and step-by-step guides for anyone just getting comfortable with a phone or a computer. Learn the moves that make AI easy to use.',
+    description: 'The free AI fundamentals: practice games and step-by-step guides for the phone and computer moves that make an AI assistant easy to use.',
     // The moving text card (scripts/kit/text-card.mjs): Messages plays the film in
     // the bubble and it settles into the still, which every other app shows.
-    image: '/kit/text-card.jpg',
-    video: '/kit/text-card.mp4',
+    image: '/kit/text-card.jpg?v=2',
+    video: '/kit/text-card.mp4?v=2',
   },
   {
     route: 'starter-kit/older-phones',
@@ -70,6 +70,9 @@ function routeShareCards() {
           const re = new RegExp(`<meta ${attr}="${key}" content="[^"]*" \\/>`);
           html = set(html, re, `<meta ${attr}="${key}" content="${esc(value)}" />`, key);
         }
+        // The home page's own og:video (the commercial) is in index.html; strip it so a
+        // route never inherits it, then add the route's own film if it has one.
+        html = html.replace(/\s*<meta property="og:video(?::[a-z_]+)?" content="[^"]*" \/>/g, '');
         if (p.video) {
           const v = SITE + p.video;
           html = html.replace('</head>', ['og:video', 'og:video:url', 'og:video:secure_url'].map((k) => `<meta property="${k}" content="${esc(v)}" />`).join('') +
