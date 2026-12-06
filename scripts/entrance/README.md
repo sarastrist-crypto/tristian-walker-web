@@ -34,7 +34,9 @@ SVG that takes over at the end, `data-bg` overrides the cream `#F7F0E4`.
 
 ## What the script guarantees
 
-Skip button and tap-anywhere; gives up if the video has not started in 1.5 s;
-ends by 7 s regardless; reduced motion and `?noentrance` skip it; the video
+A real dialog with focus on a 48px Skip button (Escape and tap-anywhere work
+too), the page behind made inert; plays the clip at 1.35x (`data-rate`); gives
+up if the video has not started in 1 s; ends by 6 s regardless; turning the
+phone mid-entrance ends it; reduced motion and `?noentrance` skip it; the video
 fills the screen and a cream layer carrying the real SVG mark fades in at the
 end, so the last logo on screen is never an AI redraw.

@@ -6,8 +6,8 @@
      data-wide="/entrance/tw-wide.mp4" data-tall="/entrance/tw-tall.mp4"></script>
 
    Rules it keeps: once per browser session per key; a Skip button and a tap
-   anywhere end it; it never waits on a slow or broken video (1.5 s to start,
-   7 s at most); reduced motion, ?noentrance and saved-to-home-screen relaunches
+   anywhere end it; it never waits on a slow or broken video (1 s to start,
+   6 s at most); reduced motion, ?noentrance and saved-to-home-screen relaunches
    inside the same session skip it entirely. The crisp SVG mark replaces the
    last frame of the video, so the logo a visitor is left with is the real one. */
 (function () {
@@ -18,7 +18,6 @@
     if (/[?&]noentrance\b/.test(location.search)) return;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (sessionStorage.getItem(key)) return;
-    sessionStorage.setItem(key, '1');
   } catch (e) { return; }
 
   var css = document.createElement('style');
@@ -29,23 +28,26 @@
     '#tw-entrance .veil{position:absolute;inset:0;background:' + bg + ';opacity:0;transition:opacity .35s ease}#tw-entrance .veil.on{opacity:1}' +
     '#tw-entrance .m{position:relative;opacity:0;transition:opacity .35s ease;filter:drop-shadow(0 18px 30px rgba(43,33,26,.18))}' +
     '#tw-entrance .m.on{opacity:1}' +
-    '#tw-entrance button{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));min-width:44px;min-height:44px;padding:0 18px;border:1px solid rgba(43,33,26,.35);border-radius:999px;background:rgba(247,240,228,.85);color:#2B211A;font:600 15px/1 -apple-system,"Segoe UI",Lato,sans-serif;cursor:pointer}' +
+    '#tw-entrance button{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));min-width:48px;min-height:48px;padding:0 20px;border:1px solid rgba(43,33,26,.35);border-radius:999px;background:rgba(247,240,228,.85);color:#2B211A;font:600 17px/1 -apple-system,"Segoe UI",Lato,sans-serif;cursor:pointer}' +
     '#tw-entrance button:focus-visible{outline:3px solid #BC744E;outline-offset:2px}' +
     'html.tw-entering{overflow:hidden}';
   document.head.appendChild(css);
   document.documentElement.classList.add('tw-entering');
 
   var wrap = document.createElement('div');
-  wrap.id = 'tw-entrance'; wrap.setAttribute('aria-hidden', 'true');
+  wrap.id = 'tw-entrance';
+  // A real modal while it is up: named, focus on Skip, the page behind made inert.
+  wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true');
+  wrap.setAttribute('aria-label', 'Opening animation');
   var tall = window.innerHeight > window.innerWidth * 1.15;
   var v = document.createElement('video');
   v.muted = true; v.defaultMuted = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
   v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-  v.src = tall ? d.tall : d.wide;
-  var m = document.createElement('img'); m.className = 'm'; m.alt = ''; m.src = d.mark;
+  v.src = tall ? d.tall : d.wide; v.setAttribute('aria-hidden', 'true');
+  var rate = parseFloat(d.rate) || 1.35;
+  var m = document.createElement('img'); m.className = 'm'; m.alt = ''; m.setAttribute('aria-hidden', 'true'); m.src = d.mark;
   var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Skip';
   b.setAttribute('aria-label', 'Skip the opening animation');
-  b.removeAttribute('aria-hidden');
   var veil = document.createElement('div'); veil.className = 'veil';
   wrap.appendChild(v); wrap.appendChild(veil); wrap.appendChild(m); wrap.appendChild(b);
 
@@ -59,27 +61,38 @@
     sz = Math.min(sz, Math.round(Math.min(W, H) * 0.85));
     m.style.width = m.style.height = sz + 'px';
   }
-  fit(); addEventListener('resize', fit);
+  // Turning the phone mid-entrance would leave the wrong-shaped clip: end it.
+  function onResize() { if ((innerHeight > innerWidth * 1.15) !== tall) end(); else fit(); }
+  fit(); addEventListener('resize', onResize);
 
   var done = false;
   function end() {
     if (done) return; done = true;
+    try { sessionStorage.setItem(key, '1'); } catch (e) {}
     m.classList.add('on'); veil.classList.add('on'); wrap.classList.add('out');
     document.documentElement.classList.remove('tw-entering');
-    setTimeout(function () { wrap.remove(); css.remove(); removeEventListener('resize', fit); }, 650);
+    if (document.body) document.body.inert = false;
+    if (document.activeElement === b) b.blur();
+    setTimeout(function () { wrap.remove(); css.remove(); removeEventListener('resize', onResize); }, 650);
   }
-  function settle() { m.classList.add('on'); veil.classList.add('on'); setTimeout(end, 450); }
+  // The real mark comes up over the last frame and holds before the page shows.
+  var settled = false;
+  function settle() { if (settled) return; settled = true; m.classList.add('on'); veil.classList.add('on'); setTimeout(end, 700); }
   wrap.addEventListener('click', end);
   addEventListener('keydown', function k(e) { if (e.key === 'Escape') { end(); removeEventListener('keydown', k); } });
-  v.addEventListener('timeupdate', function () { if (v.duration && v.duration - v.currentTime < 0.35) settle(); });
+  v.addEventListener('timeupdate', function () { if (v.duration && v.duration - v.currentTime < 0.45) settle(); });
   v.addEventListener('ended', settle);
   v.addEventListener('error', end);
   var started = false;
   v.addEventListener('playing', function () { started = true; });
-  setTimeout(function () { if (!started) end(); }, 1500);
-  setTimeout(end, 7000);
+  setTimeout(function () { if (!started) end(); }, 1000);
+  setTimeout(end, 6000);
 
   // Mount at once, even before <body> exists, so the page never shows first.
   document.documentElement.appendChild(wrap);
+  v.playbackRate = rate; v.defaultPlaybackRate = rate;
+  function lockPage() { if (!done && document.body) document.body.inert = true; }
+  if (document.body) lockPage(); else document.addEventListener('DOMContentLoaded', lockPage, { once: true });
+  b.focus({ preventScroll: true });
   var p = v.play(); if (p && p.catch) p.catch(end);
 })();
