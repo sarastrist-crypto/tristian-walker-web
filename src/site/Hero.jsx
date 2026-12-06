@@ -75,10 +75,10 @@ export default function Hero() {
         <div className="hero-visual">
           <div className="hero-frame">
             <img
-              src="/brand/tristian-portrait-2026-12.jpg"
+              src="/brand/tristian-portrait-2026-12-hero.jpg"
               alt="Tristian Walker, smiling, in a grey jacket and black turtleneck"
               width="1320"
-              height="1272"
+              height="1437"
               fetchpriority="high"
             />
           </div>
@@ -108,8 +108,8 @@ export default function Hero() {
         .hero-visual::before { content: ''; position: absolute; z-index: 0; left: 6%; right: -4%; top: 8%; bottom: 14%; border-radius: 50%;
           background: radial-gradient(closest-side, rgba(255,211,110,.75), rgba(255,211,110,.25) 60%, transparent); filter: blur(10px); }
         .hero-frame { position: relative; z-index: 1; border-radius: 999px 999px 32px 32px; overflow: hidden; aspect-ratio: 1 / 1.08;
-          background: linear-gradient(180deg, #FBF5EA, #F3E6D2); box-shadow: var(--shadow-lg); border: 1px solid var(--line); }
-        .hero-frame img { position: absolute; left: 0; bottom: 0; width: 100%; height: 89%; object-fit: cover; object-position: 50% 0%; mix-blend-mode: multiply; }
+          background: #fff; box-shadow: var(--shadow-lg); border: 1px solid var(--line); }
+        .hero-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; mix-blend-mode: multiply; }
 
         .tr { position: absolute; z-index: 2; left: -2.5rem; right: 2.5rem; bottom: 0; margin: 0; background: var(--card); border: 1px solid var(--line);
           border-radius: 20px; padding: 1.1rem 1.25rem 1rem; box-shadow: var(--shadow); }
