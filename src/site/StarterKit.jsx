@@ -314,7 +314,7 @@ export default function StarterKit() {
           .kit-arch { height: 180px; }
         }
         @media (max-width: 560px) { .kit-grid { grid-template-columns: 1fr; } .kit-arch { margin: 0 1rem -2rem; height: 150px; } }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all {
           .kit-em { animation: none; background-size: 100% 34%; }
           .kit-link, .kit-tool { transition: none; }
           .kit-link:hover, .kit-tool:hover { transform: none; }

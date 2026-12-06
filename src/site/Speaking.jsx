@@ -108,7 +108,7 @@ export default function Speaking() {
         .pod-btn:hover { background: var(--paper); color: var(--ink); }
         @media (max-width: 900px) { .stage-grid { grid-template-columns: 1fr; } }
         @media (max-width: 480px) { .talk-ctas .btn, .pod-btn { width: 100%; } }
-        @media (prefers-reduced-motion: reduce) { .stage::before { transition: none; } }
+        @media not all { .stage::before { transition: none; } }
       `}</style>
     </section>
   );

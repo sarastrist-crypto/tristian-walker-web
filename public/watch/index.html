@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-    <script src="/entrance/entrance.js?v=1" data-key="tw" data-mark="/brand/favicon.svg?v=2" data-wide="/entrance/tw-wide.mp4?v=1" data-tall="/entrance/tw-tall.mp4?v=1" data-tall-frac="0.73"></script>
+    <script src="/entrance/entrance.js?v=2" data-key="tw" data-mark="/brand/favicon.svg?v=2" data-wide="/entrance/tw-wide.mp4?v=1" data-tall="/entrance/tw-tall.mp4?v=1" data-tall-frac="0.73"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tristian Walker: AI in plain English, in one minute</title>
 <meta name="description" content="A one-minute look at how Tristian Walker teaches small business owners to use AI on the work they already do, plus the free Starter Kit for beginners.">
@@ -56,7 +56,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#2B211A}
 @media (max-width:900px){.cc{display:flex;align-items:center;justify-content:center;text-align:center;min-height:3.2em;margin:14px 4px 0;font:600 19px/1.45 Manrope,sans-serif;color:var(--ink);text-wrap:balance}}
 .cc:empty{min-height:0;margin:0}
 @media (max-width:720px){.next{grid-template-columns:1fr}.player{border-radius:16px}}
-@media (prefers-reduced-motion:reduce){.btn,.ended .step{transition:none;animation:none}}
+@media not all{.btn,.ended .step{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -97,7 +97,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#2B211A}
   v.addEventListener('ended', function () {
     var n = document.getElementById('next');
     n.parentNode.classList.add('ended');
-    n.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    n.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 </script>
 </body>

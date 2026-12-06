@@ -28,7 +28,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media not all { html { scroll-behavior: auto; } }
 body {
   margin: 0;
   background: var(--paper);
@@ -94,7 +94,7 @@ p { margin: 0; text-wrap: pretty; }
 .mk.on { background-size: 100% 46%; }
 .on-ink .mk { color: var(--ink); background-size: 0% 100%; background-position: 0 50%; }
 .on-ink .mk.on { background-size: 100% 100%; }
-@media (prefers-reduced-motion: reduce) {
+@media not all {
   .mk { transition: none; background-size: 100% 46%; }
   .on-ink .mk { background-size: 100% 100%; }
 }
@@ -125,7 +125,7 @@ p { margin: 0; text-wrap: pretty; }
   outline: 3px solid var(--signal);
   outline-offset: 3px;
 }
-@media (prefers-reduced-motion: reduce) {
+@media not all {
   .btn, .btn .arrow { transition: none; }
   .btn:hover, .btn:hover .arrow { transform: none; }
 }
@@ -137,7 +137,7 @@ p { margin: 0; text-wrap: pretty; }
 /* Scroll reveal, set by useReveal. */
 .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .rv.on { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+@media not all { .rv { opacity: 1; transform: none; transition: none; } }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -159,4 +159,4 @@ section[id] { scroll-margin-top: 76px; }
 .field input { width: 100%; min-height: 54px; padding: 0 1rem; border-radius: 12px; border: 2px solid var(--edge); background: var(--paper); font: 500 17px var(--sans); color: var(--ink); transition: border-color .2s ease; }
 .field input:focus { border-color: var(--ink); outline: none; }
 .field input:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .door, .field input { transition: none; } }
+@media not all { .door, .field input { transition: none; } }

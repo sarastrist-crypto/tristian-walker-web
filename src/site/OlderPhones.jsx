@@ -171,7 +171,7 @@ export default function OlderPhones() {
         .op-watch b { display: block; font-size: 1.2rem; font-weight: 800; }
         .op-watch small { display: block; font-size: 1.02rem; color: var(--stone); margin-top: .2rem; line-height: 1.45; }
         .op-or { margin: 1.6rem 0 1rem; font-weight: 700; color: var(--slate); }
-        @media (prefers-reduced-motion: reduce) { .op-watch { transition: none; } .op-watch:hover { transform: none; } }
+        @media not all { .op-watch { transition: none; } .op-watch:hover { transform: none; } }
         .op-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
         .op-step { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.4rem 1.4rem 1.5rem; box-shadow: var(--shadow); }
         .op-n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--marker); font-weight: 800; font-size: 1.15rem; }

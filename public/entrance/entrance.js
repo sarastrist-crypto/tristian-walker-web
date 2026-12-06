@@ -7,7 +7,7 @@
 
    Rules it keeps: once per browser session per key; a Skip button and a tap
    anywhere end it; it never waits on a slow or broken video (1 s to start,
-   6 s at most); reduced motion, ?noentrance and saved-to-home-screen relaunches
+   6 s at most); ?noentrance and saved-to-home-screen relaunches
    inside the same session skip it entirely. The crisp SVG mark replaces the
    last frame of the video, so the logo a visitor is left with is the real one. */
 (function () {
@@ -16,7 +16,6 @@
   var bg = d.bg || '#F7F0E4';
   try {
     if (/[?&]noentrance\b/.test(location.search)) return;
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (sessionStorage.getItem(key)) return;
   } catch (e) { return; }
 
