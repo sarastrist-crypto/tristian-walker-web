@@ -74,12 +74,14 @@
     if (document.body) document.body.inert = false;
     if (document.activeElement === b) b.blur();
     setTimeout(function () { wrap.remove(); css.remove(); removeEventListener('resize', onResize); }, 650);
+    removeEventListener('keydown', onKey);
   }
   // The real mark comes up over the last frame and holds before the page shows.
   var settled = false;
   function settle() { if (settled) return; settled = true; m.classList.add('on'); veil.classList.add('on'); setTimeout(end, 700); }
   wrap.addEventListener('click', end);
-  addEventListener('keydown', function k(e) { if (e.key === 'Escape') { end(); removeEventListener('keydown', k); } });
+  function onKey(e) { if (e.key === 'Escape') end(); }
+  addEventListener('keydown', onKey);
   v.addEventListener('timeupdate', function () { if (v.duration && v.duration - v.currentTime < 0.45) settle(); });
   v.addEventListener('ended', settle);
   v.addEventListener('error', end);
