@@ -75,10 +75,10 @@ export default function Hero() {
         <div className="hero-visual">
           <div className="hero-frame">
             <img
-              src="/brand/tristian-portrait-2026-12-hero.jpg"
+              src="/brand/tristian-portrait-2026-12-hero.jpg?v=2"
               alt="Tristian Walker, smiling, in a grey jacket and black turtleneck"
               width="1320"
-              height="1437"
+              height="1426"
               fetchpriority="high"
             />
           </div>
