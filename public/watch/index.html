@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-    <script src="/entrance/entrance.js?v=2" data-key="tw" data-mark="/brand/favicon.svg?v=2" data-wide="/entrance/tw-wide.mp4?v=1" data-tall="/entrance/tw-tall.mp4?v=1" data-tall-frac="0.73"></script>
+    <script src="/entrance/entrance.js?v=3" data-key="tw" data-mark="/brand/favicon.svg?v=2" data-wide="/entrance/tw-wide.mp4?v=1" data-tall="/entrance/tw-tall.mp4?v=1" data-tall-frac="0.73"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tristian Walker: AI in plain English, in one minute</title>
 <meta name="description" content="A one-minute look at how Tristian Walker teaches small business owners to use AI on the work they already do, plus the free Starter Kit for beginners.">
@@ -52,6 +52,10 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#2B211A}
 .foot a{color:var(--ink)}
 .ended .step{animation:glow 1.2s ease 1}
 @keyframes glow{0%{box-shadow:0 0 0 0 rgba(255,211,110,.0)}40%{box-shadow:0 0 0 6px rgba(255,211,110,.55)}100%{box-shadow:0 0 0 0 rgba(255,211,110,0)}}
+.cc-btn{margin-top:14px;min-height:48px;padding:0 18px 0 10px;display:inline-flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:700 16px Manrope,sans-serif;cursor:pointer}
+.cc-btn span{font:700 12px 'IBM Plex Mono',monospace;padding:2px 5px;border:2px solid currentColor;border-radius:5px}
+.cc-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.cc-btn:focus-visible{outline:3px solid #BC744E;outline-offset:3px}
 @media (max-width:720px){.next{grid-template-columns:1fr}.player{border-radius:16px}}
 @media not all{.btn,.ended .step{transition:none;animation:none}}
 </style>
@@ -69,6 +73,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#2B211A}
       <track kind="captions" srclang="en" label="English" src="/watch/captions.vtt?v=3">
     </video>
   </div>
+  <button type="button" class="cc-btn" id="ccbtn" aria-pressed="false"><span aria-hidden="true">CC</span>Captions: Off</button>
   <section class="next" id="next" aria-label="What to do next">
     <div class="step">
       <h2>Bring it to your group</h2>
@@ -85,7 +90,14 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#2B211A}
 </div>
 <script>
   var v = document.getElementById('film');
-  // Captions are off by default; the player's CC button turns them on.
+  // Captions start off; the button under the player turns them on and off.
+  var ccb = document.getElementById('ccbtn'), tr = v.textTracks && v.textTracks[0];
+  ccb.addEventListener('click', function () {
+    var on = ccb.getAttribute('aria-pressed') !== 'true';
+    if (tr) tr.mode = on ? 'showing' : 'disabled';
+    ccb.setAttribute('aria-pressed', String(on));
+    ccb.lastChild.textContent = 'Captions: ' + (on ? 'On' : 'Off');
+  });
   v.addEventListener('ended', function () {
     var n = document.getElementById('next');
     n.parentNode.classList.add('ended');

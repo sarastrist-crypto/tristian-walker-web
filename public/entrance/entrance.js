@@ -1,23 +1,26 @@
-/* Animated entrance: a short Higgsfield-made logo reveal that plays once per
-   visit before the page shows. Load it as a plain (non-deferred) script at the
+/* Animated entrance: a short Higgsfield-made logo reveal that plays before the
+   page shows, on every load and every refresh (Tristian, December 6, 2026), and
+   as the transition between pages, the way Doorway Tour's doors do. Load it as a plain (non-deferred) script at the
    top of <head> so it covers the page before the first paint:
 
    <script src="/entrance/entrance.js" data-key="tw" data-mark="/brand/favicon.svg"
      data-wide="/entrance/tw-wide.mp4" data-tall="/entrance/tw-tall.mp4"></script>
 
-   Rules it keeps: once per browser session per key; a Skip button and a tap
-   anywhere end it; it never waits on a slow or broken video (1 s to start,
-   6 s at most); ?noentrance and saved-to-home-screen relaunches
-   inside the same session skip it entirely. The crisp SVG mark replaces the
+   Rules it keeps: a Skip button and a tap anywhere end it; it never waits on a
+   slow or broken video (1 s to start, 6 s at most); ?noentrance skips it.
+   Leaving for another page of the site: the cream veil and the mark close over
+   the page, then the next page opens with the short end of the reveal. The crisp SVG mark replaces the
    last frame of the video, so the logo a visitor is left with is the real one. */
 (function () {
   var s = document.currentScript; if (!s) return;
   var d = s.dataset, key = 'entrance:' + (d.key || 'site');
   var bg = d.bg || '#F7F0E4';
+  var GO = 'tw-go', short = false;
   try {
     if (/[?&]noentrance\b/.test(location.search)) return;
-    if (sessionStorage.getItem(key)) return;
-  } catch (e) { return; }
+    var t = +sessionStorage.getItem(GO) || 0; sessionStorage.removeItem(GO);
+    short = !!t && Date.now() - t < 5000;
+  } catch (e) {}
 
   var css = document.createElement('style');
   css.textContent =
@@ -67,7 +70,6 @@
   var done = false;
   function end() {
     if (done) return; done = true;
-    try { sessionStorage.setItem(key, '1'); } catch (e) {}
     m.classList.add('on'); veil.classList.add('on'); wrap.classList.add('out');
     document.documentElement.classList.remove('tw-entering');
     if (document.body) document.body.inert = false;
@@ -92,8 +94,40 @@
   // Mount at once, even before <body> exists, so the page never shows first.
   document.documentElement.appendChild(wrap);
   v.playbackRate = rate; v.defaultPlaybackRate = rate;
+  if (short) v.addEventListener('loadedmetadata', function () { try { v.currentTime = Math.max(0, v.duration - 1.6); } catch (e) {} }, { once: true });
   function lockPage() { if (!done && document.body) document.body.inert = true; }
   if (document.body) lockPage(); else document.addEventListener('DOMContentLoaded', lockPage, { once: true });
   b.focus({ preventScroll: true });
   var p = v.play(); if (p && p.catch) p.catch(end);
+})();
+
+// Leaving for another page of the site: close the veil and the mark over this
+// page, then go. The next page opens with the short end of the reveal.
+(function () {
+  var s = document.querySelector('script[src*="/entrance/entrance.js"]'); if (!s) return;
+  var d = s.dataset, bg = d.bg || '#F7F0E4';
+  function norm(p) { return p.replace(/\/index\.html$/, '/').replace(/\/?$/, '/'); }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.hasAttribute('download')) return;
+    var tg = a.getAttribute('target'); if (tg && tg !== '_self') return;
+    var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (u.origin !== location.origin || !/^https?:$/.test(u.protocol)) return;
+    if (norm(u.pathname) === norm(location.pathname) && u.search === location.search) return;
+    if (/\.(mp4|pdf|jpg|png|zip|ics|vcf)$/i.test(u.pathname)) return;
+    e.preventDefault();
+    try { sessionStorage.setItem('tw-go', String(Date.now())); } catch (x) {}
+    var c = document.createElement('div'); c.className = 'tw-leave'; c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = '<img alt="" src="' + d.mark + '">';
+    var st = document.createElement('style');
+    st.textContent = '.tw-leave{position:fixed;inset:0;z-index:2147483647;background:' + bg + ';display:grid;place-items:center;opacity:0;transition:opacity .3s ease}' +
+      '.tw-leave.on{opacity:1}.tw-leave img{width:min(34vw,34vh,220px);height:auto;transform:scale(.82);transition:transform .45s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 30px rgba(43,33,26,.18))}.tw-leave.on img{transform:none}';
+    document.head.appendChild(st); document.body.appendChild(c);
+    void c.offsetWidth; c.classList.add('on');
+    setTimeout(function () { location.href = u.href; }, 380);
+  });
+  // Coming back with the Back button from the browser's page cache: clear the veil.
+  addEventListener('pageshow', function (e) {
+    if (e.persisted) [].forEach.call(document.querySelectorAll('.tw-leave'), function (n) { n.remove(); });
+  });
 })();

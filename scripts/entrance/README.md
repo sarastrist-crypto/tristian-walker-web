@@ -9,7 +9,7 @@ gets one, wearing its own mark.
 One plain script tag, first thing in `<head>`:
 
 ```html
-<script src="/entrance/entrance.js?v=2" data-key="tw" data-mark="/brand/favicon.svg"
+<script src="/entrance/entrance.js?v=3" data-key="tw" data-mark="/brand/favicon.svg"
   data-wide="/entrance/tw-wide.mp4?v=1" data-tall="/entrance/tw-tall.mp4?v=1"></script>
 ```
 
