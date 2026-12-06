@@ -5,7 +5,7 @@ export default function Commercial() {
       <div className="wrap ad-wrap">
         <p className="eyebrow" id="ad-h">Who I am, in one minute</p>
         <div className="ad-frame">
-          <video controls playsInline preload="metadata" poster="/watch/poster.jpg?v=4">
+          <video controls playsInline preload="metadata" poster="/watch/poster-open.jpg?v=1">
             <source src="/watch/commercial.mp4?v=5" type="video/mp4" />
             <track kind="captions" srcLang="en" label="English" src="/watch/captions.vtt?v=3" />
           </video>
