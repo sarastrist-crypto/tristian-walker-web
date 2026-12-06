@@ -23,6 +23,7 @@ export default function Speaking() {
 
   return (
     <section id="speaking" ref={stage} onPointerMove={onMove} className="section stage on-ink" aria-labelledby="speak-h">
+      <div className="stage-photo" aria-hidden="true" />
       <div className="wrap">
         <Reveal className="stage-head">
           <p className="eyebrow">Speaking</p>
@@ -75,6 +76,13 @@ export default function Speaking() {
           background: radial-gradient(640px 520px at var(--sx) var(--sy), rgba(255,211,110,0.13), transparent 70%),
                       radial-gradient(900px 600px at 85% 110%, rgba(191,78,44,0.16), transparent 70%); transition: background .2s linear; }
         .stage > .wrap { position: relative; }
+        .stage-photo { position: absolute; left: 38%; right: 0; top: 0; height: min(920px, 100%); pointer-events: none;
+          background: url('/brand/stage-classroom.jpg') center 28% / cover no-repeat; }
+        .stage-photo::after { content: ''; position: absolute; inset: 0;
+          background: linear-gradient(90deg, var(--ink) 0%, rgba(43,33,26,.55) 30%, rgba(43,33,26,.38) 100%),
+                      linear-gradient(180deg, rgba(43,33,26,.35) 0%, rgba(43,33,26,.55) 55%, var(--ink) 100%); }
+        @media (max-width: 900px) { .stage-photo { left: 0; height: 760px; background-position: 62% 24%; }
+          .stage-photo::after { background: linear-gradient(180deg, rgba(43,33,26,.72) 0%, rgba(43,33,26,.82) 50%, var(--ink) 100%); } }
         .stage-head { max-width: 820px; }
         .stage-h { font-size: clamp(3.2rem, 7vw, 6.2rem); margin: 1.2rem 0 1.4rem; color: var(--paper); }
         .stage-h em { color: var(--marker); }
