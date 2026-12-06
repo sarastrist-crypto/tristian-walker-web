@@ -84,7 +84,7 @@ export default function Nav() {
           .nav-book { display: inline-flex; }
           .nav-row { gap: .6rem; }
         }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all {
           .sheet-links a:not(.btn) { opacity: 1; transform: none; transition: none; }
           .nav, .burger i, .nav-links a { transition: none; }
         }

@@ -34,7 +34,7 @@ export function Creds() {
         .creds-track li { font-family: var(--mono); font-size: 14px; letter-spacing: .06em; color: var(--paper); white-space: nowrap; padding: 0 2rem; display: flex; align-items: center; gap: 2rem; }
         .creds-track li::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--marker); }
         @keyframes credsRoll { to { transform: translateX(-50%); } }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all {
           .creds-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; padding: 1.1rem 1rem; row-gap: .6rem; }
           .creds-track li[aria-hidden] { display: none; }
           .creds-btn { display: none; }
@@ -96,7 +96,7 @@ export default function SecondShift() {
         @media (max-width: 860px) {
           .shift-grid, .shift-close { grid-template-columns: 1fr; }
         }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all {
           .shift-c { transition: none; }
         }
       `}</style>

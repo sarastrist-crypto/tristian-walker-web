@@ -138,7 +138,7 @@ export default function Hero() {
           .hero-ctas .btn { width: 100%; }
           .tr { margin: -3rem .5rem 0; }
         }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all {
           .hero-em { animation: none; background-size: 100% 34%; }
           .tr-body .tr-jargon s, .tr-body .tr-plain, .tr-body .tr-mk { animation: none !important; }
           .tr-body .tr-jargon s { text-decoration-color: var(--signal); }

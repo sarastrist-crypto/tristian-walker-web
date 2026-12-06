@@ -18,17 +18,9 @@ export function useOn({ threshold = 0.35, rootMargin = '0px 0px -8% 0px' } = {})
   return [ref, on];
 }
 
+// Motion stays on even when the phone asks for Reduce Motion (Tristian, December 6, 2026).
 export function useReducedMotion() {
-  const [reduce, setReduce] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const fn = () => setReduce(mq.matches);
-    mq.addEventListener?.('change', fn);
-    return () => mq.removeEventListener?.('change', fn);
-  }, []);
-  return reduce;
+  return false;
 }
 
 // A highlighted phrase: the marker sweeps in when it is seen.

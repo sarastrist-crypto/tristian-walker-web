@@ -10,6 +10,7 @@ import Footer from './site/Footer';
 import StarterKit from './site/StarterKit';
 import OlderPhones from './site/OlderPhones';
 import KitTeaser from './site/KitTeaser';
+import Commercial from './site/Commercial';
 
 // Three pages. /starter-kit renders the Starter Kit, /starter-kit/older-phones
 // the update help for older phones; every other path (including
@@ -26,6 +27,7 @@ export default function App() {
       <Nav />
       <main id="main">
         {IS_OLDER ? <OlderPhones /> : IS_KIT ? <StarterKit /> : <>
+        <Commercial />
         <Hero />
         <Creds />
         <SecondShift />

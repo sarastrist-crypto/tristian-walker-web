@@ -48,7 +48,7 @@ export default function Show() {
         .show-poster:hover .show-play { transform: scale(1.08); }
         @media (max-width: 900px) { .show-grid { grid-template-columns: 1fr; } }
         @media (max-width: 480px) { .show-ctas .btn { width: 100%; } }
-        @media (prefers-reduced-motion: reduce) { .show-poster, .show-play { transition: none; } .show-poster:hover, .show-poster:hover .show-play { transform: none; } }
+        @media not all { .show-poster, .show-play { transition: none; } .show-poster:hover, .show-poster:hover .show-play { transform: none; } }
       `}</style>
     </section>
   );

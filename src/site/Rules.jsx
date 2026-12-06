@@ -102,7 +102,7 @@ export default function Rules() {
         @media (max-width: 1020px) { .rules-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 860px) { .qs { grid-template-columns: 1fr; } }
         @media (max-width: 560px) { .rules-grid { grid-template-columns: 1fr; } }
-        @media (prefers-reduced-motion: reduce) { .rule, .q, .q-box { transition: none; } .rule:hover { transform: none; } }
+        @media not all { .rule, .q, .q-box { transition: none; } .rule:hover { transform: none; } }
       `}</style>
     </section>
   );
