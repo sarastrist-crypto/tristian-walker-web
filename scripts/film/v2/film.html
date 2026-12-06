@@ -172,8 +172,10 @@ window.render = async function (t) {
   for (const [id, [a, b]] of Object.entries(SC)) show(id, t >= a && t < b);
   // Captions: the line being spoken, held through the gap after it.
   const li = TL.lines.filter((l) => t >= l.start - 0.2).pop();
-  $('cap').textContent = t < 41.75 && li ? li.show : '';
-  $('cap').style.opacity = t < 41.75 ? 1 : 0;
+  // Captions are no longer burned into the picture (Tristian, December 6, 2026): they ride
+  // the video's caption track instead, off by default, on with the player's CC button.
+  $('cap').textContent = '';
+  $('cap').style.opacity = 0;
   // A honey sweep across the stage at every cut.
   const cut = CUTS.find((c) => t >= c - 0.22 && t < c + 0.22);
   if (cut !== undefined) { const k = p(t, cut - 0.22, cut + 0.22); $('wipei').style.display = 'block'; $('wipei').style.left = `${lerp(-70, 130, eo(k))}%`; } else $('wipei').style.display = 'none';
