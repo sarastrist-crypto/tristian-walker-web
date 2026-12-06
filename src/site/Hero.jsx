@@ -60,7 +60,9 @@ export default function Hero() {
             AI, in <em className="hero-em">plain English.</em>
           </h1>
           <p className="hero-lede">
-            I teach small business owners to use AI on the work they already do. No jargon, no pressure.
+            I’m Tristian Walker. Twenty years in business taught me the work, from restaurants to health care.
+            Then I spent eight years in front of rooms for Sonova, turning hearing technology into plain words
+            for busy professionals. Today I teach small business owners to use AI on the work they already do.
             If you can send a text, you can do this.
           </p>
           <div className="hero-ctas">
@@ -133,7 +135,7 @@ export default function Hero() {
           .hero-visual { max-width: 520px; width: 100%; margin: 0 auto; padding-bottom: 0; }
           .tr { position: relative; left: auto; right: auto; margin: -3.5rem 1rem 0; }
         }
-        @media (max-width: 920px) { .hero-avatar { display: block; } .hero-top .eyebrow::before { display: none; } }
+        @media (max-width: 920px) { .hero-visual { order: -1; margin-bottom: 1.5rem; } }
         @media (max-width: 480px) {
           .hero-ctas .btn { width: 100%; }
           .tr { margin: -3rem .5rem 0; }

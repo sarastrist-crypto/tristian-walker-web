@@ -12,7 +12,7 @@ export default function Commercial() {
         </div>
       </div>
       <style>{`
-        .ad { padding: clamp(1.2rem, 3vw, 2.2rem) 0 0; }
+        .ad { padding: 0 0 clamp(3rem, 7vw, 5.5rem); margin-top: clamp(-3rem, -4vw, -1rem); position: relative; }
         .ad-wrap { max-width: 980px; }
         .ad .eyebrow { margin-bottom: .9rem; }
         .ad-frame { border-radius: clamp(16px, 2.4vw, 28px); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-lg); background: var(--ink); }
