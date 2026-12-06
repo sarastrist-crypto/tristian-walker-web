@@ -6,7 +6,7 @@
 // stays as og:image for every app that does not play video.
 //
 // Four of the kit's own photos, each with a slow push, joined by soft dissolves, ending on
-// the porch photo as it eases back to rest and the kit mark fades in on the sky.
+// the crew at the van as it eases back to rest and the kit mark fades in on the sky.
 //   node scripts/kit/text-card.mjs [kit | watch]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,10 +23,10 @@ const W = 1200, H = 630, FPS = 30, X = 0.7;   // X: dissolve length in seconds
 // fx, fy: where the push heads, as a fraction of the slack (0 left/top, 1 right/bottom)
 const CARDS = {
   kit: { out: 'kit/text-card', mark: 'play/mark.svg', shots: [
-    { img: 'kit/iphone-in-hand.jpg', sec: 2.3, z: [1, 1.09], fx: 0.6, fy: 0.45 },
-    { img: 'kit/at-the-computer.jpg', sec: 2.3, z: [1, 1.08], fx: 0.55, fy: 0.5 },
-    { img: 'kit/learning-at-home.jpg', sec: 2.3, z: [1, 1.08], fx: 0.35, fy: 0.3 },
-    { img: 'kit/porch-together.jpg', sec: 3.6, z: [1.1, 1], fx: 0.5, fy: 0.4, settle: 2.3 },
+    { img: 'kit/iphone-in-hand-2.jpg', sec: 2.3, z: [1, 1.09], fx: 0.6, fy: 0.45 },
+    { img: 'kit/learning-at-home-2.jpg', sec: 2.3, z: [1, 1.08], fx: 0.4, fy: 0.3 },
+    { img: 'kit/at-the-computer-2.jpg', sec: 2.3, z: [1, 1.08], fx: 0.55, fy: 0.4 },
+    { img: 'kit/crew-together.jpg', sec: 3.6, z: [1.1, 1], fx: 0.5, fy: 0.4, settle: 2.3 },
   ] },
   // The commercial's card (/watch): a young crew home at five, the evening table, then him.
   watch: { out: 'watch/text-card', mark: 'brand/favicon.svg', shots: [
@@ -61,7 +61,7 @@ const parts = SHOTS.map((s, i) => {
   return { out, sec: n / FPS };
 });
 
-// Dissolve the shots together, then fade the mark in over the settled porch.
+// Dissolve the shots together, then fade the mark in over the settled crew shot.
 let chain = '', last = '[0:v]', t = 0;
 parts.slice(1).forEach((p, i) => {
   t += parts[i].sec - X;

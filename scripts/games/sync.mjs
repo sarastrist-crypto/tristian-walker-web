@@ -135,9 +135,9 @@ function rewrite(s, rel) {
   if (rel.endsWith('.css')) s = mixFallback(s);
   if (rel.endsWith('.html')) {
     s = s.replace(/(<meta name="theme-color" content=")[^"]*/g, '$1#F7F0E4')
-      .replace(/(<meta (?:property|name)="(?:og|twitter):image" content=")[^"]*/g, '$1https://tristianwalker.com/kit/text-card.jpg')
+      .replace(/(<meta (?:property|name)="(?:og|twitter):image" content=")[^"]*/g, '$1https://tristianwalker.com/kit/text-card.jpg?v=2')
       // The house film is not shipped (SKIP); the kit's own moving card stands in for it.
-      .replace(/(<meta (?:property|name)="og:video(?::secure_url|:url)?" content=")[^"]*/g, '$1https://tristianwalker.com/kit/text-card.mp4?v=1')
+      .replace(/(<meta (?:property|name)="og:video(?::secure_url|:url)?" content=")[^"]*/g, '$1https://tristianwalker.com/kit/text-card.mp4?v=2')
       .replace(/(<meta (?:property|name)="(?:og|twitter):image:alt" content=")[^"]*/g, '$1Two women laughing together on a porch swing over a phone, with the Starter Kit mark.')
       // The kit's own animated entrance (its own mark), once per visit, before the page shows.
       .replace(/(<head[^>]*>)/, '$1\n<script src="/entrance/entrance.js?v=3" data-key="kit" data-mark="/play/mark.svg?v=tw3" data-wide="/entrance/kit-wide.mp4?v=1" data-tall="/entrance/kit-tall.mp4?v=1"></script>')

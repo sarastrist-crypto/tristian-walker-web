@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Reveal } from './useOn';
 import { saveSignup } from './signup';
 
-// The Plain English Starter Kit: free practice for beginners, behind an email.
+// The Plain English Starter Kit: the free AI fundamentals, behind an email.
 // Every count and description below is read off the games' own pages and data
 // in cobbled-works (site/public/shortcuts), December 5, 2026: 5 levels and 20
 // practice rounds per computer edition, 14 iPhone moves and 11 Android moves,
@@ -15,19 +15,19 @@ const UNLOCK_KEY = 'tw-starter-kit';
 
 const INSIDE = [
   {
-    photo: '/kit/learning-at-home.jpg',
+    photo: '/kit/learning-at-home-2.jpg',
     tag: 'Practice game · Mac or Windows',
     title: 'Shortcut Climb',
     body: 'Five short levels, from copy and paste to handing your words and pictures to an AI helper. Twenty practice rounds, a friendly coach, and no clock running.',
   },
   {
-    photo: '/kit/iphone-in-hand.jpg',
+    photo: '/kit/iphone-in-hand-2.jpg',
     tag: 'Phone guides · iPhone or Android',
     title: 'Phone moves',
     body: 'Screenshots, copy and paste, dragging a photo into a message, having your phone read to you. Each move acts itself out on a drawn phone while a voice reads the steps.',
   },
   {
-    photo: '/kit/at-the-computer.jpg',
+    photo: '/kit/at-the-computer-2.jpg',
     tag: 'First lessons · iPhone, iPad or Windows',
     title: 'Start With Basics',
     body: 'Turning it on and off, the buttons, unlocking, charging, bigger words, the mouse, and what to do when it freezes. One calm step at a time.',
@@ -42,23 +42,23 @@ const INSIDE = [
 ];
 
 const DEVICES = [
-  { id: 'iphone', label: 'iPhone', photo: '/kit/iphone-in-hand.jpg', links: [
+  { id: 'iphone', label: 'iPhone', photo: '/kit/iphone-in-hand-2.jpg', links: [
     { href: `${CW}/phone/iphone/#update-phone`, title: 'First: update your iPhone', note: 'Watch it on a drawn iPhone, then do it on yours.' },
     { href: `${CW}/basics/iphone/`, title: 'Start With Basics: iPhone', note: 'The buttons, unlocking, charging, calls and bigger words.' },
     { href: `${CW}/phone/iphone/`, title: 'iPhone moves', note: 'Fifteen moves, from updating your iPhone to having it read to you.' },
   ] },
-  { id: 'ipad', label: 'iPad', photo: '/kit/learning-at-home.jpg', links: [
+  { id: 'ipad', label: 'iPad', photo: '/kit/learning-at-home-2.jpg', links: [
     { href: `${CW}/basics/ipad/`, title: 'Start With Basics: iPad', note: 'The top button, the Dock, the keyboard, and turning the screen sideways.' },
   ] },
-  { id: 'android', label: 'Android phone', photo: '/kit/android-in-hand.jpg', links: [
+  { id: 'android', label: 'Android phone', photo: '/kit/android-in-hand-2.jpg', links: [
     { href: `${CW}/phone/android/#update-phone`, title: 'First: update your phone and Chrome', note: 'Watch it on a drawn phone, then do it on yours.' },
     { href: `${CW}/phone/android/`, title: 'Android moves', note: 'Twelve moves, from updating your phone to Circle to Search.' },
   ] },
-  { id: 'mac', label: 'Mac', photo: '/kit/mac-laptop.jpg', links: [
+  { id: 'mac', label: 'Mac', photo: '/kit/mac-laptop-2.jpg', links: [
     { href: `${CW}/mac/`, title: 'Shortcut Climb, Mac edition', note: 'Five levels and twenty practice rounds.' },
     { href: '/kit/keyboard-card-mac.pdf', title: 'Keyboard card for Mac', note: 'Two printable pages. Opens as a PDF.', download: true },
   ] },
-  { id: 'windows', label: 'Windows computer', photo: '/kit/windows-laptop.jpg', links: [
+  { id: 'windows', label: 'Windows computer', photo: '/kit/windows-laptop-2.jpg', links: [
     { href: `${CW}/windows/`, title: 'Shortcut Climb, Windows edition', note: 'Five levels and twenty practice rounds.' },
     { href: `${CW}/basics/windows/`, title: 'Start With Basics: Windows', note: 'Signing in, the mouse, the Start button, Wi-Fi and bigger text.' },
     { href: '/kit/keyboard-card-windows.pdf', title: 'Keyboard card for Windows', note: 'Two printable pages. Opens as a PDF.', download: true },
@@ -183,14 +183,15 @@ export default function StarterKit() {
       <section className="kit-hero" aria-labelledby="kit-h">
         <div className="wrap kit-hero-grid">
           <div className="kit-hero-copy">
-            <p className="eyebrow">Free for beginners</p>
+            <p className="eyebrow">Free · AI fundamentals</p>
             <h1 id="kit-h" className="kit-h1">The Plain English <em className="kit-em">Starter Kit.</em></h1>
             <p className="kit-lede">
-              Practice games and step-by-step guides for anyone just getting comfortable with a phone or a computer.
-              You’ll learn the handful of moves that make AI easy to use, at your own pace, with nobody watching.
+              AI is only as useful as your hands are quick. This kit teaches the handful of phone and computer
+              moves that make an AI assistant feel easy, whether you run a crew from the truck, a shop from the
+              counter, or you’re picking up a phone for the first time. Practice at your own pace, with nobody watching.
             </p>
             <ul className="kit-promise">
-              <li>Made for first-timers, with every key named in full</li>
+              <li>Every key and button named in full, so nothing is assumed</li>
               <li>No clock and no score to beat</li>
               <li>Works on iPhone, iPad, Android, Mac and Windows</li>
             </ul>
@@ -198,7 +199,7 @@ export default function StarterKit() {
           </div>
           <div className="kit-hero-side">
             <div className="kit-arch" aria-hidden>
-              <img src="/kit/porch-together.jpg" alt="" width="1200" height="671" />
+              <img src="/kit/crew-together.jpg" alt="" width="1168" height="657" />
             </div>
             <div className="kit-card" id="get">
               {open ? <Unlocked who={open.first} already={open.already} /> : <Gate onDone={setOpen} />}
@@ -211,7 +212,7 @@ export default function StarterKit() {
         <div className="wrap">
           <Reveal className="kit-inside-head">
             <p className="eyebrow">What’s inside</p>
-            <h2 id="inside-h" className="kit-h2">Four tools, <em>one gentle start.</em></h2>
+            <h2 id="inside-h" className="kit-h2">Four tools, <em>one solid foundation.</em></h2>
           </Reveal>
           <ul className="kit-grid">
             {INSIDE.map((t, i) => (
