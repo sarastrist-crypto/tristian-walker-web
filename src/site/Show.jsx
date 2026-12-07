@@ -24,7 +24,7 @@ export default function Show() {
 
         <Reveal delay={120} className="show-media">
           <a href={EP2} target="_blank" rel="noreferrer" className="show-poster" aria-label="Watch episode 2 of AI in Plain English">
-            <img src="/uploads/episode-2-tile.jpg" alt="" width="1600" height="900" loading="lazy" />
+            <img src="/uploads/episode-2-tile.jpg" alt="Bad review? Wait. Episode 2 of AI in Plain English" width="1600" height="900" loading="lazy" />
             <span className="show-play" aria-hidden>
               <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
             </span>
