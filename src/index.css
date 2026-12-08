@@ -15,7 +15,7 @@
   --edge:       rgba(43, 33, 26, 0.55);  /* control borders at rest, 3.6:1 on card (0.42 measured 2.5:1, Terra Dec 5) */
   --line:       rgba(43, 33, 26, 0.14);  /* soft card borders */
   --marker:     #FFD36E;   /* the highlighter, honey */
-  --signal:     #BF4E2C;   /* terracotta, large type and marks only */
+  --signal:     #BF4E2C;   /* terracotta, large type and marks only, plus small labels on --card (4.69:1) */
 
   --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --sans:  'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
