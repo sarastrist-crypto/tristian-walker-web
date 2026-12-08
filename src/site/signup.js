@@ -20,7 +20,11 @@ export async function saveSignup({ first, last, email, door = 'reader' }) {
     },
     body: JSON.stringify({ name, email: email.trim().toLowerCase(), door, source: window.location.pathname }),
   });
-  if (res.ok) return 'success';
+  if (res.ok) {
+    // A signup also shows up as an event in Vercel Web Analytics, once it is on.
+    try { window.va && window.va('event', { name: 'Signup', data: { source: window.location.pathname } }); } catch (e) { /* counting never blocks a signup */ }
+    return 'success';
+  }
   if (res.status === 409) return 'already';
   throw new Error(`Signup save failed with HTTP ${res.status}: ${await res.text()}`);
 }
