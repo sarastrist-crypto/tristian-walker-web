@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BOOK_MAIL, EP2, useReducedMotion } from './useOn';
+import { BOOK_MAIL, EP5, useReducedMotion } from './useOn';
 
 // Every plain line is one Tristian says from the stage (lunch and learn
 // script, November 2026) or in episode 1. Nothing here is invented copy.
@@ -67,7 +67,7 @@ export default function Hero() {
           </p>
           <div className="hero-ctas">
             <a href={BOOK_MAIL} className="btn btn-ink">Book me for your group <span className="arrow" aria-hidden>→</span></a>
-            <a href={EP2} className="btn btn-line" target="_blank" rel="noreferrer">Watch the new episode</a>
+            <a href={EP5} className="btn btn-line" target="_blank" rel="noreferrer">Watch the new episode</a>
           </div>
           <p className="hero-note">Lunch and learns, chapter meetings, trade events and podcasts. Based in Valrico, Florida.</p>
         </div>

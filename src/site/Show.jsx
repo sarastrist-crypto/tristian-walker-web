@@ -1,4 +1,4 @@
-import { EP1, EP2, SHOW, Reveal } from './useOn';
+import { EP4, EP5, SHOW, Reveal } from './useOn';
 
 export default function Show() {
   return (
@@ -12,19 +12,19 @@ export default function Show() {
             you’d use with your own people. Free to watch.
           </p>
           <div className="show-ep">
-            <span className="show-tag">Episode 2, new</span>
-            <p>A one-star review hits your phone at night. Don’t fire back. Give AI the facts, read every line, and post it in the morning.</p>
-            <a href={EP1} className="show-prev" target="_blank" rel="noreferrer">Episode 1: Talk your quote into your phone <span aria-hidden>→</span></a>
+            <span className="show-tag">Episode 5, the season finale</span>
+            <p>Three real answers from an AI, and you make the call: send it, or fix it. The whole season comes down to one rule. It writes the first draft, and you read every line.</p>
+            <a href={EP4} className="show-prev" target="_blank" rel="noreferrer">Episode 4: Read a contract before you sign <span aria-hidden>→</span></a>
           </div>
           <div className="show-ctas">
-            <a href={EP2} className="btn btn-ink" target="_blank" rel="noreferrer">Watch episode 2 <span className="arrow" aria-hidden>→</span></a>
+            <a href={EP5} className="btn btn-ink" target="_blank" rel="noreferrer">Watch episode 5 <span className="arrow" aria-hidden>→</span></a>
             <a href={SHOW} className="btn btn-line" target="_blank" rel="noreferrer">All episodes</a>
           </div>
         </Reveal>
 
         <Reveal delay={120} className="show-media">
-          <a href={EP2} target="_blank" rel="noreferrer" className="show-poster" aria-label="Watch episode 2 of AI in Plain English">
-            <img src="/uploads/episode-2-tile.jpg" alt="Bad review? Wait. Episode 2 of AI in Plain English" width="1600" height="900" loading="lazy" />
+          <a href={EP5} target="_blank" rel="noreferrer" className="show-poster" aria-label="Watch episode 5 of AI in Plain English">
+            <img src="/uploads/episode-5-tile.jpg" alt="Send it or fix it? Episode 5 of AI in Plain English" width="1600" height="900" loading="lazy" />
             <span className="show-play" aria-hidden>
               <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
             </span>
