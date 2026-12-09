@@ -2,8 +2,8 @@
 // project's environment, never from the repo:
 //   SUPABASE_SERVICE_ROLE_KEY  reads and marks rows in public.subscribers
 //   RESEND_API_KEY             sends the email
-//   WELCOME_FROM               e.g. "Tristian Walker <hello@tristianwalker.com>", a Resend-verified domain
-//   WELCOME_REPLY_TO           where replies go (defaults to tristian@cobbledworks.com, the site's own contact)
+//   WELCOME_FROM               "Tristian Walker <help@tristianwalker.com>" (tristianwalker.com verified in Resend)
+//   WELCOME_REPLY_TO           where replies go (defaults to help@tristianwalker.com, which forwards to tristian@cobbledworks.com)
 //   UNSUBSCRIBE_SECRET         signs the stop link so nobody can unsubscribe someone else
 //   MAILING_ADDRESS            the postal address the law requires on every marketing email
 //   WELCOME_EMAIL_ON           must be exactly "true" before any email is sent

@@ -53,6 +53,7 @@ ${cell(`Thank you${name ? `, ${esc(name)}` : ''}.`, { pad: '6px 28px 12px 28px',
 ${cell("We’ve got your information, and we’re looking forward to supporting you as you go. Here are the basics of your AI Starter Kit:", { size: 17 })}
 ${item('Start with your phone or computer', 'Pick iPhone, iPad, Android, Mac or Windows, and begin with the first guide.', kit, 'Open the Starter Kit')}
 ${item('The Quick AI Index', 'Ready-made prompts for emails, quotes, texts and planning your week. Fill in a few blanks and paste into any free AI helper.', prompts, 'Open the prompts')}
+${item('Keep it on your phone as an app', 'Open the kit on your phone and follow the short steps to add it to your home screen. One tap, the same look, and it works without a signal.', `${site}/starter-kit#install`, 'Add it to my phone')}
 ${item('Shortcut Climb and the keyboard card', 'Short practice rounds with no clock, and one printable page to keep beside your keyboard.', kit, 'Find them in the kit')}
 ${cell('One tip to start: five minutes a day is plenty. Your hands will learn faster than you expect.', { pad: '4px 28px 16px 28px' })}
 ${cell("You’ll hear from me regularly with short, useful notes. If you ever want to stop, tap the link at the bottom of any email, or simply reply and tell me.", { pad: '0 28px 18px 28px', bg: C.paper, extra: 'padding-top:14px;' })}
