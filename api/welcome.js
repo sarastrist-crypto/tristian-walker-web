@@ -40,7 +40,7 @@ export default async function handler(req, res) {
     body: JSON.stringify({
       from: env.WELCOME_FROM,
       to: [addr],
-      reply_to: env.WELCOME_REPLY_TO || 'tristian@cobbledworks.com',
+      reply_to: env.WELCOME_REPLY_TO || 'help@tristianwalker.com',
       subject, html, text,
       headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
     }),

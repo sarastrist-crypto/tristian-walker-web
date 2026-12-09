@@ -1,3 +1,4 @@
+import InstallKit from './InstallKit.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Reveal } from './useOn';
 import { saveSignup, requestWelcome } from './signup';
@@ -160,17 +161,14 @@ function Unlocked({ who, already }) {
           </li>
         ))}
       </ul>
-      <p className="kit-tip">
-        <b>Keep it one tap away.</b>{' '}
-        {device === 'android'
-          ? 'Open a guide in Chrome, tap the three dots at the top, then Add to Home screen.'
-          : device === 'iphone' || device === 'ipad'
-            ? 'Open a guide in Safari, tap the Share button, then Add to Home Screen.'
-            : 'Bookmark the game in your browser so it’s there tomorrow.'}
-        {' '}That way the guides are there whenever you want them.
-        {(device === 'iphone' || device === 'android') && <> If your phone is a few years old, <a href={`/play/phone/${device}/#update-phone`}>watch how to update it first</a>.</>}
-        {device === 'ipad' && <> If your iPad is a few years old, <a href="/starter-kit/older-phones">check it’s up to date first</a>.</>}
-      </p>
+      <InstallKit />
+      {(device === 'iphone' || device === 'android' || device === 'ipad') && (
+        <p className="kit-tip">
+          {device === 'ipad'
+            ? <>If your iPad is a few years old, <a href="/starter-kit/older-phones">check it’s up to date first</a>.</>
+            : <>If your phone is a few years old, <a href={`/play/phone/${device}/#update-phone`}>watch how to update it first</a>.</>}
+        </p>
+      )}
     </div>
   );
 }
@@ -223,7 +221,7 @@ export default function StarterKit() {
               <img src="/kit/crew-together.jpg" alt="" width="1168" height="657" />
             </div>
             <div className="kit-card" id="get">
-              {open ? <Unlocked who={open.first} already={open.already} /> : <Gate onDone={onSignedUp} />}
+              {open ? <Unlocked who={open.first} already={open.already} /> : <><Gate onDone={onSignedUp} /><InstallKit /></>}
             </div>
           </div>
         </div>

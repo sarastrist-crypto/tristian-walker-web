@@ -1,3 +1,4 @@
+import InstallKit from './InstallKit.jsx';
 import { useEffect, useRef } from 'react';
 
 // The thank-you that pops out right after a Starter Kit signup: a card that
@@ -41,6 +42,7 @@ export default function ThankYou({ first, emailState, onClose }) {
         <ol className="ty-list ty-l3">
           <li><b>Pick your phone or computer</b> on the next screen, and start with the first guide.</li>
           <li><b>Try the Quick AI Index</b>, ready-made prompts for emails, quotes and texts. <a href="/starter-kit/prompts">Open it</a></li>
+          <li><b>Keep it on your phone as an app,</b> one tap from your home screen.<InstallKit compact /></li>
           <li><b>Practice a little at a time.</b> Five minutes a day is plenty.</li>
         </ol>
         <p className="ty-note ty-l4">

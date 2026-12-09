@@ -1,0 +1,20 @@
+{
+  "name": "Plain English Starter Kit",
+  "short_name": "Starter Kit",
+  "description": "Tristian Walker's AI Starter Kit: device guides, the Quick AI Index and practice games, in plain English.",
+  "id": "/starter-kit",
+  "start_url": "/starter-kit?source=app",
+  "scope": "/starter-kit",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F0E4",
+  "theme_color": "#F7F0E4",
+  "icons": [
+    { "src": "/brand/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Quick AI Index", "url": "/starter-kit/prompts?source=app", "icons": [{ "src": "/brand/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
