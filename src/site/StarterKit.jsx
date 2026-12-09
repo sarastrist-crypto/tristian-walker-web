@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Reveal } from './useOn';
-import { saveSignup } from './signup';
+import { saveSignup, requestWelcome } from './signup';
+import ThankYou from './ThankYou';
 
 // The Plain English Starter Kit: the free AI fundamentals, behind an email.
 // Every count and description below is read off the games' own pages and data
@@ -31,6 +32,12 @@ const INSIDE = [
     tag: 'First lessons · iPhone, iPad or Windows',
     title: 'Start With Basics',
     body: 'Turning it on and off, the buttons, unlocking, charging, bigger words, the mouse, and what to do when it freezes. One calm step at a time.',
+  },
+  {
+    photo: '/kit/at-the-computer.jpg',
+    tag: 'Prompt library · any free AI',
+    title: 'The Quick AI Index',
+    body: 'Ready-made prompts for emails, quotes, texts, reviews and planning your week. Fill in a few blanks, copy, and paste into ChatGPT, Gemini, Claude or Copilot.',
   },
   {
     photo: '/kit/keyboard-card-mac.png',
@@ -88,7 +95,7 @@ function Gate({ onDone }) {
     try {
       const result = await saveSignup({ first, last, email, door: 'reader' });
       try { localStorage.setItem(UNLOCK_KEY, JSON.stringify({ first: first.trim(), at: Date.now() })); } catch { /* private mode */ }
-      onDone({ first: first.trim(), already: result === 'already' });
+      onDone({ first: first.trim(), already: result === 'already', email: email.trim() });
     } catch (err) {
       console.error(err);
       setStatus('error');
@@ -119,7 +126,7 @@ function Gate({ onDone }) {
       {status === 'error' && (
         <p className="kit-err" role="alert">That didn’t save. Please try again, or email help@tristianwalker.com and we’ll send the links to you.</p>
       )}
-      <p className="kit-fine">No cost and nothing to install from an app store. I’ll send a short note now and then, and you can leave whenever you like.</p>
+      <p className="kit-fine">No cost and nothing to install from an app store. You’ll hear from me regularly with short, useful notes, and you can stop whenever you like.</p>
     </form>
   );
 }
@@ -143,7 +150,7 @@ function Unlocked({ who, already }) {
         ))}
       </div>
       <ul className="kit-links">
-        {d.links.map((l) => (
+        {[...d.links, { href: '/starter-kit/prompts', title: 'The Quick AI Index', note: 'Ready-made prompts for emails, quotes and texts. Copy one into any free AI.' }].map((l) => (
           <li key={l.href}>
             <a href={l.href} className="kit-link" {...(l.download ? { download: '' } : {})}>
               <span className="kit-link-t">{l.title}</span>
@@ -170,6 +177,19 @@ function Unlocked({ who, already }) {
 
 export default function StarterKit() {
   const [open, setOpen] = useState(null);
+  const [thanks, setThanks] = useState(null);
+
+  // A fresh signup gets the thank-you window and, once switched on, the email.
+  const onSignedUp = (o) => {
+    setOpen(o);
+    if (o.already) return;
+    setThanks({ first: o.first, emailState: 'pending' });
+    requestWelcome(o.email).then((emailState) => setThanks((t) => (t ? { ...t, emailState } : t)));
+  };
+  const closeThanks = () => {
+    setThanks(null);
+    setTimeout(() => document.getElementById('get')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  };
 
   useEffect(() => {
     try {
@@ -180,6 +200,7 @@ export default function StarterKit() {
 
   return (
     <>
+      {thanks && <ThankYou first={thanks.first} emailState={thanks.emailState} onClose={closeThanks} />}
       <section className="kit-hero" aria-labelledby="kit-h">
         <div className="wrap kit-hero-grid">
           <div className="kit-hero-copy">
@@ -202,7 +223,7 @@ export default function StarterKit() {
               <img src="/kit/crew-together.jpg" alt="" width="1168" height="657" />
             </div>
             <div className="kit-card" id="get">
-              {open ? <Unlocked who={open.first} already={open.already} /> : <Gate onDone={setOpen} />}
+              {open ? <Unlocked who={open.first} already={open.already} /> : <Gate onDone={onSignedUp} />}
             </div>
           </div>
         </div>
@@ -212,7 +233,7 @@ export default function StarterKit() {
         <div className="wrap">
           <Reveal className="kit-inside-head">
             <p className="eyebrow">What’s inside</p>
-            <h2 id="inside-h" className="kit-h2">Four tools, <em>one solid foundation.</em></h2>
+            <h2 id="inside-h" className="kit-h2">Five tools, <em>one solid foundation.</em></h2>
           </Reveal>
           <ul className="kit-grid">
             {INSIDE.map((t, i) => (
@@ -291,7 +312,7 @@ export default function StarterKit() {
         .kit-inside-head { max-width: 760px; }
         .kit-h2 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); margin: 1.2rem 0 0; }
         .kit-inside .kit-h2 em { color: var(--signal); }
-        .kit-grid { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+        .kit-grid { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1.2rem; }
         .kit-tool { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: .8rem .8rem 1.5rem; box-shadow: var(--shadow); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
         .kit-tool:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
         .kit-tool-img { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--paper); }
