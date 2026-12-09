@@ -28,3 +28,23 @@ export async function saveSignup({ first, last, email, door = 'reader' }) {
   if (res.status === 409) return 'already';
   throw new Error(`Signup save failed with HTTP ${res.status}: ${await res.text()}`);
 }
+
+// Ask the server to send the thank-you email for a signup that was just saved.
+// Resolves to 'sent', 'off' (the email is not switched on yet), or 'failed'.
+// It never blocks the signup: the person is already in by the time this runs.
+// The server checks the address was added in the last few minutes and has not
+// been welcomed before, so this cannot be used to send mail to anyone else.
+export async function requestWelcome(email) {
+  try {
+    const res = await fetch('/api/welcome', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.trim().toLowerCase() }),
+    });
+    if (!res.ok) return 'failed';
+    const data = await res.json().catch(() => ({}));
+    return data.status === 'sent' ? 'sent' : data.status === 'off' ? 'off' : 'failed';
+  } catch {
+    return 'failed';
+  }
+}
