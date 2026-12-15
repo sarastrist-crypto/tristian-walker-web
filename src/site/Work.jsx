@@ -175,8 +175,8 @@ export function WorkBand() {
           <div>
             <p className="wkb-k">When you’d rather have it built</p>
             <h2 id="wkb-h" className="wkb-t">
-              <a href="https://cobbledworks.com" target="_blank" rel="noreferrer">CobbledWorks</a> runs the office side of a service business.{' '}
-              <a href="https://doorwaytour.com" target="_blank" rel="noreferrer">Doorway Tour</a> turns a listing’s photos into a walk-through.
+              <a href="https://cobbledworks.com" target="_blank" rel="noreferrer">CobbledWorks<span className="sr-only"> (opens in a new tab)</span></a> runs the office side of a service business.{' '}
+              <a href="https://doorwaytour.com" target="_blank" rel="noreferrer">Doorway Tour<span className="sr-only"> (opens in a new tab)</span></a> turns a listing’s photos into a walk-through.
             </h2>
           </div>
           <a href={TALK_MAIL} className="btn btn-ink">Talk it through with me <span className="arrow" aria-hidden>→</span></a>
