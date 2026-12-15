@@ -19,8 +19,9 @@ const COMPANIES = [
     body: 'A website that wins new work, a CRM that knows every customer, and a field app with photo and GPS proof at every job. It’s built for the second shift, the evening paperwork I talk about in every room.',
     tie: 'Ask me the seven questions above about it. That’s what they’re for.',
     site: 'https://cobbledworks.com',
-    siteLabel: 'Visit cobbledworks.com',
+    siteLabel: 'cobbledworks.com',
     talk: mail('Talking about CobbledWorks'),
+    ask: 'Ask about CobbledWorks',
   },
   {
     id: 'doorway',
@@ -30,8 +31,9 @@ const COMPANIES = [
     body: 'An agent sends the listing photos. We turn them into a tour for a buyer’s phone, and it ends with the agent’s name and number.',
     tie: 'Every room is a real photo. AI adds only the few seconds of movement between two of them, and the tour says so.',
     site: 'https://doorwaytour.com',
-    siteLabel: 'Visit doorwaytour.com',
+    siteLabel: 'doorwaytour.com',
     talk: mail('Talking about Doorway Tour'),
+    ask: 'Ask about Doorway Tour',
   },
 ];
 
@@ -69,8 +71,8 @@ export default function Work() {
           <p className="eyebrow">What I build</p>
           <h2 id="work-h" className="work-h">I teach it in the room. <em>Then I build it.</em></h2>
           <p className="work-lede">
-            Everything I show on stage, I use in two businesses of my own. The talk never sells you
-            anything. <Mark>This is the part of the site where we can talk business.</Mark>
+            I don’t pitch from the stage. Off the stage, I run two businesses of my own, and{' '}
+            <Mark>this is the part of the site where we can talk business.</Mark>
           </p>
         </Reveal>
 
@@ -85,8 +87,8 @@ export default function Work() {
                 <p className="wk-body">{c.body}</p>
                 <p className="wk-tie">{c.tie}</p>
                 <div className="wk-ctas">
-                  <a href={c.talk} className="btn btn-ink">Talk it through with me <span className="arrow" aria-hidden>→</span></a>
-                  <a href={c.site} className="btn btn-line" target="_blank" rel="noreferrer">{c.siteLabel}</a>
+                  <a href={c.talk} className="btn btn-ink">{c.ask} <span className="arrow" aria-hidden>→</span></a>
+                  <a href={c.site} className="btn btn-line" target="_blank" rel="noreferrer">{c.siteLabel}<span className="sr-only"> (opens in a new tab)</span></a>
                 </div>
               </div>
             </Reveal>
@@ -130,7 +132,7 @@ export default function Work() {
         .wk-tag { position: absolute; left: 8px; top: 8px; background: rgba(255,251,244,.94); color: var(--ink); font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .5rem; border-radius: 999px; }
         .wk-join { display: grid; place-items: center; height: 100%; }
         .wk-join i { display: block; width: 26px; height: 2px; background: linear-gradient(90deg, var(--marker), var(--signal)); border-radius: 2px; position: relative; overflow: hidden; }
-        .wk-join i::after { content: ''; position: absolute; inset: 0; background: rgba(255,251,244,.85); transform: translateX(-100%); animation: wkFlow 2.4s var(--ease) infinite; }
+        .wk-join i::after { content: ''; position: absolute; inset: 0; background: rgba(255,251,244,.85); transform: translateX(-100%); animation: wkFlow 2.4s var(--ease) 3; }
         @keyframes wkFlow { to { transform: translateX(100%); } }
         .wk-chip-mid { left: 50%; transform: translateX(-50%); bottom: 12px; background: var(--marker); white-space: nowrap; }
 
@@ -144,9 +146,10 @@ export default function Work() {
 
         .wk-open { margin-top: clamp(2rem, 4vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; background: var(--ink); color: var(--paper); border-radius: 22px; padding: clamp(1.6rem, 3.5vw, 2.6rem); box-shadow: var(--shadow-lg); }
         .wk-open-k { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--stone); }
+        .wk-open > div:first-child { flex: 1 1 30rem; }
         .wk-open-t { font-family: var(--serif); font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.25; margin-top: .5rem; max-width: 28em; }
         .wk-open-t em { color: var(--marker); }
-        .wk-open-ctas { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; }
+        .wk-open-ctas { display: flex; flex-direction: column; align-items: center; gap: .5rem; flex: 0 0 auto; }
         .wk-open-call { color: var(--stone); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; padding: .3rem 0; min-height: 44px; display: inline-flex; align-items: center; }
         .wk-open-call:hover { color: var(--paper); }
 
@@ -183,6 +186,8 @@ export function WorkBand() {
         .wkb { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
         .wkb-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.4rem, 3vw, 2.2rem); box-shadow: var(--shadow); }
         .wkb-k { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
+        .wkb-card > div { flex: 1 1 30rem; }
+        .wkb-card > .btn { flex: 0 0 auto; }
         .wkb-t { font-family: var(--serif); font-weight: 400; font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1.3; margin-top: .4rem; max-width: 32em; }
         .wkb-t a { color: var(--signal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
         @media (max-width: 480px) { .wkb-card .btn { width: 100%; justify-content: center; } }
