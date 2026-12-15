@@ -17,7 +17,7 @@ const COMPANIES = [
     name: 'CobbledWorks',
     line: 'Software that works the way you do.',
     body: 'A website that wins new work, a CRM that knows every customer, and a field app with photo and GPS proof at every job. It’s built for the second shift, the evening paperwork I talk about in every room.',
-    tie: 'Ask me the seven questions above about it. That’s what they’re for.',
+    tie: 'Ask us the seven questions above about it. That’s what they’re for.',
     site: 'https://cobbledworks.com',
     siteLabel: 'cobbledworks.com',
     talk: mail('Talking about CobbledWorks'),
@@ -68,11 +68,12 @@ export default function Work() {
     <section id="work" className="section work" aria-labelledby="work-h">
       <div className="wrap">
         <Reveal className="work-head">
-          <p className="eyebrow">What I build</p>
-          <h2 id="work-h" className="work-h">I teach it in the room. <em>Then I build it.</em></h2>
+          <p className="eyebrow">What we build</p>
+          <h2 id="work-h" className="work-h">I teach it in the room. <em>Our team builds it.</em></h2>
           <p className="work-lede">
-            I don’t pitch from the stage. Off the stage, I run two businesses of my own, and{' '}
-            <Mark>this is the part of the site where we can talk business.</Mark>
+            I don’t pitch from the stage. Off the stage, I’m CEO of CobbledWorks, where our team builds
+            tools for service businesses and listing agents.{' '}
+            <Mark>This is the part of the site where we can talk business.</Mark>
           </p>
         </Reveal>
 
@@ -99,7 +100,7 @@ export default function Work() {
           <div>
             <p className="wk-open-k">Not sure which one fits, or whether you need either?</p>
             <p className="wk-open-t">
-              Tell me what eats your evenings. I’ll tell you whether it needs a tool, a talk, or
+              Tell us what eats your evenings. We’ll tell you whether it needs a tool, a talk, or
               <em> one good prompt you can try tonight.</em>
             </p>
           </div>
@@ -179,7 +180,7 @@ export function WorkBand() {
               <a href="https://doorwaytour.com" target="_blank" rel="noreferrer">Doorway Tour<span className="sr-only"> (opens in a new tab)</span></a> turns a listing’s photos into a walk-through.
             </h2>
           </div>
-          <a href={TALK_MAIL} className="btn btn-ink">Talk it through with me <span className="arrow" aria-hidden>→</span></a>
+          <a href={TALK_MAIL} className="btn btn-ink">Talk it through with us <span className="arrow" aria-hidden>→</span></a>
         </div>
       </div>
       <style>{`

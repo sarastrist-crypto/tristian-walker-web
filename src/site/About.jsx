@@ -5,7 +5,7 @@ const PATH = [
   ['Nearly 20 years', 'Restaurants', 'From the back of the house to running the bar at Roy’s in Tampa.'],
   ['Almost two decades', 'Health care', 'Building provider networks and leading sales.'],
   ['2011 to 2019', 'Teaching', 'Continuing education across the country for Sonova, turning hearing technology into plain words for busy professionals.'],
-  ['Today', 'CobbledWorks and the show', 'Building tools for service businesses, and teaching owners to use AI on the work they already do.'],
+  ['Today', 'CobbledWorks and the show', 'Leading the team that builds tools for service businesses and listing agents, and teaching owners to use AI on the work they already do.'],
 ];
 
 export default function About() {

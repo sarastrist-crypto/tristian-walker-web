@@ -3,7 +3,7 @@ import { Mark, Reveal, useOn } from './useOn';
 // Sourced from his own bio on this site (CILB resume, November 2026).
 const CREDS = [
   ['The show', 'Host of AI in Plain English'],
-  ['The companies', 'Founder of CobbledWorks and Doorway Tour'],
+  ['The company', 'CEO and Founder of CobbledWorks, maker of Doorway Tour'],
   ['The classroom', 'Continuing-education instructor for Sonova, 2011 to 2019'],
   ['The trade', 'Building business courses for the Florida Swimming Pool Association'],
   ['The stage', 'Singer at Carnegie Hall and the Sydney Opera House'],

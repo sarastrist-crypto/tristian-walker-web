@@ -7,7 +7,7 @@ const LINKS = [
   { href: `${HOME}#show`, label: 'The show' },
   { href: `${HOME}#speaking`, label: 'Speaking' },
   { href: `${HOME}#rules`, label: 'What I teach' },
-  { href: `${HOME}#work`, label: 'What I build' },
+  { href: `${HOME}#work`, label: 'What we build' },
   { href: '/starter-kit', label: 'Starter Kit' },
   { href: `${HOME}#about`, label: 'About' },
 ];
