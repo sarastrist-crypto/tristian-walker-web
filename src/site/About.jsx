@@ -38,15 +38,6 @@ export default function About() {
         </ol>
       </div>
 
-      <div className="wrap">
-        <Reveal className="built">
-          <div>
-            <p className="built-k">When you’d rather have it built</p>
-            <p className="built-t">My company, CobbledWorks, builds websites, a CRM and field apps for service businesses.</p>
-          </div>
-          <a href="https://cobbledworks.com" className="btn btn-ink" target="_blank" rel="noreferrer">Visit cobbledworks.com <span className="arrow" aria-hidden>→</span></a>
-        </Reveal>
-      </div>
 
       <style>{`
         .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
@@ -63,12 +54,8 @@ export default function About() {
         .path-when { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
         .path-what { font-size: clamp(1.9rem, 3vw, 2.5rem); margin: .3rem 0 .5rem; }
         .path-body { font-size: 1.02rem; line-height: 1.65; color: var(--slate); max-width: 30em; }
-        .built { margin-top: clamp(4rem, 8vw, 6rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
           background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 26px; padding: clamp(1.5rem, 3vw, 2.2rem) clamp(1.5rem, 3.5vw, 2.6rem); }
-        .built-k { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
-        .built-t { font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; margin-top: .4rem; max-width: 30em; }
         @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .about-copy { position: static; } }
-        @media (max-width: 480px) { .built .btn { width: 100%; } }
       `}</style>
     </section>
   );

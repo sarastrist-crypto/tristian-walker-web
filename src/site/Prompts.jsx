@@ -1,3 +1,4 @@
+import { WorkBand } from './Work';
 import { useMemo, useState } from 'react';
 import { CATEGORIES, PROMPTS, HELPERS, buildPrompt } from './prompts';
 
@@ -122,6 +123,7 @@ export default function Prompts() {
         <p className="qx-back"><a href="/starter-kit">Back to the Starter Kit</a></p>
       </div>
 
+      <WorkBand />
       <style>{`
         .qx { padding: clamp(2rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 6rem); }
         .qx-wrap { max-width: 860px; }
