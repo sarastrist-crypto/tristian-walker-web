@@ -12,6 +12,7 @@ import OlderPhones from './site/OlderPhones';
 import KitTeaser from './site/KitTeaser';
 import Commercial from './site/Commercial';
 import Prompts from './site/Prompts';
+import Work from './site/Work';
 
 // Four pages. /starter-kit renders the Starter Kit, /starter-kit/prompts the
 // Quick AI Index (the prompt library), /starter-kit/older-phones
@@ -37,6 +38,7 @@ export default function App() {
         <Show />
         <Speaking />
         <Rules />
+        <Work />
         <KitTeaser />
         <About />
         <Letters />

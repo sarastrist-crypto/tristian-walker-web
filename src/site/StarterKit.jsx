@@ -1,3 +1,4 @@
+import { WorkBand } from './Work';
 import InstallKit from './InstallKit.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Reveal } from './useOn';
@@ -269,6 +270,7 @@ export default function StarterKit() {
         </div>
       </section>
 
+      <WorkBand />
       <style>{`
         .kit-hero { padding: clamp(2rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 6rem); position: relative; overflow: hidden; }
         .kit-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
