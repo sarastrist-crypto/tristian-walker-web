@@ -54,7 +54,7 @@ export default function Hero() {
         <div className="hero-copy">
           <div className="hero-top">
             <img className="hero-avatar" src="/brand/tristian-portrait-2026-12.jpg" alt="" width="64" height="64" />
-            <p className="eyebrow">Speaker · Educator · Host of AI in Plain English</p>
+            <p className="eyebrow">Speaker · Educator · Host of Job-Sized AI</p>
           </div>
           <h1 className="hero-h1">
             AI, in <em className="hero-em">plain English.</em>

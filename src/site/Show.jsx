@@ -6,7 +6,7 @@ export default function Show() {
       <div className="wrap show-grid">
         <Reveal className="show-copy">
           <p className="eyebrow">The show</p>
-          <h2 id="show-h" className="show-h">AI in <em>Plain English.</em></h2>
+          <h2 id="show-h" className="show-h">Job-Sized AI <em>with Tristian.</em></h2>
           <p className="show-lede">
             Short episodes for owners who run crews. One idea each time, shown on a real phone, in words
             you’d use with your own people. Free to watch.
@@ -23,8 +23,8 @@ export default function Show() {
         </Reveal>
 
         <Reveal delay={120} className="show-media">
-          <a href={EP5} target="_blank" rel="noreferrer" className="show-poster" aria-label="Watch episode 5 of AI in Plain English">
-            <img src="/uploads/episode-5-tile.jpg" alt="Send it or fix it? Episode 5 of AI in Plain English" width="1600" height="900" loading="lazy" />
+          <a href={EP5} target="_blank" rel="noreferrer" className="show-poster" aria-label="Watch episode 5 of Job-Sized AI with Tristian">
+            <img src="/uploads/episode-5-tile.jpg" alt="Send it or fix it? Episode 5 of Job-Sized AI with Tristian" width="1600" height="900" loading="lazy" />
             <span className="show-play" aria-hidden>
               <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
             </span>
