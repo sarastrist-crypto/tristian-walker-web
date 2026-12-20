@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1760px;height:880px;overflow:hidden;background:#2B211A}
+body{display:grid;place-items:center;background:radial-gradient(900px 520px at 78% 12%,rgba(255,211,110,.16),transparent 70%),#2B211A}
+h1{font:400 128px/1.02 'Instrument Serif',serif;color:#F7F0E4;margin:0;text-align:center;letter-spacing:-.01em}
+.l1,.l2{display:block;opacity:0;transform:translateY(18px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.l2{animation-delay:.55s}
+em{font-style:italic;color:#2B211A;position:relative;padding:0 .14em;z-index:0;display:inline-block}
+em::before{content:'';position:absolute;left:0;right:0;bottom:-.02em;height:1.04em;background:#FFD36E;border-radius:6px;z-index:-1;transform-origin:left;transform:scaleX(0);animation:sweep .75s cubic-bezier(.3,.6,.2,1) 1.15s forwards}
+em{color:#F7F0E4;animation:ink .3s 1.35s forwards}
+@keyframes up{to{opacity:1;transform:none}} @keyframes sweep{to{transform:scaleX(1)}} @keyframes ink{to{color:#2B211A}}
+</style></head><body>
+<h1><span class="l1">If you can send a text,</span><span class="l2"><em>you can do this.</em></span></h1>
+</body></html>

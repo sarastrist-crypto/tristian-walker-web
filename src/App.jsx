@@ -1,64 +1,56 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Nav from './site/Nav';
+import Hero from './site/Hero';
+import SecondShift, { Creds } from './site/SecondShift';
+import Show from './site/Show';
+import Speaking from './site/Speaking';
+import Rules from './site/Rules';
+import About from './site/About';
+import Letters from './site/Letters';
+import Footer from './site/Footer';
+import StarterKit from './site/StarterKit';
+import OlderPhones from './site/OlderPhones';
+import KitTeaser from './site/KitTeaser';
+import Commercial from './site/Commercial';
+import Prompts from './site/Prompts';
+import Work from './site/Work';
+import Guest from './site/Guest';
 
-import Navigation from './components/Navigation';
-import Hero from './components/Hero';
-import About from './components/About';
-import Library from './components/Library';
-import AudienceCards from './components/AudienceCards';
-import Writing from './components/Writing';
-import Newsletter from './components/Newsletter';
-import Footer from './components/Footer';
-import QuietLineBridge from './components/QuietLineBridge';
-import AmbientBackground from './components/AmbientBackground';
-import ScrollProgress from './components/ScrollProgress';
-import EssayPage from './components/EssayPage';
-import EssayIndex from './components/EssayIndex';
-import GuestSheet from './components/GuestSheet';
+// Five pages. /guest renders the podcast guest sheet, /starter-kit renders the Starter Kit, /starter-kit/prompts the
+// Quick AI Index (the prompt library), /starter-kit/older-phones
+// the update help for older phones; every other path (including
+// the old /writing links) renders the home page, through the hosts'
+// catch-all rewrite.
+const PATH = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
+const IS_KIT = PATH === '/starter-kit';
+const IS_OLDER = PATH === '/starter-kit/older-phones';
+const IS_PROMPTS = PATH === '/starter-kit/prompts';
+const IS_GUEST = PATH === '/guest';
 
-function HomePage() {
+export default function App() {
   return (
     <>
-      <AmbientBackground />
-      <Navigation />
-      <main style={{ position: 'relative', zIndex: 1 }}>
+      <a href="#main" className="skip">Skip to content</a>
+      <Nav />
+      <main id="main">
+        {IS_GUEST ? <Guest /> : IS_PROMPTS ? <Prompts /> : IS_OLDER ? <OlderPhones /> : IS_KIT ? <StarterKit /> : <>
         <Hero />
+        <Commercial />
+        <Creds />
+        <SecondShift />
+        <Show />
+        <Speaking />
+        <Rules />
+        <Work />
+        <KitTeaser />
         <About />
-        <Library />
-        <AudienceCards />
-        <Writing />
-        <Newsletter />
+        <Letters />
+        </>}
       </main>
       <Footer />
-      <QuietLineBridge />
+      <style>{`
+        .skip { position: absolute; left: 1rem; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: .8rem 1.2rem; border-radius: 10px; font-weight: 700; }
+        .skip:focus { top: 1rem; }
+      `}</style>
     </>
   );
 }
-
-function App() {
-  // Note: we deliberately do NOT animate page background on scroll. The previous
-  // setup combined a framer-motion useTransform with a CSS transition on the
-  // same property, which caused a constant ~0.5s lag during scroll and felt
-  // janky on mobile. Static base color + per-section gradients is smoother.
-  return (
-    <Router>
-      <ScrollProgress />
-      <div
-        style={{
-          backgroundColor: 'var(--bg-base)',
-          minHeight: '100vh',
-          position: 'relative',
-        }}
-      >
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/guest" element={<GuestSheet />} />
-          <Route path="/writing" element={<EssayIndex />} />
-          <Route path="/writing/:slug" element={<EssayPage />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
-      </div>
-    </Router>
-  );
-}
-
-export default App;

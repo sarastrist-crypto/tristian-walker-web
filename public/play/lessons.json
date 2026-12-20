@@ -1,0 +1,297 @@
+{
+  "_note": "Coach lessons for Shortcut Climb, both editions from one file, written November 25, 2026. Every fact comes from shortcuts/windows/rounds.json and shortcuts/mac/rounds.json (levels, shortcuts, rounds r4 to r15), shortcuts/intro.json (cast, the hold-and-tap trick) and shortcuts/game.js (the on-screen keyboard line, the Show me the keys hint, the warm-up pill). Keys that differ by edition live in vars. The step-down title says gentle rather than the brief's wording, because this game is for readers 65 and older.",
+  "cast": {},
+  "vars": {
+    "windows": {
+      "mod": "Ctrl", "os": "Windows computer", "edition": "Windows edition",
+      "redo": "Ctrl + Y",
+      "switchKey": "Alt", "switch": "Alt + Tab", "things": "windows",
+      "search": "Windows key + S",
+      "halfLeft": "Windows key + Left arrow", "halfRight": "Windows key + Right arrow",
+      "theWindow": "a window",
+      "l4b": "Windows key + D tucks every window away. Press it again to bring them back.",
+      "l4c": "Windows key + Shift + S takes a picture of part of the screen, ready to paste.",
+      "shotclip": "Windows key + Shift + S"
+    },
+    "mac": {
+      "mod": "Command", "os": "Mac", "edition": "Mac edition",
+      "redo": "Shift + Command + Z",
+      "switchKey": "Command", "switch": "Command + Tab", "things": "apps",
+      "search": "Command + Space bar",
+      "halfLeft": "Fn + Control + Left arrow", "halfRight": "Fn + Control + Right arrow",
+      "theWindow": "the list",
+      "l4b": "Shift + Command + 4 takes a picture of part of the screen and saves it on your desktop.",
+      "l4c": "Control + Shift + Command + 4 sends that picture to the clipboard, ready to paste.",
+      "shotclip": "Control + Shift + Command + 4"
+    }
+  },
+  "lessons": [
+    {
+      "key": "level-2",
+      "level": 2,
+      "title": "Level 2: Tidy *Up*",
+      "scenes": [
+        {
+          "kind": "lesson",
+          "icon": "list",
+          "num": "Level 2: Tidy Up",
+          "title": "Move words *without fear*.",
+          "lines": [
+            { "k": "a", "text": "{mod} + X cuts. It lifts words out so you can paste them somewhere else." },
+            { "k": "b", "text": "{mod} + A selects all. It highlights everything, top to bottom." },
+            { "k": "c", "text": "{redo} is Redo. It puts back what Undo took away." }
+          ],
+          "beats": [
+            { "who": "grace", "say": "Welcome to level 2, Tidy Up! You know the big three now, so let's add three more.", "do": ["in:card"] },
+            { "who": "grace", "say": "{mod} + X is Cut, and {mod} + A is Select all. Then {redo} is Redo, which puts back whatever Undo took away.", "do": ["in:a", "in:b", "in:c"] }
+          ]
+        },
+        {
+          "kind": "keys",
+          "doc": { "label": "Aunt June's pound cake", "html": "<mark data-k=\"hl\">2 cups flour, 1 cup butter, 1 cup sugar, 4 eggs, 1 teaspoon vanilla. Bake at 325 for one hour.</mark>" },
+          "keys": [ { "k": "k1", "label": "{mod}" }, { "k": "k2", "label": "A" } ],
+          "toast": "Everything is highlighted, top to bottom.",
+          "beats": [
+            { "who": "grace", "say": "Here's a round from this level. Aunt June sent her pound cake recipe, and you'd like to share the whole thing with your sister." },
+            { "who": "grace", "say": "Hold {mod}, and tap A, which is Select all.", "do": ["cls:k1:down", "cls:k2:tap", "cls:hl:on"], "hold": 0.8 },
+            { "who": "grace", "say": "Now the whole recipe turns blue at once, and then {mod} + C copies it, just like before.", "do": ["rm:k1:down", "in:toast"] }
+          ]
+        },
+        {
+          "kind": "compare",
+          "ask": { "who": "grace", "text": "What is the difference between cut and copy?" },
+          "options": [
+            { "k": "o1", "label": "You pick", "text": "Cut deletes it forever.", "reply": "It is held in the clipboard until you paste." },
+            { "k": "o2", "label": "You pick", "text": "Cut moves it. Copy leaves the original in place.", "reply": "Use cut to move, copy to repeat." }
+          ],
+          "beats": [
+            { "who": "grace", "say": "The game will ask you a question or two along the way, like this one about cut and copy." },
+            { "who": "grace", "say": "Now, some people think cut throws the words away.", "do": ["in:o1"] },
+            { "who": "grace", "say": "It doesn't, though. Your computer holds them until you paste, so that one's a miss.", "do": ["cls:o1:rep-on", "cls:o1:miss"], "hold": 0.8 },
+            { "who": "grace", "say": "Cut moves your words, while copy leaves the original right where it was. So that's the one.", "do": ["in:o2", "cls:o2:rep-on", "cls:o2:best"], "hold": 0.8 }
+          ]
+        },
+        {
+          "kind": "ready",
+          "eyebrow": "Level 2: Tidy Up",
+          "title": "Move words around *without fear*.",
+          "with": "grace",
+          "role": "Your guide",
+          "setup": "And if something vanishes by mistake, {mod} + Z brings it right back.",
+          "button": "Back to the game",
+          "beats": [
+            { "who": "grace", "say": "Take your time with these. And if a word ever goes missing, remember that Undo is always there.", "do": ["in:card", "in:go"] }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "level-3",
+      "level": 3,
+      "title": "Level 3: Find Your *Way*",
+      "scenes": [
+        {
+          "kind": "lesson",
+          "icon": "key",
+          "num": "Level 3: Find Your Way",
+          "title": "Find it, *don't hunt* for it.",
+          "lines": [
+            { "k": "a", "text": "{mod} + F finds a word on the page you're reading." },
+            { "k": "b", "text": "{switch} hops between your open {things}." },
+            { "k": "c", "text": "{search} searches your whole computer for an app, a file, or a setting." }
+          ],
+          "beats": [
+            { "who": "grace", "say": "Welcome to level 3, Find Your Way! This level is all about finding things without having to hunt for them.", "do": ["in:card"] },
+            { "who": "grace", "say": "{mod} + F finds a word on the page, and {switch} hops between your {things}. Then {search} searches your whole computer.", "do": ["in:a", "in:b", "in:c"] }
+          ]
+        },
+        {
+          "kind": "keys",
+          "doc": { "label": "From your pharmacy", "html": "Thank you for choosing us. Our hours have changed for the holidays. Your <mark data-k=\"hl\">refill</mark> number is 40817. Please bring your card when you pick up." },
+          "keys": [ { "k": "k1", "label": "{mod}" }, { "k": "k2", "label": "F" } ],
+          "toast": "Every refill on the page lights up.",
+          "beats": [
+            { "who": "grace", "say": "Here's a round from this level. Your pharmacy sent a long email, and your refill number is in there somewhere." },
+            { "who": "grace", "say": "Hold {mod}, and tap F, and a small find box opens up. Then just type the word refill.", "do": ["cls:k1:down", "cls:k2:tap", "cls:hl:on"], "hold": 0.8 },
+            { "who": "grace", "say": "Now every refill on the page lights up, so your eye goes straight to the number. And Find only looks, so it never changes anything.", "do": ["rm:k1:down", "in:toast"] }
+          ]
+        },
+        {
+          "kind": "keys",
+          "keys": [ { "k": "k1", "label": "{switchKey}" }, { "k": "k2", "label": "Tab" } ],
+          "toast": "Your computer keeps these keys for itself, so tap them here.",
+          "beats": [
+            { "who": "grace", "say": "To hop between {things}, hold {switchKey} and tap Tab. Keep holding {switchKey}, and tap Tab again to step further, then let go to choose.", "do": ["cls:k1:down", "cls:k2:tap"], "hold": 0.8 },
+            { "who": "grace", "say": "These keys belong to your computer itself, so in the game you'll tap them on the big keyboard on the screen. After the game, you can try them for real.", "do": ["rm:k1:down", "in:toast"] }
+          ]
+        },
+        {
+          "kind": "ready",
+          "eyebrow": "Level 3: Find Your Way",
+          "title": "Find it, hop to it, *search* for it.",
+          "with": "grace",
+          "role": "Your guide",
+          "setup": "Stuck on a round? Tap Show me the keys, and I'll show you.",
+          "button": "Back to the game",
+          "beats": [
+            { "who": "grace", "say": "There's no clock here, so take it easy. And if you'd like a hint, just tap Show me the keys any time.", "do": ["in:card", "in:go"] }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "level-4",
+      "level": 4,
+      "title": "Level 4: Two *Windows*",
+      "scenes": [
+        {
+          "kind": "lesson",
+          "icon": "house",
+          "num": "Level 4: Two Windows",
+          "title": "Side by side, and a *picture* of your screen.",
+          "lines": [
+            { "k": "a", "text": "{halfLeft} sends a window to the left half of the screen." },
+            { "k": "b", "text": "{l4b}" },
+            { "k": "c", "text": "{l4c}" }
+          ],
+          "beats": [
+            { "who": "grace", "say": "Welcome to level 4, Two Windows! You'll put two things side by side, and you'll even take a picture of your screen.", "do": ["in:card"] },
+            { "who": "grace", "say": "Every key on this card belongs to your computer itself, so you'll tap them on the big keyboard on the screen, nice and easy.", "do": ["in:a", "in:b", "in:c"] }
+          ]
+        },
+        {
+          "kind": "compare",
+          "ask": { "who": "grace", "text": "You'd like to read a recipe while you write the shopping list. How would you send {theWindow} to the right half?" },
+          "options": [
+            { "k": "o1", "label": "You pick", "text": "{halfLeft}", "reply": "That one goes left." },
+            { "k": "o2", "label": "You pick", "text": "{halfRight}", "reply": "Same keys, the other arrow." }
+          ],
+          "beats": [
+            { "who": "grace", "say": "Here's a round from this level. Aunt June's recipe is on the left, and now your shopping list needs the right half." },
+            { "who": "grace", "say": "Now, one of the answers uses the Left arrow.", "do": ["in:o1"] },
+            { "who": "grace", "say": "That one sends it left, right where the recipe already is. It's a small slip, and an easy one to make.", "do": ["cls:o1:rep-on", "cls:o1:miss"], "hold": 0.8 },
+            { "who": "grace", "say": "The same keys with the Right arrow send it right instead. So left is for left, and right is for right.", "do": ["in:o2", "cls:o2:rep-on", "cls:o2:best"], "hold": 0.8 }
+          ]
+        },
+        {
+          "kind": "steps",
+          "num": "Level 4: Two Windows",
+          "head": "A picture, then *paste* it.",
+          "items": [
+            { "k": "s1", "head": "Press {shotclip}", "sub": "Drag a box around just the message." },
+            { "k": "s2", "head": "Open your email to your grandson Sam", "sub": "The picture is waiting on the clipboard." },
+            { "k": "s3", "head": "Press {mod} + V", "sub": "There it is, right in the email." }
+          ],
+          "beats": [
+            { "who": "grace", "say": "Here's another round. A strange message popped up, and you'd like to show it to your grandson, Sam.", "do": ["in:s1"] },
+            { "who": "grace", "say": "So you'll take the picture, open your email, and paste it in. The clipboard holds pictures just like it holds words.", "do": ["in:s2", "in:s3"] }
+          ]
+        },
+        {
+          "kind": "ready",
+          "eyebrow": "Level 4: Two Windows",
+          "title": "Two things side by side, *no mouse* needed.",
+          "with": "grace",
+          "role": "Your guide",
+          "setup": "Tap these keys on the screen in the game. After the game, try them for real.",
+          "button": "Back to the game",
+          "beats": [
+            { "who": "grace", "say": "These are bigger key groups, so let's go gently. Press them one at a time, and let go when you're finished.", "do": ["in:card", "in:go"] }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "level-5",
+      "level": 5,
+      "title": "Level 5: Working with *AI*",
+      "scenes": [
+        {
+          "kind": "lesson",
+          "icon": "chat",
+          "num": "Level 5: Working with AI",
+          "title": "Put it *all together*.",
+          "lines": [
+            { "k": "a", "text": "No new keys at this level. You already know every one you need." },
+            { "k": "b", "text": "Get your words and pictures into an AI helper." }
+          ],
+          "beats": [
+            { "who": "grace", "say": "Welcome to level 5, Working with AI! There are no new keys here, because you already know them all.", "do": ["in:card", "in:a"] },
+            { "who": "grace", "say": "So now you'll put them together, to get your words and pictures in front of an AI helper.", "do": ["in:b"] }
+          ]
+        },
+        {
+          "kind": "steps",
+          "num": "Ask AI about a letter",
+          "head": "Four moves for *any letter*.",
+          "items": [
+            { "k": "s1", "head": "{mod} + A", "sub": "Highlight the whole letter." },
+            { "k": "s2", "head": "{mod} + C", "sub": "Copy it." },
+            { "k": "s3", "head": "{switch}", "sub": "Hop over to your AI helper." },
+            { "k": "s4", "head": "{mod} + V", "sub": "Paste the letter into the AI box." }
+          ],
+          "beats": [
+            { "who": "grace", "say": "Here's a round from this level. A letter from your insurance company is full of hard words.", "do": ["in:s1", "in:s2"] },
+            { "who": "grace", "say": "Select all, copy, switch, paste. Those four moves get any letter in front of AI.", "do": ["in:s3", "in:s4"] }
+          ]
+        },
+        {
+          "kind": "compare",
+          "ask": { "who": "grace", "text": "You pasted a picture of the message. What should you type under the picture?" },
+          "options": [
+            { "k": "o1", "label": "You type", "text": "Help", "reply": "It can try, but one word gives it little to go on." },
+            { "k": "o2", "label": "You type", "text": "This popped up. What does it mean, and what should I click?", "reply": "Say what happened and what you want. That gets the best answer." }
+          ],
+          "beats": [
+            { "who": "grace", "say": "After that, you ask your question. Here's a picture of a message you don't understand." },
+            { "who": "grace", "say": "You could type just one word, like help.", "do": ["in:o1"] },
+            { "who": "grace", "say": "It can try, but one word gives it very little to go on, so that one's a miss.", "do": ["cls:o1:rep-on", "cls:o1:miss"], "hold": 0.8 },
+            { "who": "grace", "say": "Say what happened and what you want. A picture plus one clear question gets you the best answer.", "do": ["in:o2", "cls:o2:rep-on", "cls:o2:best"], "hold": 0.8 }
+          ]
+        },
+        {
+          "kind": "ready",
+          "eyebrow": "Level 5: Working with AI",
+          "title": "Copy, switch, paste, and *ask*.",
+          "with": "grace",
+          "role": "Your guide",
+          "setup": "Copy, switch, paste, and undo if you need to. That is most of what working with AI takes.",
+          "button": "Back to the game",
+          "beats": [
+            { "who": "grace", "say": "Look how far you've come! You can copy, switch, paste, and undo if you need to, so you've got this.", "do": ["in:card", "in:go"] }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "step-down",
+      "title": "A gentle reset",
+      "scenes": [
+        {
+          "kind": "lesson",
+          "icon": "heart",
+          "num": "A gentle reset",
+          "title": "Hold the first, *tap the next*.",
+          "lines": [
+            { "k": "a", "text": "Hold the first key down, and keep holding." },
+            { "k": "b", "text": "Tap the second key, just once." },
+            { "k": "c", "text": "Then let go of both." }
+          ],
+          "beats": [
+            { "who": "grace", "say": "That was a hard round, and that's how everyone learns. So we'll warm up on this level for a little while.", "do": ["in:card"] },
+            { "who": "grace", "say": "Here's the one thing to practice. Hold the first key, tap the next one, and then let go of both.", "do": ["in:a", "in:b", "in:c"] },
+            { "who": "grace", "say": "There's no clock here. And if you get stuck, just tap Show me the keys, and I'll show you." }
+          ]
+        },
+        {
+          "kind": "ready",
+          "title": "Take your time. *You'll be back.*",
+          "button": "Back to the game",
+          "beats": [
+            { "who": "grace", "say": "You're doing fine. A little practice here, and you'll be right back where you were.", "do": ["in:go"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

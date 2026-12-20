@@ -1,0 +1,255 @@
+{
+ "_note": "Keyboard card for the Plain English Starter Kit. Every shortcut, name and line below is copied unchanged from the Shortcut Climb game's own data, cobbled-works site/public/shortcuts/mac/rounds.json and windows/rounds.json, read December 5, 2026, so the card and the game never disagree. Groups follow the game's five levels; 'Helpful extras' is the game's power tier. Re-copy from those files when the game changes.",
+ "editions": {
+  "mac": {
+   "title": "Mac",
+   "groups": [
+    {
+     "name": "The big three",
+     "blurb": "Use these every day.",
+     "items": [
+      {
+       "name": "Copy",
+       "keys": "Command + C",
+       "what": "Makes a copy of what is highlighted and holds it, ready to paste."
+      },
+      {
+       "name": "Paste",
+       "keys": "Command + V",
+       "what": "Drops in whatever you copied, right where your cursor is."
+      },
+      {
+       "name": "Undo",
+       "keys": "Command + Z",
+       "what": "Takes back your last step. In many apps, press again to go back further."
+      }
+     ]
+    },
+    {
+     "name": "Tidy up",
+     "blurb": "Move words around without fear.",
+     "items": [
+      {
+       "name": "Cut",
+       "keys": "Command + X",
+       "what": "Lifts out what is highlighted so you can paste it somewhere else."
+      },
+      {
+       "name": "Select all",
+       "keys": "Command + A",
+       "what": "Highlights everything in the window, top to bottom."
+      },
+      {
+       "name": "Redo",
+       "keys": "Shift + Command + Z",
+       "what": "Puts back what Undo took away."
+      }
+     ]
+    },
+    {
+     "name": "Find your way",
+     "blurb": "Find a word, hop between apps, search your Mac.",
+     "items": [
+      {
+       "name": "Find",
+       "keys": "Command + F",
+       "what": "Opens a small search box to find a word in what you are reading."
+      },
+      {
+       "name": "Switch apps",
+       "keys": "Command + Tab",
+       "what": "Jumps between your open apps. Hold Command, tap Tab, let go."
+      },
+      {
+       "name": "Spotlight search",
+       "keys": "Command + Space bar",
+       "what": "Opens Spotlight. Type the name of an app, a file or a setting."
+      }
+     ]
+    },
+    {
+     "name": "Two windows and a picture",
+     "blurb": "Side by side, and a picture of your screen.",
+     "items": [
+      {
+       "name": "Tile left",
+       "keys": "Fn + Control + Left arrow",
+       "what": "Sends the window to the left half of the screen. Needs macOS Sequoia 15 or later."
+      },
+      {
+       "name": "Tile right",
+       "keys": "Fn + Control + Right arrow",
+       "what": "Sends the window to the right half."
+      },
+      {
+       "name": "Screenshot to a file",
+       "keys": "Shift + Command + 4",
+       "what": "Drag a box around part of the screen. The picture is saved on your desktop."
+      },
+      {
+       "name": "Screenshot to clipboard",
+       "keys": "Control + Shift + Command + 4",
+       "what": "Same box, but the picture goes to the clipboard, ready to paste."
+      }
+     ]
+    },
+    {
+     "name": "Helpful extras",
+     "blurb": "Good to know.",
+     "items": [
+      {
+       "name": "Paste and match style",
+       "keys": "Option + Shift + Command + V",
+       "what": "Pastes just the words, in the style of where you are pasting them."
+      },
+      {
+       "name": "Talk instead of type",
+       "keys": "Fn + D",
+       "what": "Starts or stops dictation. Speak, and your words appear wherever the cursor is."
+      },
+      {
+       "name": "Make it bigger",
+       "keys": "Command + Equal sign (=)",
+       "what": "Makes things bigger in most apps. Shift, Command and Minus makes them smaller again."
+      },
+      {
+       "name": "Lock your screen",
+       "keys": "Control + Command + Q",
+       "what": "Locks the Mac while you step away. Everything stays open underneath."
+      },
+      {
+       "name": "Unfreeze a stuck app",
+       "keys": "Option + Command + Esc",
+       "what": "Opens Force Quit, where you can close an app that has stopped responding."
+      }
+     ]
+    }
+   ]
+  },
+  "windows": {
+   "title": "Windows",
+   "groups": [
+    {
+     "name": "The big three",
+     "blurb": "Use these every day.",
+     "items": [
+      {
+       "name": "Copy",
+       "keys": "Ctrl + C",
+       "what": "Makes a copy of what is highlighted and holds it, ready to paste."
+      },
+      {
+       "name": "Paste",
+       "keys": "Ctrl + V",
+       "what": "Drops in whatever you copied, right where your cursor is."
+      },
+      {
+       "name": "Undo",
+       "keys": "Ctrl + Z",
+       "what": "Takes back your last step. Press again to go back further."
+      }
+     ]
+    },
+    {
+     "name": "Tidy up",
+     "blurb": "Move words around without fear.",
+     "items": [
+      {
+       "name": "Cut",
+       "keys": "Ctrl + X",
+       "what": "Lifts out what is highlighted so you can paste it somewhere else."
+      },
+      {
+       "name": "Select all",
+       "keys": "Ctrl + A",
+       "what": "Highlights everything in the window, top to bottom."
+      },
+      {
+       "name": "Redo",
+       "keys": "Ctrl + Y",
+       "what": "Puts back what Undo took away."
+      }
+     ]
+    },
+    {
+     "name": "Find your way",
+     "blurb": "Find a word, hop between windows, search your computer.",
+     "items": [
+      {
+       "name": "Find",
+       "keys": "Ctrl + F",
+       "what": "Opens a small search box to find a word on the page."
+      },
+      {
+       "name": "Switch windows",
+       "keys": "Alt + Tab",
+       "what": "Jumps between your open windows. Hold Alt, tap Tab, let go."
+      },
+      {
+       "name": "Search your computer",
+       "keys": "Windows key + S",
+       "what": "Opens search. Type the name of an app, a file or a setting."
+      }
+     ]
+    },
+    {
+     "name": "Two windows and a picture",
+     "blurb": "Side by side, and a picture of your screen.",
+     "items": [
+      {
+       "name": "Snap left",
+       "keys": "Windows key + Left arrow",
+       "what": "Sends the window to the left half of the screen."
+      },
+      {
+       "name": "Snap right",
+       "keys": "Windows key + Right arrow",
+       "what": "Sends the window to the right half."
+      },
+      {
+       "name": "Show desktop",
+       "keys": "Windows key + D",
+       "what": "Tucks every window away. Press again to bring them back."
+      },
+      {
+       "name": "Screenshot",
+       "keys": "Windows key + Shift + S",
+       "what": "Drag a box around part of the screen. The picture goes to the clipboard."
+      }
+     ]
+    },
+    {
+     "name": "Helpful extras",
+     "blurb": "Good to know.",
+     "items": [
+      {
+       "name": "Paste plain text",
+       "keys": "Ctrl + Shift + V",
+       "what": "Pastes just the words, without the fancy fonts and colors. Works in most apps."
+      },
+      {
+       "name": "Talk instead of type",
+       "keys": "Windows key + H",
+       "what": "Starts voice typing. Speak, and your words appear wherever the cursor is."
+      },
+      {
+       "name": "Make it bigger",
+       "keys": "Windows key + Plus (+)",
+       "what": "Opens Magnifier, which zooms in on the screen. Windows key + Esc closes it."
+      },
+      {
+       "name": "Lock your screen",
+       "keys": "Windows key + L",
+       "what": "Locks the computer while you step away. Everything stays open underneath."
+      },
+      {
+       "name": "Unfreeze a stuck app",
+       "keys": "Ctrl + Shift + Esc",
+       "what": "Opens Task Manager, where you can end an app that has stopped responding."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

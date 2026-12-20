@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden}
+body{background:radial-gradient(900px 700px at 22% 30%,rgba(255,211,110,.30),transparent 70%),#F7F0E4;color:#2B211A;font-family:Manrope,sans-serif;position:relative}
+.arch{position:absolute;left:150px;top:150px;width:560px;height:780px;border-radius:280px 280px 28px 28px;overflow:hidden;background:#EFE2CC;box-shadow:0 30px 80px rgba(43,33,26,.18);opacity:0;transform:scale(.97);animation:in 1.1s cubic-bezier(.2,.7,.2,1) .1s forwards}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;mix-blend-mode:multiply}
+.col{position:absolute;left:820px;top:200px;width:960px}
+.eye{font:600 24px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#6B5B4E;display:flex;align-items:center;gap:18px}
+.eye img{width:64px;height:64px}
+h2{font:400 104px/1.02 'Instrument Serif',serif;margin:34px 0 0;letter-spacing:-.01em}
+h2 em{font-style:italic;background:linear-gradient(#FFD36E,#FFD36E) no-repeat 0 88%/0% 38%;padding:0 .06em;animation:hl .8s cubic-bezier(.3,.6,.2,1) 1.6s forwards}
+.row{display:flex;gap:22px;margin-top:56px}
+.btn{font:800 34px Manrope,sans-serif;padding:26px 40px;border-radius:999px;border:2px solid #2B211A}
+.b1{background:#2B211A;color:#F7F0E4}.b2{background:#FFD36E}
+.url{margin-top:52px;font:600 40px 'IBM Plex Mono',monospace;letter-spacing:.02em}
+.f{opacity:0;transform:translateY(16px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.5s}.d2{animation-delay:.9s}.d3{animation-delay:2.4s}.d4{animation-delay:3.0s}
+@keyframes in{to{opacity:1;transform:none}} @keyframes hl{to{background-size:100% 38%}}
+</style></head><body>
+<div class="arch"><img src="../../public/brand/tristian-portrait-2026-12.jpg" alt=""></div>
+<div class="col">
+  <div class="eye f d1"><img src="../../public/brand/favicon.svg" alt="">Tristian Walker · AI in plain English</div>
+  <h2 class="f d2">Book Tristian<br>for <em>your group.</em></h2>
+  <div class="row f d3"><span class="btn b1">Book a talk</span><span class="btn b2">Free Starter Kit</span></div>
+  <div class="url f d4">tristianwalker.com</div>
+</div>
+</body></html>

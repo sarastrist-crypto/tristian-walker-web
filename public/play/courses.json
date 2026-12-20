@@ -1,0 +1,1748 @@
+{
+  "_note": "Training courses for Shortcut Climb, both editions from one file, written November 25, 2026. Sources read that day: shortcuts/windows/rounds.json and shortcuts/mac/rounds.json (round ids r1 to r15 are the same in both, every practice id exists in both), shortcuts/intro.json (the cast: grace; the hold-and-tap trick; the recital, notes and grocery scenes), shortcuts/lessons.json (level lessons and vars, repeated here unchanged so the two files never disagree), and game-kit/intro.js (quiz, ready practice and vars merge). Keys that differ by edition live in vars. WHY each course needs extended training. holding-spot: the clipboard idea is the only thing tested at every level. Picks in r1 (where did the copied words go), r2 (can you paste again), r4 (cut versus copy, miss: cut deletes it forever), r5 (highlighted recipe vanishes, fix with Undo), r3 and r6 (Undo again, Redo) and r12 on Windows (screenshots use the same spot). Players read cut as delete and do not expect each new copy to replace the last (r1 task 3 after-line). computer-keys: every key from r8 to r12 is os: true in both rounds files, so the game says the computer keeps them and the player taps them on the on-screen keyboard. They are the biggest groups (Windows key + Shift + S; Control + Shift + Command + 4; Fn + Control + an arrow) and the misses are mix-ups: r8 Tab without holding, r9 Find versus Search, r10 Left versus Right and switch versus move, Mac r11/r12 file versus clipboard. The Mac tile keys need macOS Sequoia 15 or later (mac r10). ai-moves: level 5 (r13 to r15) adds no new keys and chains 4 moves per round: select all, copy, switch, paste (r13), picture, switch, paste, question (r14), copy, switch, paste, undo (r15). One skipped or reordered move breaks the chain, and r14's misses (Help; nothing, just send it) show the question is the other half. Gentle wording throughout for readers 65 and older: every key named fully, no clock, never a rush.",
+  "cast": {},
+  "vars": {
+    "windows": {
+      "mod": "Ctrl",
+      "os": "Windows computer",
+      "edition": "Windows edition",
+      "redo": "Ctrl + Y",
+      "switchKey": "Alt",
+      "switch": "Alt + Tab",
+      "things": "windows",
+      "thing": "window",
+      "search": "Windows key + S",
+      "halfLeft": "Windows key + Left arrow",
+      "halfRight": "Windows key + Right arrow",
+      "theWindow": "a window",
+      "shotclip": "Windows key + Shift + S",
+      "snapHold": "Windows key",
+      "shotHold": "Windows key + Shift",
+      "shotTap": "S",
+      "snapNote": "When a window takes the left half, Windows offers to fill the right side.",
+      "shotMiss": "Windows key + D",
+      "shotMissWhy": "That tucks every window away. It doesn't take a picture."
+    },
+    "mac": {
+      "mod": "Command",
+      "os": "Mac",
+      "edition": "Mac edition",
+      "redo": "Shift + Command + Z",
+      "switchKey": "Command",
+      "switch": "Command + Tab",
+      "things": "apps",
+      "thing": "app",
+      "search": "Command + Space bar",
+      "halfLeft": "Fn + Control + Left arrow",
+      "halfRight": "Fn + Control + Right arrow",
+      "theWindow": "the list",
+      "shotclip": "Control + Shift + Command + 4",
+      "snapHold": "Fn + Control",
+      "shotHold": "Control + Shift + Command",
+      "shotTap": "4",
+      "snapNote": "On a Mac, these need macOS Sequoia 15 or later.",
+      "shotMiss": "Shift + Command + 4",
+      "shotMissWhy": "That saves the picture on your desktop as a file. Adding Control sends it to the clipboard instead."
+    }
+  },
+  "courses": [
+    {
+      "key": "holding-spot",
+      "title": "The hidden *holding spot*",
+      "why": "Copy, cut and paste all share one hidden spot, and once you know how it works, words stop vanishing on you.",
+      "opensAt": 2,
+      "practice": [
+        "r4",
+        "r5",
+        "r1",
+        "r2",
+        "r3",
+        "r6"
+      ],
+      "units": [
+        {
+          "key": "learn",
+          "title": "Unit 1: One spot, one thing at a time",
+          "scenes": [
+            {
+              "kind": "lesson",
+              "icon": "key",
+              "num": "Course: The holding spot",
+              "title": "One hidden spot holds *what you copy*.",
+              "lines": [
+                {
+                  "k": "a",
+                  "text": "{mod} + C copies. The original stays put, and a copy waits in the holding spot."
+                },
+                {
+                  "k": "b",
+                  "text": "{mod} + X cuts. The words lift out and wait there too."
+                },
+                {
+                  "k": "c",
+                  "text": "{mod} + V pastes whatever is waiting, as many times as you like."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Welcome to your first course! It's all about a spot you can't see, and it sits behind most of the keys you already know.",
+                  "do": [
+                    "in:card"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "Your computer calls it the clipboard, and you can think of it as a hidden holding spot."
+                },
+                {
+                  "who": "grace",
+                  "say": "{mod} + C puts a copy there, and {mod} + X lifts the words out and puts them there instead.",
+                  "do": [
+                    "in:a",
+                    "in:b"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "Then {mod} + V drops in whatever is waiting, and you can paste it again and again.",
+                  "do": [
+                    "in:c"
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "keys",
+              "doc": {
+                "label": "Email from Ellie",
+                "html": "Hi! The recital is <mark data-k=\"t1\">Saturday at 2 o'clock</mark>. See you there! <mark data-k=\"t2\">Love, Ellie</mark>"
+              },
+              "keys": [
+                {
+                  "k": "k1",
+                  "label": "{mod}"
+                },
+                {
+                  "k": "k2",
+                  "label": "C"
+                }
+              ],
+              "toast": "Each new copy takes the place of the last one.",
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Now here's the part that surprises people. That spot holds only one thing at a time."
+                },
+                {
+                  "who": "grace",
+                  "say": "Say you copy the recital time. It's now waiting there, out of sight.",
+                  "do": [
+                    "cls:t1:on",
+                    "cls:k1:down",
+                    "cls:k2:tap"
+                  ],
+                  "hold": 0.8
+                },
+                {
+                  "who": "grace",
+                  "say": "Then you copy Ellie's sign-off. Now the sign-off is waiting, and the time isn't.",
+                  "do": [
+                    "rm:t1:on",
+                    "cls:t2:on",
+                    "rm:k1:down",
+                    "in:toast"
+                  ],
+                  "hold": 0.8
+                },
+                {
+                  "who": "grace",
+                  "say": "So paste soon after you copy, and then the right words will be the ones waiting for you."
+                }
+              ]
+            },
+            {
+              "kind": "compare",
+              "ask": {
+                "who": "grace",
+                "text": "You cut a sentence, and it disappeared. Is it gone?"
+              },
+              "options": [
+                {
+                  "k": "o1",
+                  "label": "You pick",
+                  "text": "It's gone for good.",
+                  "reply": "It's held in the clipboard until you paste."
+                },
+                {
+                  "k": "o2",
+                  "label": "You pick",
+                  "text": "It's waiting, ready to paste.",
+                  "reply": "Cut moves it. Copy leaves the original in place."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Cut worries people the most, because the words disappear and it feels like they're lost.",
+                  "do": [
+                    "in:o1"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "But they aren't lost at all. They're waiting in the holding spot, so that one's a miss.",
+                  "do": [
+                    "cls:o1:rep-on",
+                    "cls:o1:miss"
+                  ],
+                  "hold": 0.8
+                },
+                {
+                  "who": "grace",
+                  "say": "Paste them wherever they belong. Use cut to move, and copy to repeat.",
+                  "do": [
+                    "in:o2",
+                    "cls:o2:rep-on",
+                    "cls:o2:best"
+                  ],
+                  "hold": 0.8
+                }
+              ]
+            },
+            {
+              "kind": "ready",
+              "title": "One spot, *one thing* at a time.",
+              "with": "grace",
+              "role": "Your guide",
+              "setup": "If something vanishes by mistake, {mod} + Z brings it right back.",
+              "button": "Back to the game",
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "And that's the whole idea! Copy or cut, then paste, and Undo is always there if you need it.",
+                  "do": [
+                    "in:card",
+                    "in:go"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "practice",
+          "title": "Unit 2: Your turn with the holding spot",
+          "scenes": [
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "You copied Ellie's recital time. You'd like it in your notes and in your calendar."
+              },
+              "q": "Can you paste it twice?",
+              "options": [
+                {
+                  "text": "Yes, until you copy something new",
+                  "right": true,
+                  "why": "The holding spot keeps it until you replace it, so you can paste it in both places."
+                },
+                {
+                  "text": "No, it's used up after one paste",
+                  "why": "It isn't used up, so you can paste it as many times as you like."
+                },
+                {
+                  "text": "Only after you restart",
+                  "why": "There's no need to restart anything. You can just paste again."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Okay, your turn! Tap the answer you'd choose, and take your time."
+                }
+              ]
+            },
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "You cut the bake sale sentence out of the church newsletter. It disappeared from the page."
+              },
+              "q": "Where are those words now?",
+              "options": [
+                {
+                  "text": "Waiting in the holding spot, ready to paste",
+                  "right": true,
+                  "why": "Cut lifts the words out and holds them for you, so put your cursor at the end, and paste."
+                },
+                {
+                  "text": "Deleted for good",
+                  "why": "That's a very common worry, but cut just holds the words until you paste them."
+                },
+                {
+                  "text": "Sent to the church office",
+                  "why": "Nothing gets sent anywhere. It all stays right there on your computer."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Now for the church newsletter, where one sentence is in the wrong place."
+                }
+              ]
+            },
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "You copied Ellie's recital time. Then you copied her sign-off, Love, Ellie. Now you paste into your notes."
+              },
+              "q": "What lands in your notes?",
+              "options": [
+                {
+                  "text": "Love, Ellie",
+                  "right": true,
+                  "why": "Each new copy takes the place of the last one, and the sign-off was copied last."
+                },
+                {
+                  "text": "Saturday at 2 o'clock",
+                  "why": "That was copied first, so the sign-off took its place."
+                },
+                {
+                  "text": "Both of them",
+                  "why": "The spot holds one thing at a time, so the newest copy is the one waiting."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "This next one's a little tricky, so let's go slowly."
+                },
+                {
+                  "who": "grace",
+                  "say": "Think about the order you copied things in, and which one came last."
+                }
+              ]
+            },
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "Aunt June's whole recipe is highlighted. You bump a key, and the recipe vanishes!"
+              },
+              "q": "What do you do?",
+              "options": [
+                {
+                  "text": "{mod} + Z, and it comes right back",
+                  "right": true,
+                  "why": "Typing over highlighted words replaces them, but Undo brings them right back."
+                },
+                {
+                  "text": "Ask Aunt June to send it again",
+                  "why": "There's no need to bother her, because Undo brings it right back."
+                },
+                {
+                  "text": "Close it and hope",
+                  "why": "Try Undo first, since it's right there and it keeps your work."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Last one for now, and this happens to everyone, so please don't worry."
+                }
+              ]
+            },
+            {
+              "kind": "ready",
+              "title": "Nicely done. *Keep it up.*",
+              "with": "grace",
+              "role": "Your guide",
+              "setup": "Practice a round now, or head back to the game. Either one helps.",
+              "button": "Back to the game",
+              "practice": true,
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "You're really getting a feel for the holding spot. Go ahead and practice it now if you'd like.",
+                  "do": [
+                    "in:card",
+                    "in:go"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "together",
+          "title": "Unit 3: Put it together",
+          "scenes": [
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "The recital time landed in your grocery list by mistake. Then you pasted it a second time. Two mistakes in a row."
+              },
+              "q": "How do you clean it up?",
+              "options": [
+                {
+                  "text": "Press {mod} + Z, then press it once more",
+                  "right": true,
+                  "why": "In most programs, each press goes back one more step, so two presses take back both pastes."
+                },
+                {
+                  "text": "Start the whole list over",
+                  "why": "There's no need to retype anything. Just press Undo again."
+                },
+                {
+                  "text": "Close the window without saving",
+                  "why": "Undo is the easier way, and it keeps all your work."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "These next two are a little harder, so take your time."
+                },
+                {
+                  "who": "grace",
+                  "say": "Here's a grocery list with a mistake in it, and it happened twice."
+                }
+              ]
+            },
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "You pressed Undo one time too many, and the doctor's time disappeared from your notes."
+              },
+              "q": "Which keys bring it back?",
+              "options": [
+                {
+                  "text": "{redo}",
+                  "right": true,
+                  "why": "Undo steps back and Redo steps forward, so Redo puts back what Undo took away."
+                },
+                {
+                  "text": "{mod} + Z",
+                  "why": "That one steps back again, and you'd like to walk forward."
+                },
+                {
+                  "text": "{mod} + V",
+                  "why": "Paste drops in what you copied, but it doesn't bring back what Undo took."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Now let's look at the other half of Undo."
+                }
+              ]
+            },
+            {
+              "kind": "steps",
+              "num": "The holding spot",
+              "head": "Five keys, *one spot*.",
+              "items": [
+                {
+                  "k": "s1",
+                  "head": "{mod} + C copies",
+                  "sub": "The original stays where it was."
+                },
+                {
+                  "k": "s2",
+                  "head": "{mod} + X cuts",
+                  "sub": "The words wait in the holding spot."
+                },
+                {
+                  "k": "s3",
+                  "head": "{mod} + V pastes",
+                  "sub": "As many times as you like, until you copy something new."
+                },
+                {
+                  "k": "s4",
+                  "head": "{mod} + Z takes it back",
+                  "sub": "Press again to go back one more step."
+                },
+                {
+                  "k": "s5",
+                  "head": "{redo} puts it back",
+                  "sub": "Redo walks forward again."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Here's everything from this course, all on one card.",
+                  "do": [
+                    "in:s1",
+                    "in:s2",
+                    "in:s3"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "And here are your two safety keys. Undo steps back, and Redo steps forward.",
+                  "do": [
+                    "in:s4",
+                    "in:s5"
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "ready",
+              "title": "You know the *holding spot*.",
+              "with": "grace",
+              "role": "Your guide",
+              "setup": "I'll check in with a few questions in a couple of days, to keep it fresh.",
+              "button": "Back to the game",
+              "practice": true,
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "And that's the whole course. You've earned this one! Practice it now, or head back to the game.",
+                  "do": [
+                    "in:card",
+                    "in:go"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "refresher": {
+        "title": "Refresher: The holding spot",
+        "scenes": [
+          {
+            "kind": "quiz",
+            "ask": {
+              "who": "grace",
+              "text": "Cut and copy both put words in the holding spot."
+            },
+            "q": "What's the difference between cut and copy?",
+            "options": [
+              {
+                "text": "Cut moves it. Copy leaves the original in place.",
+                "right": true,
+                "why": "Use cut when you want to move words, and copy when you want to repeat them."
+              },
+              {
+                "text": "There's no difference",
+                "why": "Cut takes the words out, while copy leaves them right where they were."
+              },
+              {
+                "text": "Cut deletes it forever",
+                "why": "Cut holds the words for you until you paste them."
+              }
+            ],
+            "beats": [
+              {
+                "who": "grace",
+                "say": "Welcome back! Here are three quick questions to keep it sharp."
+              }
+            ]
+          },
+          {
+            "kind": "quiz",
+            "ask": {
+              "who": "grace",
+              "text": "You copied Aunt June's whole recipe. Then you copied your appointment time, Tuesday at 10. Now you paste into a text to your sister."
+            },
+            "q": "What appears in the text?",
+            "options": [
+              {
+                "text": "Tuesday at 10",
+                "right": true,
+                "why": "The newest copy takes the place of the last one, so copy the recipe again first."
+              },
+              {
+                "text": "The whole recipe",
+                "why": "The recipe was replaced when you copied the appointment time."
+              },
+              {
+                "text": "Nothing at all",
+                "why": "Something is waiting after every copy, and here it's the appointment time."
+              }
+            ],
+            "beats": [
+              {
+                "who": "grace",
+                "say": "Next, let's think about the order again."
+              }
+            ]
+          },
+          {
+            "kind": "quiz",
+            "ask": {
+              "who": "grace",
+              "text": "You highlighted Ellie's recital time and copied it."
+            },
+            "q": "Where did the copied words go?",
+            "options": [
+              {
+                "text": "Into a hidden holding spot until you paste them",
+                "right": true,
+                "why": "That spot is called the clipboard, and it holds whatever you copied."
+              },
+              {
+                "text": "They were deleted from the email",
+                "why": "Copy never removes anything, so the email is just as it was."
+              },
+              {
+                "text": "They were sent to Ellie",
+                "why": "Nothing gets sent. Copy stays right on your computer."
+              }
+            ],
+            "beats": [
+              {
+                "who": "grace",
+                "say": "Last one, and it takes us right back to where it all started."
+              }
+            ]
+          },
+          {
+            "kind": "ready",
+            "title": "Still sharp. *Well done.*",
+            "with": "grace",
+            "role": "Your guide",
+            "setup": "Practice a round any time you like.",
+            "button": "Back to the game",
+            "practice": true,
+            "beats": [
+              {
+                "who": "grace",
+                "say": "You remembered it all, and that's what practice does. See you in the game!",
+                "do": [
+                  "in:card",
+                  "in:go"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "computer-keys",
+      "title": "The keys your *computer* keeps",
+      "why": "These keys belong to the computer itself, come in bigger groups, and are easy to mix up, so they take a little more practice.",
+      "opensAt": 3,
+      "practice": [
+        "r8",
+        "r10",
+        "r9",
+        "r12",
+        "r11"
+      ],
+      "units": [
+        {
+          "key": "learn",
+          "title": "Unit 1: Hold, tap, let go",
+          "scenes": [
+            {
+              "kind": "lesson",
+              "icon": "house",
+              "num": "Course: The computer's own keys",
+              "title": "Some keys belong to the *computer itself*.",
+              "lines": [
+                {
+                  "k": "a",
+                  "text": "{switch} hops between your open {things}."
+                },
+                {
+                  "k": "b",
+                  "text": "{search} searches your whole computer."
+                },
+                {
+                  "k": "c",
+                  "text": "{halfLeft} sends a window to the left half of the screen."
+                },
+                {
+                  "k": "d",
+                  "text": "{shotclip} takes a picture of part of the screen, ready to paste."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Welcome to this course! These keys work a little differently from the ones you already know.",
+                  "do": [
+                    "in:card"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "They belong to your computer itself. They hop between {things}, and they search your whole computer.",
+                  "do": [
+                    "in:a",
+                    "in:b"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "They also move windows around, and they can even take pictures of the screen.",
+                  "do": [
+                    "in:c",
+                    "in:d"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "In the game, you'll tap them on the big keyboard on the screen. Then after the game, try them for real."
+                }
+              ]
+            },
+            {
+              "kind": "keys",
+              "keys": [
+                {
+                  "k": "k1",
+                  "label": "{switchKey}"
+                },
+                {
+                  "k": "k2",
+                  "label": "Tab"
+                }
+              ],
+              "toast": "Let go, and that one comes to the front.",
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "The one you'll use most is {switch}, and it's in every round of level 5."
+                },
+                {
+                  "who": "grace",
+                  "say": "Hold {switchKey} down, and keep holding it. Then tap Tab once to step to the next {thing}.",
+                  "do": [
+                    "cls:k1:down",
+                    "cls:k2:tap"
+                  ],
+                  "hold": 0.8
+                },
+                {
+                  "who": "grace",
+                  "say": "Still holding? Good. Tap Tab again, and you step one further."
+                },
+                {
+                  "who": "grace",
+                  "say": "Then let go of both, because letting go is what picks it.",
+                  "do": [
+                    "rm:k1:down",
+                    "in:toast"
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "compare",
+              "ask": {
+                "who": "grace",
+                "text": "Four {things} are open. How do you reach the third?"
+              },
+              "options": [
+                {
+                  "k": "o1",
+                  "label": "You pick",
+                  "text": "Press Tab three times without holding anything",
+                  "reply": "Hold the first key the whole time."
+                },
+                {
+                  "k": "o2",
+                  "label": "You pick",
+                  "text": "Hold {switchKey}, tap Tab twice, then let go",
+                  "reply": "Each tap steps one further. Letting go picks it."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "The usual slip is letting go of {switchKey} too soon.",
+                  "do": [
+                    "in:o1"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "The held key is what makes Tab hop, so that one's a miss.",
+                  "do": [
+                    "cls:o1:rep-on",
+                    "cls:o1:miss"
+                  ],
+                  "hold": 0.8
+                },
+                {
+                  "who": "grace",
+                  "say": "So hold {switchKey} the whole time, tap Tab twice, and then let go.",
+                  "do": [
+                    "in:o2",
+                    "cls:o2:rep-on",
+                    "cls:o2:best"
+                  ],
+                  "hold": 0.8
+                }
+              ]
+            },
+            {
+              "kind": "ready",
+              "title": "Hold, tap, and *let go*.",
+              "with": "grace",
+              "role": "Your guide",
+              "setup": "Tap these keys on the screen in the game. After the game, try them for real.",
+              "button": "Back to the game",
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "These are bigger key groups, so let's go gently. Hold, tap, and let go whenever you're ready.",
+                  "do": [
+                    "in:card",
+                    "in:go"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "practice",
+          "title": "Unit 2: Your turn with the computer's keys",
+          "scenes": [
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "Your email is in front. Your photos are open too."
+              },
+              "q": "How do you hop over to your photos?",
+              "options": [
+                {
+                  "text": "Hold {switchKey}, tap Tab, then let go",
+                  "right": true,
+                  "why": "Hold the first key, tap the second, and then let go to choose."
+                },
+                {
+                  "text": "Close your email first",
+                  "why": "There's no need to close anything. You can just hop right over."
+                },
+                {
+                  "text": "Press Tab by itself",
+                  "why": "Hold {switchKey} the whole time, because that's what makes it hop."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Okay, your turn! Let's start with the hop."
+                }
+              ]
+            },
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "You'd like to find the word refill in a long email from your pharmacy."
+              },
+              "q": "Which keys look for a word inside the page you're reading?",
+              "options": [
+                {
+                  "text": "{mod} + F",
+                  "right": true,
+                  "why": "Find looks inside the page, while search looks across your whole computer."
+                },
+                {
+                  "text": "{search}",
+                  "why": "That one searches the whole computer, and Find stays on the page in front of you."
+                },
+                {
+                  "text": "{switch}",
+                  "why": "That one hops between {things}, so it doesn't look for words."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Find and search sound alike, so this one catches a lot of people."
+                }
+              ]
+            },
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "Aunt June's recipe is on the left half of the screen. Your shopping list needs the right half."
+              },
+              "q": "How would you send {theWindow} to the right half?",
+              "options": [
+                {
+                  "text": "{halfRight}",
+                  "right": true,
+                  "why": "Same keys with the other arrow, so left is for left and right is for right. {snapNote}"
+                },
+                {
+                  "text": "{halfLeft}",
+                  "why": "That one goes left, right where the recipe already is, and it's an easy slip to make."
+                },
+                {
+                  "text": "{switch}",
+                  "why": "That one hops between {things}, so it doesn't move them."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Now let's try two things side by side."
+                }
+              ]
+            },
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "A strange message popped up. You'd like a picture of it, ready to paste into an email to Sam."
+              },
+              "q": "Which keys take that picture, ready to paste?",
+              "options": [
+                {
+                  "text": "{shotclip}",
+                  "right": true,
+                  "why": "Hold the first keys, tap the last one, and drag a box. Then the picture waits on the clipboard."
+                },
+                {
+                  "text": "{shotMiss}",
+                  "why": "{shotMissWhy}"
+                },
+                {
+                  "text": "{search}",
+                  "why": "That opens search, so it doesn't take a picture."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Last one for this part, and it's the biggest key group in the game."
+                }
+              ]
+            },
+            {
+              "kind": "ready",
+              "title": "Nicely done. *Keep it up.*",
+              "with": "grace",
+              "role": "Your guide",
+              "setup": "Practice a round now, or head back to the game. Either one helps.",
+              "button": "Back to the game",
+              "practice": true,
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "These keys take a little longer to settle in, but you're doing really well. Practice it now if you like.",
+                  "do": [
+                    "in:card",
+                    "in:go"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "together",
+          "title": "Unit 3: Put it together",
+          "scenes": [
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "Four {things} are open. You're holding {switchKey}, and you've tapped Tab twice. The one you want is the next one."
+              },
+              "q": "What now?",
+              "options": [
+                {
+                  "text": "Keep holding, tap Tab once more, then let go",
+                  "right": true,
+                  "why": "Each tap steps one further, and letting go picks the one you're on."
+                },
+                {
+                  "text": "Let go, then tap Tab again",
+                  "why": "Letting go picks right away, so keep holding until you reach the one you want."
+                },
+                {
+                  "text": "Close a {thing} and start over",
+                  "why": "There's no need to close anything. One more tap gets you there."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "These next two are a little harder, so take all the time you need."
+                },
+                {
+                  "who": "grace",
+                  "say": "Now picture yourself right in the middle of a hop."
+                }
+              ]
+            },
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "You'd like to read Aunt June's recipe while you write the shopping list, with no mouse. The recipe is in front."
+              },
+              "q": "Which order works?",
+              "options": [
+                {
+                  "text": "{halfLeft}, then {switch} over to your list",
+                  "right": true,
+                  "why": "The recipe takes the left half, and then you hop over to your list."
+                },
+                {
+                  "text": "{switch} first, then {halfLeft}",
+                  "why": "That sends your list to the left, not the recipe, so move the recipe while it's in front."
+                },
+                {
+                  "text": "{search} and type recipe",
+                  "why": "Search finds apps and files, and the recipe is already open."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Now let's try two moves in a row."
+                }
+              ]
+            },
+            {
+              "kind": "steps",
+              "num": "The computer's own keys",
+              "head": "Hold the first keys, *tap the last*.",
+              "items": [
+                {
+                  "k": "s1",
+                  "head": "{switch}",
+                  "sub": "Hop between {things}. Hold, tap, let go."
+                },
+                {
+                  "k": "s2",
+                  "head": "{search}",
+                  "sub": "Search your whole computer. Type a few letters."
+                },
+                {
+                  "k": "s3",
+                  "head": "{halfLeft}",
+                  "sub": "The left half. The Right arrow sends it right."
+                },
+                {
+                  "k": "s4",
+                  "head": "{shotclip}",
+                  "sub": "Drag a box. Then {mod} + V pastes the picture."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Here's the whole course on one card.",
+                  "do": [
+                    "in:s1",
+                    "in:s2"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "Every one of them works the same way. Hold the first keys, tap the last one, and then let go.",
+                  "do": [
+                    "in:s3",
+                    "in:s4"
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "ready",
+              "title": "Your computer's keys, *learned*.",
+              "with": "grace",
+              "role": "Your guide",
+              "setup": "I'll check in with a few questions in a couple of days.",
+              "button": "Back to the game",
+              "practice": true,
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "You've worked through the hardest keys in the game, and that's something to be proud of. Practice it now, or head back to the game.",
+                  "do": [
+                    "in:card",
+                    "in:go"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "refresher": {
+        "title": "Refresher: The computer's own keys",
+        "scenes": [
+          {
+            "kind": "quiz",
+            "ask": {
+              "who": "grace",
+              "text": "Four {things} are open."
+            },
+            "q": "How do you reach the third?",
+            "options": [
+              {
+                "text": "Hold {switchKey}, tap Tab twice, then let go",
+                "right": true,
+                "why": "Each tap steps one further, and letting go picks it."
+              },
+              {
+                "text": "Close the other two first",
+                "why": "You don't need to close anything here."
+              },
+              {
+                "text": "Press Tab three times without holding anything",
+                "why": "Keep holding the first key the whole way through."
+              }
+            ],
+            "beats": [
+              {
+                "who": "grace",
+                "say": "Welcome back! Here are three quick questions to keep it sharp."
+              }
+            ]
+          },
+          {
+            "kind": "quiz",
+            "ask": {
+              "who": "grace",
+              "text": "You need the calculator, and you have no idea where it lives."
+            },
+            "q": "Which keys open a search of your whole computer?",
+            "options": [
+              {
+                "text": "{search}",
+                "right": true,
+                "why": "That searches your whole computer. Then type calc, and press Enter."
+              },
+              {
+                "text": "{mod} + F",
+                "why": "Find only looks inside the page you're reading."
+              },
+              {
+                "text": "{halfLeft}",
+                "why": "That moves a window to the left half, so it doesn't search."
+              }
+            ],
+            "beats": [
+              {
+                "who": "grace",
+                "say": "Next, let's find something on your computer."
+              }
+            ]
+          },
+          {
+            "kind": "quiz",
+            "ask": {
+              "who": "grace",
+              "text": "The recipe is on the left half already."
+            },
+            "q": "How would you send {theWindow} to the right half?",
+            "options": [
+              {
+                "text": "{halfRight}",
+                "right": true,
+                "why": "It's the same keys with the other arrow."
+              },
+              {
+                "text": "{halfLeft}",
+                "why": "That one sends it left instead."
+              },
+              {
+                "text": "{switch}",
+                "why": "That one hops between {things}, so it doesn't move them."
+              }
+            ],
+            "beats": [
+              {
+                "who": "grace",
+                "say": "Last one. Left is for left, and right is for right."
+              }
+            ]
+          },
+          {
+            "kind": "ready",
+            "title": "Still sharp. *Well done.*",
+            "with": "grace",
+            "role": "Your guide",
+            "setup": "Practice a round any time you like.",
+            "button": "Back to the game",
+            "practice": true,
+            "beats": [
+              {
+                "who": "grace",
+                "say": "You remembered every one of them! See you in the game.",
+                "do": [
+                  "in:card",
+                  "in:go"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "ai-moves",
+      "title": "Four moves to an *AI helper*",
+      "why": "Getting a letter or a picture to an AI helper takes several moves in a row, and the order matters, so it's worth practicing.",
+      "opensAt": 5,
+      "practice": [
+        "r13",
+        "r14",
+        "r15"
+      ],
+      "units": [
+        {
+          "key": "learn",
+          "title": "Unit 1: Four moves for any letter",
+          "scenes": [
+            {
+              "kind": "picture",
+              "src": "/play/assets/coach/an-older-woman-sits-at-a-kitchen-table-w-d3a886.webp",
+              "alt": "An older woman at her kitchen table with a laptop and a letter.",
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Welcome to the last course! It puts all the keys you know together, so an AI helper can explain a hard letter for you."
+                },
+                {
+                  "who": "grace",
+                  "say": "Say a letter from your insurance company is full of hard words. You won't have to retype a single one."
+                }
+              ]
+            },
+            {
+              "kind": "steps",
+              "num": "Ask AI about a letter",
+              "head": "Four moves for *any letter*.",
+              "items": [
+                {
+                  "k": "s1",
+                  "head": "{mod} + A",
+                  "sub": "Highlight the whole letter."
+                },
+                {
+                  "k": "s2",
+                  "head": "{mod} + C",
+                  "sub": "Copy it."
+                },
+                {
+                  "k": "s3",
+                  "head": "{switch}",
+                  "sub": "Hop over to your AI helper."
+                },
+                {
+                  "k": "s4",
+                  "head": "{mod} + V",
+                  "sub": "Paste the letter into the AI box."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "First, {mod} + A highlights the whole letter.",
+                  "do": [
+                    "in:s1"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "Then {mod} + C copies it into the holding spot.",
+                  "do": [
+                    "in:s2"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "After that, {switch} hops you over to your AI helper.",
+                  "do": [
+                    "in:s3"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "And {mod} + V pastes the letter right into the AI box.",
+                  "do": [
+                    "in:s4"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "Then type a question under it, like, What does this mean, in plain words? Then send it off."
+                }
+              ]
+            },
+            {
+              "kind": "compare",
+              "ask": {
+                "who": "grace",
+                "text": "You highlighted the letter, hopped over, and pasted. The wrong words came out. What went wrong?"
+              },
+              "options": [
+                {
+                  "k": "o1",
+                  "label": "You skipped",
+                  "text": "Copy",
+                  "reply": "Paste drops in whatever you copied last."
+                },
+                {
+                  "k": "o2",
+                  "label": "You do",
+                  "text": "Highlight, then copy, every time",
+                  "reply": "Then the letter is the one waiting."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Here's an easy slip to make. You highlight the letter, but you forget to copy it.",
+                  "do": [
+                    "in:o1"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "Then when you paste, you get whatever you copied last, which might be the recital time.",
+                  "do": [
+                    "cls:o1:rep-on",
+                    "cls:o1:miss"
+                  ],
+                  "hold": 0.8
+                },
+                {
+                  "who": "grace",
+                  "say": "Highlighting only marks the words, and copy is what puts them in the holding spot.",
+                  "do": [
+                    "in:o2",
+                    "cls:o2:rep-on",
+                    "cls:o2:best"
+                  ],
+                  "hold": 0.8
+                }
+              ]
+            },
+            {
+              "kind": "ready",
+              "title": "Four moves, then *one clear question*.",
+              "with": "grace",
+              "role": "Your guide",
+              "setup": "Select all, copy, switch, paste. You already know every key.",
+              "button": "Back to the game",
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "That's four moves, and then one clear question. You already know every key, so take it slowly and you'll get there.",
+                  "do": [
+                    "in:card",
+                    "in:go"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "practice",
+          "title": "Unit 2: Your turn with an AI helper",
+          "scenes": [
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "The insurance letter is open, and so is your AI helper."
+              },
+              "q": "Which order gets the letter into the AI box?",
+              "options": [
+                {
+                  "text": "{mod} + A, {mod} + C, {switch}, {mod} + V",
+                  "right": true,
+                  "why": "Select all, copy, switch, paste. Those four moves get any letter in front of AI."
+                },
+                {
+                  "text": "{switch}, {mod} + A, {mod} + C, {mod} + V",
+                  "why": "Hopping first puts you in the AI box, and then you'd highlight the wrong thing."
+                },
+                {
+                  "text": "{mod} + A, {switch}, {mod} + V",
+                  "why": "That skips Copy, so paste would drop in whatever you copied last."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Okay, your turn! Let's start with the order of the four moves."
+                }
+              ]
+            },
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "A message popped up that you don't understand. You'd like to show it to your AI helper."
+              },
+              "q": "What's a good first move?",
+              "options": [
+                {
+                  "text": "{shotclip}, and drag a box around the message",
+                  "right": true,
+                  "why": "That takes a picture and sends it straight to the clipboard. Then you hop over and paste it."
+                },
+                {
+                  "text": "Type the whole message out by hand",
+                  "why": "There's no need to retype it. AI helpers can read pictures, so it sees exactly what you saw."
+                },
+                {
+                  "text": "{search}",
+                  "why": "That searches your computer, so it won't show the message to your AI helper."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Now let's try a message you don't understand, because a picture can do the work for you."
+                }
+              ]
+            },
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "You pasted a picture of the message into the AI box."
+              },
+              "q": "What should you type under the picture?",
+              "options": [
+                {
+                  "text": "This popped up. What does it mean, and what should I click?",
+                  "right": true,
+                  "why": "Say what happened and what you want, and that gets you the best answer."
+                },
+                {
+                  "text": "Help",
+                  "why": "It can try, but one word gives it very little to go on."
+                },
+                {
+                  "text": "Nothing, just send it",
+                  "why": "Adding a sentence helps a lot."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "The picture is in, so now you ask your question."
+                }
+              ]
+            },
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "The AI helper gave you a clear answer, and you've highlighted it."
+              },
+              "q": "How do you save it in your notes?",
+              "options": [
+                {
+                  "text": "{mod} + C, {switch} to your notes, then {mod} + V",
+                  "right": true,
+                  "why": "Copy, switch, paste. The same moves work in both directions."
+                },
+                {
+                  "text": "Retype it into your notes",
+                  "why": "There's no need to retype it, because copy and paste carry it over word for word."
+                },
+                {
+                  "text": "Try to remember it",
+                  "why": "Save it where you'll find it again, and your notes will hold it for you."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Last one for this part, and it's about keeping the good answer."
+                }
+              ]
+            },
+            {
+              "kind": "ready",
+              "title": "Nicely done. *Keep it up.*",
+              "with": "grace",
+              "role": "Your guide",
+              "setup": "Practice a round now, or head back to the game. Either one helps.",
+              "button": "Back to the game",
+              "practice": true,
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "You're putting it all together now! Practice it now if you like.",
+                  "do": [
+                    "in:card",
+                    "in:go"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "together",
+          "title": "Unit 3: Put it together",
+          "scenes": [
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "You pasted the AI's answer into your notes, but it landed twice."
+              },
+              "q": "What do you press?",
+              "options": [
+                {
+                  "text": "{mod} + Z, once",
+                  "right": true,
+                  "why": "Undo takes back the last paste, and then your notes are clean."
+                },
+                {
+                  "text": "{mod} + V again",
+                  "why": "That would paste it a third time, but Undo takes one back instead."
+                },
+                {
+                  "text": "Delete your notes and start over",
+                  "why": "There's no need for that, because Undo takes back just the extra one."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "These next two are a little harder, so take all the time you need."
+                },
+                {
+                  "who": "grace",
+                  "say": "Here's a small mess right at the very end."
+                }
+              ]
+            },
+            {
+              "kind": "quiz",
+              "ask": {
+                "who": "grace",
+                "text": "The whole insurance letter is highlighted. Before you copy it, you bump a key, and the letter vanishes!"
+              },
+              "q": "What now?",
+              "options": [
+                {
+                  "text": "{mod} + Z, and it comes right back",
+                  "right": true,
+                  "why": "Typing over highlighted words replaces them. Undo brings them back, and then you copy."
+                },
+                {
+                  "text": "Copy anyway, and paste it into the AI box",
+                  "why": "The letter isn't on the page right now, so there's nothing to copy. Undo comes first."
+                },
+                {
+                  "text": "Close the letter",
+                  "why": "Undo first, since it's right there and it keeps the letter."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Now let's try a slip in the middle of the four moves."
+                }
+              ]
+            },
+            {
+              "kind": "steps",
+              "num": "Working with AI",
+              "head": "Copy, switch, paste, and *ask*.",
+              "items": [
+                {
+                  "k": "s1",
+                  "head": "Highlight and copy",
+                  "sub": "{mod} + A, then {mod} + C. Or take a picture with {shotclip}."
+                },
+                {
+                  "k": "s2",
+                  "head": "Hop over",
+                  "sub": "{switch} brings your AI helper to the front."
+                },
+                {
+                  "k": "s3",
+                  "head": "Paste",
+                  "sub": "{mod} + V drops it into the AI box."
+                },
+                {
+                  "k": "s4",
+                  "head": "Ask one clear question",
+                  "sub": "Say what happened and what you want."
+                },
+                {
+                  "k": "s5",
+                  "head": "Keep the answer",
+                  "sub": "Copy, switch, paste, and Undo if it lands twice."
+                }
+              ],
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Here's the whole course on one card.",
+                  "do": [
+                    "in:s1",
+                    "in:s2",
+                    "in:s3"
+                  ]
+                },
+                {
+                  "who": "grace",
+                  "say": "Ask one clear question, and then keep the good answer. That's most of what working with AI takes.",
+                  "do": [
+                    "in:s4",
+                    "in:s5"
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "ready",
+              "title": "You can work *with AI*.",
+              "with": "grace",
+              "role": "Your guide",
+              "setup": "I'll check in with a few questions in a couple of days, to keep it fresh.",
+              "button": "Back to the game",
+              "practice": true,
+              "beats": [
+                {
+                  "who": "grace",
+                  "say": "Look how far you've come! Practice it now, or head back to the game.",
+                  "do": [
+                    "in:card",
+                    "in:go"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "refresher": {
+        "title": "Refresher: Four moves to an AI helper",
+        "scenes": [
+          {
+            "kind": "quiz",
+            "ask": {
+              "who": "grace",
+              "text": "You've highlighted the letter and copied it."
+            },
+            "q": "What's the next move?",
+            "options": [
+              {
+                "text": "{switch} over to your AI helper",
+                "right": true,
+                "why": "Hop over first, and then {mod} + V pastes it into the AI box."
+              },
+              {
+                "text": "{mod} + V right where you are",
+                "why": "That would paste it back into the letter, so hop over to your AI helper first."
+              },
+              {
+                "text": "{mod} + A again",
+                "why": "It's already copied, so now you hop over to your AI helper."
+              }
+            ],
+            "beats": [
+              {
+                "who": "grace",
+                "say": "Welcome back! Here are three quick questions to keep it sharp."
+              }
+            ]
+          },
+          {
+            "kind": "quiz",
+            "ask": {
+              "who": "grace",
+              "text": "You'd like a good answer about a message that popped up."
+            },
+            "q": "What gets the best answer?",
+            "options": [
+              {
+                "text": "A picture of the message, plus one clear question",
+                "right": true,
+                "why": "A picture plus one clear question gets you a better answer than either one alone."
+              },
+              {
+                "text": "Just the word help",
+                "why": "It can try, but one word gives it very little to go on."
+              },
+              {
+                "text": "Just the picture, with nothing typed",
+                "why": "Adding a sentence helps a lot."
+              }
+            ],
+            "beats": [
+              {
+                "who": "grace",
+                "say": "Next, let's think about the question you ask."
+              }
+            ]
+          },
+          {
+            "kind": "quiz",
+            "ask": {
+              "who": "grace",
+              "text": "The AI's answer landed in your notes twice."
+            },
+            "q": "Which keys take one back?",
+            "options": [
+              {
+                "text": "{mod} + Z",
+                "right": true,
+                "why": "Undo takes back the last paste, and then your notes are clean."
+              },
+              {
+                "text": "{redo}",
+                "why": "Redo walks forward, and you'd like to step back."
+              },
+              {
+                "text": "{mod} + C",
+                "why": "Copy only holds a copy, so it doesn't take anything away."
+              }
+            ],
+            "beats": [
+              {
+                "who": "grace",
+                "say": "Last one, and it's all about the safety net."
+              }
+            ]
+          },
+          {
+            "kind": "ready",
+            "title": "Still sharp. *Well done.*",
+            "with": "grace",
+            "role": "Your guide",
+            "setup": "Practice a round any time you like.",
+            "button": "Back to the game",
+            "practice": true,
+            "beats": [
+              {
+                "who": "grace",
+                "say": "You remembered it all! Copy, switch, paste, and ask. See you in the game.",
+                "do": [
+                  "in:card",
+                  "in:go"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

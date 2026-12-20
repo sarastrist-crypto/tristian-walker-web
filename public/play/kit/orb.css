@@ -1,0 +1,58 @@
+/* The guide orb for the Doorway training pieces (Agent Line, Listing Line, the FSBO game plan).
+   Same sphere, palette and motion as the orb on doorwaytour.com (doorwaytour/orb-guide.css),
+   so it is one orb everywhere. Built by orb.js only when motion is on. Everything here is
+   decoration: aria-hidden, no pointer events, and nothing here changes layout. */
+
+.cwo-layer{position:fixed;inset:0;z-index:2147483100;pointer-events:none;overflow:hidden;contain:strict}
+.cwo-orb{position:absolute;left:0;top:0;width:46px;height:46px;will-change:transform,opacity;opacity:0}
+.cwo-orb .orb{position:absolute;inset:0;animation:cwo-float 3.6s ease-in-out infinite}
+.cwo-orb .orb i{position:absolute;inset:0;border-radius:50%;
+  background:url(/play/kit/orby.webp) center/cover no-repeat,radial-gradient(circle at 32% 28%,#FFFBF4 0 9%,#FFF1C4 18%,#FFD36E 38%,#D36544 70%,#883820 100%);
+  box-shadow:inset -6px -8px 14px rgba(43, 33, 26,.45),0 0 14px rgba(255, 197, 61,.9),0 0 34px rgba(192, 80, 45,.8),0 0 60px rgba(192, 80, 45,.35)}
+.cwo-orb .orb b{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(255, 214, 107,.55),rgba(192, 80, 45,.18) 45%,rgba(192, 80, 45,0) 70%);animation:cwo-breathe 2.4s ease-in-out infinite}
+.cwo-orb .orb u{position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,rgba(255, 255, 255,.95) 74%,rgba(255, 197, 61,.9) 80%,transparent 88%);
+  -webkit-mask:radial-gradient(circle,transparent 62%,#000 64% 70%,transparent 72%);mask:radial-gradient(circle,transparent 62%,#000 64% 70%,transparent 72%);animation:cwo-spin 2.8s linear infinite}
+.cwo-orb .orb s{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#FFE29A;box-shadow:0 0 8px #FFD36E;
+  animation:cwo-mote 3.2s linear infinite;text-decoration:none}
+.cwo-orb .orb s+s{width:4px;height:4px;background:#FFFBF4;animation-duration:4.4s;animation-direction:reverse}
+.cwo-orb::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255, 214, 107,.95);opacity:0}
+.cwo-orb.cwo-burst::after{animation:cwo-burst .65s cubic-bezier(.2,.7,.2,1)}
+.cwo-tr{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px;border-radius:50%;opacity:0;will-change:transform,opacity;
+  background:radial-gradient(circle,rgba(255, 236, 180,.95),rgba(255, 197, 61,.45) 40%,rgba(192, 80, 45,.15) 62%,rgba(192, 80, 45,0) 72%)}
+@keyframes cwo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes cwo-breathe{0%,100%{transform:scale(.8);opacity:.5}50%{transform:scale(1.18);opacity:1}}
+@keyframes cwo-spin{to{transform:rotate(360deg)}}
+@keyframes cwo-mote{from{transform:rotate(0deg) translateX(31px)}to{transform:rotate(360deg) translateX(31px)}}
+@keyframes cwo-burst{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(2.6)}}
+
+/* The door: two navy leaves with raised panels, brass pulls and a gold seam, the same door
+   the chapters on doorwaytour.com open. Fixed over the whole screen on a game's way in,
+   or over a film's stage between scenes (never over its captions). */
+.cwo-door{position:absolute;inset:0;z-index:30;pointer-events:none;display:flex;overflow:hidden;perspective:1700px;perspective-origin:50% 40%}
+.cwo-door.cwo-fixed{position:fixed;z-index:2147483050}
+.cwo-door i{position:relative;flex:1;height:100%;background-color:#2B211A;
+  background-image:radial-gradient(70% 40% at 100% 0%,rgba(192, 80, 45,.22),transparent 70%),linear-gradient(90deg,#291F17,#2B211A 70%,#443427);
+  transform-origin:0 50%;transform:none;backface-visibility:hidden;box-shadow:inset -1px 0 0 rgba(255, 255, 255,.1);
+  transition:transform 1s cubic-bezier(.2,.75,.2,1),opacity .45s ease .55s}
+.cwo-door i+i{background-image:radial-gradient(70% 40% at 0% 0%,rgba(192, 80, 45,.22),transparent 70%),linear-gradient(270deg,#291F17,#2B211A 70%,#443427);
+  transform-origin:100% 50%;box-shadow:inset 1px 0 0 rgba(255, 255, 255,.1)}
+.cwo-door i::before{content:"";position:absolute;left:clamp(12px,4vw,40px);right:clamp(12px,4vw,40px);top:14%;height:34%;
+  border-radius:8px;border:1px solid rgba(226, 197, 154,.14);box-shadow:inset 0 0 0 6px rgba(255, 255, 255,.02),inset 0 18px 30px -20px rgba(0, 0, 0,.6)}
+.cwo-door i::after{content:"";position:absolute;right:12px;top:48%;width:5px;height:38px;margin-top:-19px;border-radius:4px;
+  background:linear-gradient(180deg,#FFE596,#FFD36E 50%,#B9800F);box-shadow:0 0 12px rgba(255, 197, 61,.45)}
+.cwo-door i+i::after{right:auto;left:12px}
+.cwo-door .cwo-seam{position:absolute;left:50%;top:0;width:2px;height:100%;margin-left:-1px;opacity:.7;
+  background:linear-gradient(180deg,#FFE596,#FFD36E 30%,rgba(255, 197, 61,0));box-shadow:0 0 18px 4px rgba(255, 197, 61,.35);transition:opacity .3s ease}
+.cwo-door::after{content:"";position:absolute;left:50%;top:-10%;width:70%;height:70%;margin-left:-35%;opacity:0;
+  background:radial-gradient(closest-side,rgba(255, 240, 200,.85),rgba(255, 197, 61,.28) 45%,rgba(255, 197, 61,0))}
+.cwo-door.cwo-open{visibility:hidden;transition:visibility 0s linear 1.05s}
+.cwo-door.cwo-open i{transform:rotateY(-100deg);opacity:0}
+.cwo-door.cwo-open i+i{transform:rotateY(100deg)}
+.cwo-door.cwo-open .cwo-seam{opacity:0}
+.cwo-door.cwo-open::after{animation:cwo-bloom .8s ease-out}
+.cwo-door.cwo-now,.cwo-door.cwo-now *,.cwo-door.cwo-now::after{transition:none !important;animation:none !important}
+@keyframes cwo-bloom{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){.cwo-layer,.cwo-door{display:none !important}}
+html[data-motion="off"] .cwo-layer,html[data-motion="off"] .cwo-door{display:none !important}
+@media print{.cwo-layer,.cwo-door{display:none !important}}

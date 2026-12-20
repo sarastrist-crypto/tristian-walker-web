@@ -1,0 +1,30 @@
+/* Tristian Walker edition: the rules a colour swap cannot reach. Linked last on
+   every /play/ page by scripts/games/sync.mjs. Instrument Serif ships one weight,
+   so headings sit at 400 rather than a faked bold. */
+h1, h2, h3, .title, [class*="title"] h1 { font-weight: 400 !important; letter-spacing: -0.01em; }
+em { color: #BF4E2C; }
+:root[data-theme="dark"] em { color: #FFD36E; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) em { color: #FFD36E; } }
+/* The intro's ".ix button { color: inherit }" beats ".ix-go", so in dark mode the
+   honey buttons took the light page ink. Present in the original edition too
+   (December 5, 2026); fixed here by restoring the accent ink on accent fills. */
+.ix .ix-go, .ix .ix-part small, .ix .ix-lessonbtn .go { color: var(--ix-acc-ink); }
+/* Hero cards: the honey glow in the corner sat behind light text at under 4.5:1
+   on the warm palette (measured on rendered pixels, December 5, 2026). Same
+   picture, a softer glow and a deeper end colour, so every hero line clears it. */
+.hero { background: radial-gradient(120% 90% at 100% 0%, rgba(255, 197, 61, .2), transparent 50%), linear-gradient(150deg, #2B211A 0%, #7A3220 55%, #A2412A 100%); }
+.bx-head { background: radial-gradient(90% 80% at 100% 0%, rgba(255, 197, 61, .2), transparent 50%), radial-gradient(70% 70% at 0% 100%, rgba(191, 78, 44, .3), transparent 60%), linear-gradient(155deg, #2B211A 0%, #7A3220 58%, #A2412A 100%); }
+.pg-head { background: radial-gradient(90% 80% at 100% 0%, rgba(255, 197, 61, .2), transparent 50%), linear-gradient(155deg, #2B211A 0%, #7A3220 60%, #A2412A 100%); }
+/* Text selection stays BLUE. It stands for a real Mac, Windows or phone
+   selection, which is blue on the learner's own screen, and the recorded
+   narration says "it turns blue". So it is exempt from the warm palette. */
+:root { --hl: #BFE0FF; --hl-ink: #0E2638; }
+:root[data-theme="dark"] { --hl: #2C5F8E; --hl-ink: #FFFFFF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hl: #2C5F8E; --hl-ink: #FFFFFF; } }
+mark.on, .mk.on { background: #BFDDF7 !important; color: #0E2638 !important; }
+/* Progress you can see (Terra, December 5): round dots and the intro bars were
+   too faint on cream for older eyes. */
+.dots i { background: transparent; box-shadow: inset 0 0 0 2px rgba(43, 33, 26, .45); }
+.dots i.done { background: #BF4E2C; box-shadow: none; }
+.dots i.now { background: #FFD36E; box-shadow: inset 0 0 0 2px #2B211A, 0 0 0 4px rgba(255, 211, 110, .45); }
+.ix-bars i { background: rgba(127, 110, 95, .35); background: color-mix(in srgb, var(--ix-ink) 32%, transparent); height: 6px; }
