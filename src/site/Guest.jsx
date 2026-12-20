@@ -52,7 +52,7 @@ export default function Guest() {
             <p className="eyebrow">Podcast guest sheet</p>
             <h1 id="gs-h1" className="gs-h1">Tristian Walker</h1>
             <p className="gs-series">
-              <em className="gs-series-em">AI in Plain English.</em> AI on your time, to ease the second shift and give you back more Sundays.
+              <em className="gs-series-em">Job-Sized AI with Tristian.</em> AI on your time, to ease the second shift and give you back more Sundays.
             </p>
             <p className="gs-lede">
               He teaches one chore per short video, for owners who run small service businesses.
@@ -99,7 +99,7 @@ export default function Guest() {
               small service businesses: custom websites, a field-service CRM, and a GPS-and-photo
               proof-of-service app used by pool-service crews. In the last year and a half, he has built
               custom software for more than 80 industry verticals with today’s leading AI models. His
-              series, <em>AI in Plain English</em>, takes one chore at a time and shows owners how to hand
+              series, <em>Job-Sized AI with Tristian</em>, takes one chore at a time and shows owners how to hand
               it off. He started in the back of the house at Outback Steakhouse. He spent nearly 20 years
               in restaurants, finishing as senior bar manager at Roy’s in Tampa. Then came close to two
               decades in hearing and vision care, building provider networks and leading sales. From
@@ -145,8 +145,8 @@ export default function Guest() {
             </div>
           </Reveal>
           <Reveal delay={120} className="gs-ep-media">
-            <a href={EP1} target="_blank" rel="noreferrer" className="gs-poster" aria-label="Watch episode 1 of AI in Plain English">
-              <img src="/uploads/episode-1-tile.jpg" alt="Talk your quote into your phone. Episode 1 of AI in Plain English" width="1600" height="900" loading="lazy" />
+            <a href={EP1} target="_blank" rel="noreferrer" className="gs-poster" aria-label="Watch episode 1 of Job-Sized AI">
+              <img src="/uploads/episode-1-job-sized.jpg" alt="Talk your quote into your phone. Episode 1 of Job-Sized AI" width="1280" height="720" loading="lazy" />
               <span className="gs-play" aria-hidden>
                 <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
               </span>
