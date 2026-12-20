@@ -48,7 +48,7 @@ export function welcomeEmail({ first, site, unsubscribeUrl, mailingAddress }) {
 <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.card}" style="background-color:${C.card};border-collapse:collapse;max-width:600px;border:1px solid ${C.rule};"><tbody>
 ${cell('', { bg: C.marker, pad: '0', extra: 'height:8px;font-size:0;line-height:0;' })}
 ${cell(`<img src="${site}/brand/apple-touch-icon.png" width="44" height="44" alt="TW" style="display:block;border:0;border-radius:10px;">`, { pad: '22px 28px 8px 28px' })}
-${cell('Tristian Walker · AI in Plain English', { pad: '4px 28px 4px 28px', color: C.slate, size: 13, weight: 700 })}
+${cell('Tristian Walker · Job-Sized AI with Tristian', { pad: '4px 28px 4px 28px', color: C.slate, size: 13, weight: 700 })}
 ${cell(`Thank you${name ? `, ${esc(name)}` : ''}.`, { pad: '6px 28px 12px 28px', size: 34, family: SERIF, extra: 'line-height:1.1;' })}
 ${cell("We’ve got your information, and we’re looking forward to supporting you as you go. Here are the basics of your AI Starter Kit:", { size: 17 })}
 ${item('Start with your phone or computer', 'Pick iPhone, iPad, Android, Mac or Windows, and begin with the first guide.', kit, 'Open the Starter Kit')}

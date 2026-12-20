@@ -24,7 +24,7 @@ export default function Footer() {
           </div>
           <div>
             <p className="foot-k">Elsewhere</p>
-            <a className="foot-a" href={SHOW} target="_blank" rel="noreferrer">AI in Plain English</a>
+            <a className="foot-a" href={SHOW} target="_blank" rel="noreferrer">Job-Sized AI with Tristian</a>
             <a className="foot-a" href="https://cobbledworks.com" target="_blank" rel="noreferrer">CobbledWorks</a>
             <a className="foot-a" href="https://doorwaytour.com" target="_blank" rel="noreferrer">Doorway Tour</a>
           </div>
