@@ -1,16 +1,14 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { EP1, SHOW, Reveal } from './useOn';
 
-// ─── Episode 1 ──────────────────────────────────────────────────────────
-// Paste the YouTube link here once episode 1 is public. Any normal YouTube
-// URL works (watch?v=, youtu.be/, or /embed/). Empty string shows the
-// placeholder band instead of the player.
-const EPISODE_1_URL = '';
-
+// The podcast guest sheet, at /guest. Everything a host needs on one page:
+// who he is, the bios to read aloud, the segments, an episode to watch,
+// questions to ask, and how to book him. Copy is his, unchanged.
 const BOOKING_EMAIL = 'tristian@cobbledworks.com';
+const BOOKING_MAIL = `mailto:${BOOKING_EMAIL}?subject=Podcast%20booking`;
 const BOOKING_PHONE_DISPLAY = '813-955-6273';
 const BOOKING_PHONE_TEL = '+18139556273';
+const HEADSHOT = '/brand/tristian-portrait-2026-12.jpg';
 
 const SEGMENTS = [
   {
@@ -38,355 +36,284 @@ const QUESTIONS = [
   'Which chore should a listener try first this week?',
 ];
 
-function toEmbed(url) {
-  if (!url) return '';
-  const m = url.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{6,})/);
-  return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : '';
-}
-
-export default function GuestSheet() {
-  const reduce = useReducedMotion();
-
+export default function Guest() {
   useEffect(() => {
     const prev = document.title;
     document.title = 'Tristian Walker, Podcast Guest Sheet';
-    window.scrollTo(0, 0);
     return () => { document.title = prev; };
   }, []);
 
-  const rise = (delay = 0) => (reduce
-    ? { initial: false }
-    : {
-      initial: { opacity: 0, y: 18 },
-      whileInView: { opacity: 1, y: 0 },
-      viewport: { once: true, margin: '-40px' },
-      transition: { duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] },
-    });
-
-  const embed = toEmbed(EPISODE_1_URL);
-
   return (
     <div className="gs">
-      <header className="gs-top">
-        <div className="wrap gs-top__inner">
-          <Link to="/" className="gs-top__name">Tristian Walker</Link>
-          <a className="gs-top__book" href={`mailto:${BOOKING_EMAIL}?subject=Podcast%20booking`}>Book him</a>
-        </div>
-      </header>
+      {/* 1. Hero */}
+      <section className="gs-hero" aria-labelledby="gs-h1">
+        <div className="wrap gs-hero-grid">
+          <div className="gs-hero-copy">
+            <p className="eyebrow">Podcast guest sheet</p>
+            <h1 id="gs-h1" className="gs-h1">Tristian Walker</h1>
+            <p className="gs-series">
+              <em className="gs-series-em">AI in Plain English.</em> AI on your time, to ease the second shift and give you back more Sundays.
+            </p>
+            <p className="gs-lede">
+              He teaches one chore per short video, for owners who run small service businesses.
+              Window cleaning, pressure washing, pool service, home services. He’s a teacher, and
+              he has nothing to sell your listeners.
+            </p>
+            <div className="gs-ctas">
+              <a href={BOOKING_MAIL} className="btn btn-ink">Book Tristian <span className="arrow" aria-hidden>→</span></a>
+              <a href={HEADSHOT} className="btn btn-line" download>Download headshot</a>
+            </div>
+          </div>
 
-      <main>
-        {/* 1. Hero */}
-        <section className="gs-hero">
-          <div className="wrap gs-hero__grid">
-            <motion.div {...rise(0)} className="gs-hero__text">
-              <div className="eyebrow">Podcast guest sheet</div>
-              <h1 className="gs-hero__title">Tristian Walker</h1>
-              <p className="gs-hero__series">
-                <em>AI in Plain English.</em> AI on your time, to ease the second shift and give you back more Sundays.
-              </p>
-              <p className="gs-hero__lede">
-                He teaches one chore per short video, for owners who run small service businesses.
-                Window cleaning, pressure washing, pool service, home services. He's a teacher, and
-                he has nothing to sell your listeners.
-              </p>
-              <div className="gs-hero__actions">
-                <a className="btn btn-primary" href={`mailto:${BOOKING_EMAIL}?subject=Podcast%20booking`}>Book Tristian</a>
-                <a className="gs-link" href="/brand/tristian-portrait-new.jpg" download>Download headshot</a>
-              </div>
-            </motion.div>
-            <motion.figure {...rise(0.1)} className="gs-hero__portrait">
+          <div className="gs-visual">
+            <div className="gs-frame">
               <img
-                src="/brand/tristian-portrait-new.jpg"
+                src="/brand/tristian-portrait-2026-12-hero.jpg?v=3"
                 alt="Portrait of Tristian Walker"
-                width="560"
-                height="700"
+                width="1320"
+                height="1379"
+                fetchpriority="high"
               />
-            </motion.figure>
-          </div>
-        </section>
-
-        {/* 2. Bios */}
-        <section className="gs-section" id="bio">
-          <div className="wrap gs-narrow">
-            <motion.div {...rise()}>
-              <div className="eyebrow">Short bio</div>
-              <p className="gs-bio gs-bio--short">
-                Tristian Walker teaches small business owners how to hand everyday chores to AI. He is
-                the founder of CobbledWorks, which builds software for small service businesses. Before
-                that he spent nearly 20 years in restaurants and close to two decades in health care,
-                building provider networks and leading sales. He is the author of <em>The Quiet Line</em>.
-              </p>
-            </motion.div>
-
-            <motion.div {...rise(0.05)} className="gs-long">
-              <div className="eyebrow">Long bio, to read aloud</div>
-              <p className="gs-bio">
-                Tristian Walker is the founder and CEO of CobbledWorks. His company builds software for
-                small service businesses: custom websites, a field-service CRM, and a GPS-and-photo
-                proof-of-service app used by pool-service crews. In the last year and a half, he has built
-                custom software for more than 80 industry verticals with today's leading AI models. His
-                series, <em>AI in Plain English</em>, takes one chore at a time and shows owners how to hand
-                it off. He started in the back of the house at Outback Steakhouse. He spent nearly 20 years
-                in restaurants, finishing as senior bar manager at Roy's in Tampa. Then came close to two
-                decades in hearing and vision care, building provider networks and leading sales. From
-                2011 to 2019, he taught continuing education across the country for Sonova. He is the
-                author of <em>The Quiet Line</em>, a book on professional presence. He has also sung
-                professionally for more than 25 years, at Carnegie Hall and the Sydney Opera House. He
-                lives in Valrico, Florida.
-              </p>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* 3. Segments */}
-        <section className="gs-section gs-section--warm">
-          <div className="wrap">
-            <motion.div {...rise()} className="gs-head">
-              <div className="eyebrow">Segments you can book</div>
-              <h2 className="gs-h2">Three chores. <em>One each.</em></h2>
-            </motion.div>
-            <div className="gs-cards">
-              {SEGMENTS.map((s, i) => (
-                <motion.article key={s.num} {...rise(i * 0.06)} className="gs-card">
-                  <span className="gs-card__num">{s.num}</span>
-                  <h3 className="gs-card__title">{s.title}</h3>
-                  <p className="gs-card__body">{s.body}</p>
-                </motion.article>
-              ))}
             </div>
           </div>
-        </section>
-
-        {/* 4. Episode slot */}
-        <section className="gs-section">
-          <div className="wrap gs-narrow">
-            <motion.div {...rise()}>
-              <div className="eyebrow">Episode 1</div>
-              <h2 className="gs-h2">Watch him <em>teach one.</em></h2>
-            </motion.div>
-          </div>
-          {embed ? (
-            <div className="wrap gs-narrow">
-              <div className="gs-video">
-                <iframe
-                  src={embed}
-                  title="AI in Plain English, episode 1"
-                  loading="lazy"
-                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            </div>
-          ) : (
-            <div className="gs-needs" role="note">
-              [[ NEEDS YOU: EPISODE 1 YOUTUBE LINK ONCE POSTED ]]
-            </div>
-          )}
-        </section>
-
-        {/* 5. Suggested questions */}
-        <section className="gs-section gs-section--warm">
-          <div className="wrap gs-narrow">
-            <motion.div {...rise()}>
-              <div className="eyebrow">Suggested questions</div>
-              <h2 className="gs-h2">Five to <em>get him going.</em></h2>
-            </motion.div>
-            <ol className="gs-questions">
-              {QUESTIONS.map((q, i) => (
-                <motion.li key={q} {...rise(i * 0.04)}>
-                  <span className="gs-questions__num">{i + 1}</span>
-                  <span>{q}</span>
-                </motion.li>
-              ))}
-            </ol>
-          </div>
-        </section>
-        {/* 6. Booking (last, so the page ends on how to reach him) */}
-        <section className="gs-book">
-          <div className="wrap gs-narrow">
-            <motion.div {...rise()}>
-              <div className="eyebrow gs-book__eyebrow">Booking</div>
-              <h2 className="gs-book__title">Want him on <em>your show?</em></h2>
-              <p className="gs-book__lede">Email or call to set a date.</p>
-              <div className="gs-book__rows">
-                <a className="gs-book__row" href={`mailto:${BOOKING_EMAIL}?subject=Podcast%20booking`}>
-                  <span className="gs-book__label">Email</span>
-                  <span className="gs-book__value">{BOOKING_EMAIL}</span>
-                </a>
-                <a className="gs-book__row" href={`tel:${BOOKING_PHONE_TEL}`}>
-                  <span className="gs-book__label">Phone</span>
-                  <span className="gs-book__value">{BOOKING_PHONE_DISPLAY}</span>
-                </a>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-      </main>
-
-      <footer className="gs-foot">
-        <div className="wrap gs-foot__inner">
-          <span>Tristian Walker</span>
-          <Link to="/">Back to home</Link>
         </div>
-      </footer>
+      </section>
+
+      {/* 2. Bios */}
+      <section className="section gs-bios" id="bio" aria-labelledby="gs-bio-h">
+        <div className="wrap gs-bios-grid">
+          <Reveal className="gs-short">
+            <p id="gs-bio-h" className="eyebrow">Short bio</p>
+            <p className="gs-short-p">
+              Tristian Walker teaches small business owners how to hand everyday chores to AI. He is
+              the founder of CobbledWorks, which builds software for small service businesses. Before
+              that he spent nearly 20 years in restaurants and close to two decades in health care,
+              building provider networks and leading sales. He is the author of <em>The Quiet Line</em>.
+            </p>
+          </Reveal>
+
+          <Reveal delay={120} className="gs-long">
+            <p className="gs-label"><span className="gs-dot" aria-hidden />Long bio, to read aloud</p>
+            <p className="gs-long-p">
+              Tristian Walker is the founder and CEO of CobbledWorks. His company builds software for
+              small service businesses: custom websites, a field-service CRM, and a GPS-and-photo
+              proof-of-service app used by pool-service crews. In the last year and a half, he has built
+              custom software for more than 80 industry verticals with today’s leading AI models. His
+              series, <em>AI in Plain English</em>, takes one chore at a time and shows owners how to hand
+              it off. He started in the back of the house at Outback Steakhouse. He spent nearly 20 years
+              in restaurants, finishing as senior bar manager at Roy’s in Tampa. Then came close to two
+              decades in hearing and vision care, building provider networks and leading sales. From
+              2011 to 2019, he taught continuing education across the country for Sonova. He is the
+              author of <em>The Quiet Line</em>, a book on professional presence. He has also sung
+              professionally for more than 25 years, at Carnegie Hall and the Sydney Opera House. He
+              lives in Valrico, Florida.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 3. Segments */}
+      <section className="section gs-segs" aria-labelledby="gs-seg-h">
+        <div className="wrap">
+          <Reveal className="gs-head">
+            <p className="eyebrow">Segments you can book</p>
+            <h2 id="gs-seg-h" className="gs-h2">Three chores. <em>One each.</em></h2>
+          </Reveal>
+          <ol className="gs-cards">
+            {SEGMENTS.map((s, i) => (
+              <Reveal as="li" key={s.num} delay={i * 90} className="gs-seg">
+                <article className="gs-card">
+                  <span className="gs-card-n" aria-hidden>{s.num}</span>
+                  <h3 className="gs-card-t">{s.title}</h3>
+                  <p className="gs-card-b">{s.body}</p>
+                </article>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 4. Episode */}
+      <section className="section on-ink gs-ep" aria-labelledby="gs-ep-h">
+        <div className="wrap gs-ep-grid">
+          <Reveal className="gs-ep-copy">
+            <p className="eyebrow">Episode 1</p>
+            <h2 id="gs-ep-h" className="gs-h2 gs-ep-h">Watch him <em>teach one.</em></h2>
+            <div className="gs-ep-ctas">
+              <a href={EP1} className="btn btn-marker" target="_blank" rel="noreferrer">Watch episode 1 <span className="arrow" aria-hidden>→</span></a>
+              <a href={SHOW} className="btn btn-line gs-ep-all" target="_blank" rel="noreferrer">All episodes</a>
+            </div>
+          </Reveal>
+          <Reveal delay={120} className="gs-ep-media">
+            <a href={EP1} target="_blank" rel="noreferrer" className="gs-poster" aria-label="Watch episode 1 of AI in Plain English">
+              <img src="/uploads/episode-1-tile.jpg" alt="Talk your quote into your phone. Episode 1 of AI in Plain English" width="1600" height="900" loading="lazy" />
+              <span className="gs-play" aria-hidden>
+                <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+              </span>
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 5. Suggested questions */}
+      <section className="section gs-qs" aria-labelledby="gs-q-h">
+        <div className="wrap gs-qs-grid">
+          <Reveal className="gs-qs-head">
+            <p className="eyebrow">Suggested questions</p>
+            <h2 id="gs-q-h" className="gs-h2">Five to <em>get him going.</em></h2>
+          </Reveal>
+          <ol className="gs-qlist">
+            {QUESTIONS.map((q, i) => (
+              <Reveal as="li" key={q} delay={i * 70} className="gs-q">
+                <span className="gs-q-n" aria-hidden>{i + 1}</span>
+                <p>{q}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 6. Booking, last, so the page ends on how to reach him */}
+      <section className="section gs-book" aria-labelledby="gs-book-h">
+        <div className="wrap">
+          <Reveal className="gs-book-card">
+            <div className="gs-book-copy">
+              <p className="eyebrow">Booking</p>
+              <h2 id="gs-book-h" className="gs-h2">Want him on <em>your show?</em></h2>
+              <p className="gs-book-lede">Email or call to set a date.</p>
+            </div>
+            <div className="gs-rows">
+              <a className="gs-row" href={BOOKING_MAIL}>
+                <span className="gs-row-k">Email</span>
+                <span className="gs-row-v">{BOOKING_EMAIL}</span>
+                <span className="gs-row-a" aria-hidden>→</span>
+              </a>
+              <a className="gs-row" href={`tel:${BOOKING_PHONE_TEL}`}>
+                <span className="gs-row-k">Phone</span>
+                <span className="gs-row-v">{BOOKING_PHONE_DISPLAY}</span>
+                <span className="gs-row-a" aria-hidden>→</span>
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       <style>{`
-        .gs { background: var(--bg-base); color: var(--text-main); overflow-x: hidden; }
-        .gs-top {
-          position: sticky; top: 0; z-index: 20;
-          background: rgba(248,245,239,0.88);
-          backdrop-filter: blur(12px) saturate(140%);
-          -webkit-backdrop-filter: blur(12px) saturate(140%);
-          border-bottom: 1px solid rgba(188,116,78,0.18);
-        }
-        .gs-top__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
-        .gs-top__name {
-          font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem;
-          text-decoration: none; color: var(--text-main);
-          display: inline-flex; align-items: center; min-height: 44px;
-        }
-        .gs-top__book {
-          display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
-          padding: 0 1.1rem; border-radius: 6px; text-decoration: none;
-          font-weight: 700; font-size: 0.9rem; color: var(--accent-deep);
-          border: 1px solid rgba(188,116,78,0.45);
-          transition: background .25s ease, color .25s ease, transform .25s ease;
-        }
-        .gs-top__book:hover { background: var(--accent-primary); color: #fff; transform: translateY(-1px); }
+        .gs { overflow-x: clip; }
+        .gs-h2 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); margin: 1.2rem 0 0; }
+        .gs-h2 em { color: var(--signal); }
 
-        .gs-hero {
-          padding: 5rem 0 5rem;
-          background:
-            radial-gradient(ellipse 1100px 560px at 50% 0%, rgba(216,154,92,0.18), transparent 70%),
-            radial-gradient(ellipse 700px 460px at 90% 70%, rgba(188,116,78,0.10), transparent 70%),
-            linear-gradient(180deg, var(--bg-parchment) 0%, var(--bg-base) 100%);
-        }
-        .gs-hero__grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: center; }
-        .gs-hero__title { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 1.25rem; }
-        .gs-hero__series {
-          font-family: var(--font-heading); font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-          line-height: 1.45; color: var(--text-main); margin-bottom: 1.25rem;
-        }
-        .gs-hero__series em { color: var(--accent-primary); font-style: italic; font-weight: 700; }
-        .gs-hero__lede { font-size: 1.08rem; line-height: 1.7; max-width: 560px; }
-        .gs-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.75rem; margin-top: 2rem; }
-        .gs-link {
-          display: inline-flex; align-items: center; min-height: 44px;
-          font-weight: 700; color: var(--accent-deep); text-decoration: underline;
-          text-decoration-color: rgba(188,116,78,0.4); text-underline-offset: 5px;
-          transition: text-decoration-color .25s ease;
-        }
-        .gs-link:hover { text-decoration-color: var(--accent-primary); }
-        .gs-hero__portrait { margin: 0; position: relative; }
-        .gs-hero__portrait::before {
-          content: ''; position: absolute; inset: 18px -18px -18px 18px;
-          border: 1px solid rgba(188,116,78,0.35); border-radius: 10px; z-index: 0;
-        }
-        .gs-hero__portrait img {
-          position: relative; z-index: 1; display: block; width: 100%; height: auto;
-          aspect-ratio: 4 / 5; object-fit: cover;
-          border-radius: 10px; box-shadow: var(--shadow-warm);
-        }
+        /* Hero: ruled paper, the portrait in an arch with a honey glow. */
+        .gs-hero { padding: clamp(2rem, 5vw, 4.5rem) 0 clamp(4rem, 8vw, 7rem); position: relative; overflow: hidden; }
+        .gs-hero::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+          background-image: linear-gradient(var(--rule) 1px, transparent 1px);
+          background-size: 100% 44px; opacity: .45;
+          -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 60%, transparent);
+                  mask-image: linear-gradient(180deg, transparent, #000 20%, #000 60%, transparent); }
+        .gs-hero-grid { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+        .gs-h1 { font-size: clamp(3.4rem, 7.4vw, 7.2rem); margin: 1.4rem 0 1.4rem; letter-spacing: -0.03em; }
+        .gs-series { font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.3; max-width: 24em; margin-bottom: 1.4rem; }
+        .gs-series-em { font-style: italic; background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 84% / 0% 36%; padding: 0 .06em; margin: 0 -.06em;
+          -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: gsSweep 1.1s .45s var(--ease) forwards; }
+        @keyframes gsSweep { to { background-size: 100% 36%; } }
+        .gs-lede { font-size: clamp(1.1rem, 1.5vw, 1.25rem); line-height: 1.65; color: var(--slate); max-width: 32em; }
+        .gs-ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+        .gs-visual { position: relative; }
+        .gs-visual::before { content: ''; position: absolute; z-index: 0; left: 4%; right: -6%; top: 8%; bottom: 2%; border-radius: 50%;
+          background: radial-gradient(closest-side, rgba(255,211,110,.75), rgba(255,211,110,.25) 60%, transparent); filter: blur(10px); }
+        .gs-frame { position: relative; z-index: 1; border-radius: 999px 999px 32px 32px; overflow: hidden; aspect-ratio: 1 / 1.08;
+          background: #fff; box-shadow: var(--shadow-lg); border: 1px solid var(--line); }
+        .gs-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; mix-blend-mode: multiply; }
 
-        .gs-section { padding: 6rem 0; }
-        .gs-section--warm {
-          background: linear-gradient(180deg, var(--bg-base) 0%, #F1EBE1 50%, var(--bg-base) 100%);
-        }
-        .gs-narrow { max-width: 820px; }
-        .gs-head { margin-bottom: 2.5rem; }
-        .gs-h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.15; letter-spacing: -0.015em; margin-bottom: 2rem; }
+        /* Bios: the short one set large, the long one on a card to read from. */
+        .gs-bios { background: var(--paper-2); }
+        .gs-bios-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+        .gs-short-p { font-family: var(--serif); font-size: clamp(1.55rem, 2.4vw, 2.05rem); line-height: 1.35; margin-top: 1.4rem;
+          padding-left: 1.4rem; border-left: 4px solid var(--marker); }
+        .gs-short-p em, .gs-long-p em { font-style: italic; }
+        .gs-long { background: var(--card); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow);
+          padding: clamp(1.6rem, 3.5vw, 2.8rem); }
+        .gs-label { display: flex; align-items: center; gap: .6rem; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
+        .gs-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px rgba(191,78,44,.15); }
+        .gs-long-p { font-size: 1.08rem; line-height: 1.8; color: var(--ink-2); margin-top: 1.1rem; }
 
-        .gs-bio { font-size: 1.12rem; line-height: 1.8; color: var(--text-main); }
-        .gs-bio em { font-style: italic; color: var(--accent-deep); }
-        .gs-bio--short {
-          font-family: var(--font-heading); font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.65;
-          padding-left: 1.5rem; border-left: 3px solid var(--accent-primary);
-        }
-        .gs-long {
-          margin-top: 3rem; padding: 2.25rem 2.25rem 0.75rem; border-radius: 12px;
-          background: var(--bg-surface);
-          border: 1px solid rgba(188,116,78,0.18);
-          box-shadow: var(--shadow-md);
-        }
+        /* Segments: three cards, one chore each. */
+        .gs-head { max-width: 820px; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+        .gs-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.5vw, 1.6rem); }
+        .gs-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow);
+          padding: clamp(1.6rem, 3vw, 2.2rem); overflow: hidden; height: 100%;
+          transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+        .gs-seg { display: flex; }
+        .gs-seg > .gs-card { flex: 1; }
+        .gs-card::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: var(--marker); transform: scaleX(.18); transform-origin: left; transition: transform .6s var(--ease); }
+        .gs-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .gs-card:hover::before { transform: scaleX(1); }
+        .gs-card-n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--marker); color: var(--ink); font: 700 14px var(--mono); }
+        .gs-card-t { font-size: clamp(1.9rem, 2.6vw, 2.3rem); margin: 1.2rem 0 .8rem; }
+        .gs-card-b { font-size: 1.02rem; line-height: 1.7; color: var(--slate); }
 
-        .gs-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .gs-card {
-          background: var(--bg-surface); border-radius: 12px; padding: 2rem 1.75rem 1rem;
-          border: 1px solid rgba(188,116,78,0.18); box-shadow: var(--shadow-md);
-          position: relative; overflow: hidden;
-          transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease, border-color .35s ease;
-        }
-        .gs-card::before {
-          content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--grad-warm);
-        }
-        .gs-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(188,116,78,0.4); }
-        .gs-card__num { font-family: var(--font-heading); font-style: italic; font-size: 1.3rem; color: var(--accent-primary); }
-        .gs-card__title { font-size: 1.35rem; line-height: 1.25; margin: 0.75rem 0 1rem; }
-        .gs-card__body { font-size: 1rem; line-height: 1.7; }
+        /* Episode: the poster on ink. */
+        .gs-ep { overflow: hidden; }
+        .gs-ep::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+          background: radial-gradient(700px 520px at 78% 40%, rgba(255,211,110,0.13), transparent 70%),
+                      radial-gradient(800px 600px at 0% 110%, rgba(191,78,44,0.16), transparent 70%); }
+        .gs-ep-grid { position: relative; display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
+        .gs-ep-h { color: var(--paper); }
+        .gs-ep-h em { color: var(--marker); }
+        .gs-ep-ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+        .gs-ep-all { color: var(--paper); border-color: var(--paper); }
+        .gs-ep-all:hover { background: var(--paper); color: var(--ink); }
+        .gs-poster { position: relative; display: block; border-radius: 28px; overflow: hidden; border: 1px solid rgba(247,240,228,.18);
+          box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); transition: transform .5s var(--ease); }
+        .gs-poster:hover { transform: translateY(-4px); }
+        .gs-poster img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+        .gs-play { position: absolute; right: 5%; bottom: 7%; width: clamp(52px, 7vw, 76px); height: clamp(52px, 7vw, 76px); display: grid; place-items: center;
+          border-radius: 50%; background: var(--marker); color: var(--ink); box-shadow: 0 0 0 10px rgba(255,211,110,.28); transition: transform .4s var(--ease); }
+        .gs-poster:hover .gs-play { transform: scale(1.08); }
 
-        .gs-needs {
-          margin-top: 0.5rem; width: 100%;
-          background: #0E2638; color: #FFC53D;
-          font-family: var(--font-ui); font-weight: 700; text-transform: uppercase;
-          letter-spacing: 0.08em; font-size: clamp(0.95rem, 2.2vw, 1.15rem); line-height: 1.5;
-          text-align: center; padding: 1.75rem 1.25rem; overflow-wrap: anywhere;
-        }
-        .gs-video { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-warm); background: var(--bg-ink); }
-        .gs-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        /* Questions: a numbered list a host can read straight off. */
+        .gs-qs-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+        .gs-qs-head { position: sticky; top: 110px; }
+        .gs-qlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+        .gs-q { display: flex; gap: 1.2rem; align-items: baseline; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+        .gs-q-n { flex: none; font-family: var(--serif); font-style: italic; font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1; color: var(--signal); width: 1.4em; }
+        .gs-q p { font-family: var(--serif); font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.3; }
 
-        .gs-questions { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(0,0,0,0.08); }
-        .gs-questions li {
-          display: grid; grid-template-columns: 48px 1fr; gap: 1rem; align-items: baseline;
-          padding: 1.4rem 0; border-bottom: 1px solid rgba(0,0,0,0.08);
-          font-family: var(--font-heading); font-size: clamp(1.05rem, 1.8vw, 1.25rem); line-height: 1.5; color: var(--text-main);
-        }
-        .gs-questions__num { font-style: italic; color: var(--accent-primary); font-weight: 700; }
+        /* Booking: the card the page ends on. */
+        .gs-book { background: var(--paper-2); }
+        .gs-book-card { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 4vw, 4rem); align-items: center;
+          background: var(--card); border: 1px solid var(--line); border-radius: 32px; box-shadow: var(--shadow-lg);
+          padding: clamp(1.8rem, 4.5vw, 3.6rem); position: relative; overflow: hidden; }
+        .gs-book-card::after { content: ''; position: absolute; right: -120px; top: -120px; width: 320px; height: 320px; border-radius: 50%; pointer-events: none;
+          background: radial-gradient(closest-side, rgba(255,211,110,.45), transparent); }
+        .gs-book-lede { font-size: 1.15rem; color: var(--slate); margin-top: 1.1rem; }
+        .gs-rows { position: relative; z-index: 1; display: grid; gap: .9rem; }
+        .gs-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .4rem 1.2rem; min-height: 72px; padding: 1rem 1.4rem;
+          border: 2px solid var(--edge); border-radius: 18px; text-decoration: none; background: var(--paper);
+          transition: transform .35s var(--ease), border-color .25s ease, background-color .25s ease; }
+        .gs-row:hover { border-color: var(--ink); background: var(--marker); transform: translateY(-2px); }
+        .gs-row-k { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+        .gs-row:hover .gs-row-k { color: var(--ink); }
+        .gs-row-v { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.2; overflow-wrap: anywhere; }
+        .gs-row-a { font-weight: 700; transition: transform .35s var(--ease); }
+        .gs-row:hover .gs-row-a { transform: translateX(4px); }
 
-        .gs-book {
-          padding: 6rem 0;
-          background:
-            radial-gradient(ellipse 900px 500px at 20% 0%, rgba(216,154,92,0.18), transparent 70%),
-            linear-gradient(180deg, var(--bg-dark), var(--bg-ink));
-          color: var(--text-light);
-        }
-        .gs-book__eyebrow { color: var(--accent-amber); border-bottom-color: rgba(216,154,92,0.3); }
-        .gs-book__title { color: var(--text-light); font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.15; margin-bottom: 1rem; }
-        .gs-book__title em { color: var(--accent-amber); }
-        .gs-book__lede { color: #CFC7BB; font-size: 1.08rem; }
-        .gs-book__rows { display: grid; gap: 1rem; margin-top: 2rem; }
-        .gs-book__row {
-          display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem;
-          min-height: 64px; padding: 1rem 1.5rem; border-radius: 10px; text-decoration: none;
-          background: rgba(255,255,255,0.04); border: 1px solid rgba(216,154,92,0.28);
-          transition: background .25s ease, border-color .25s ease, transform .25s ease;
-        }
-        .gs-book__row:hover { background: rgba(216,154,92,0.12); border-color: var(--accent-amber); transform: translateY(-2px); }
-        .gs-book__label { font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase; font-weight: 700; color: var(--accent-amber); }
-        .gs-book__value { font-family: var(--font-heading); font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: var(--text-light); overflow-wrap: anywhere; }
-
-        .gs-foot { background: var(--bg-ink); color: var(--text-on-dark); border-top: 1px solid rgba(255,255,255,0.06); }
-        .gs-foot__inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; min-height: 72px; font-size: 0.9rem; }
-        .gs-foot a { color: var(--text-on-dark); display: inline-flex; align-items: center; min-height: 44px; }
-
-        @media (max-width: 820px) {
-          .gs-hero { padding: 3rem 0 4rem; }
-          .gs-hero__grid { grid-template-columns: 1fr; gap: 2.5rem; }
-          .gs-hero__portrait { max-width: 300px; }
+        @media (max-width: 920px) {
+          .gs-hero-grid, .gs-bios-grid, .gs-ep-grid, .gs-qs-grid, .gs-book-card { grid-template-columns: 1fr; }
+          .gs-visual { order: -1; max-width: 420px; width: 100%; margin: 0 auto; }
           .gs-cards { grid-template-columns: 1fr; }
-          .gs-section, .gs-book { padding: 4.5rem 0; }
+          .gs-qs-head { position: static; }
         }
-        @media (max-width: 600px) {
-          .gs-hero__actions .btn { width: 100%; }
-          .gs-hero__portrait { max-width: 240px; }
-          .gs-hero__portrait::before { inset: 12px -12px -12px 12px; }
-          .gs-long { padding: 1.5rem 1.25rem 0.5rem; }
-          .gs-bio--short { padding-left: 1rem; }
-          .gs-questions li { grid-template-columns: 32px 1fr; }
-          .gs-book__row { padding: 1rem 1.15rem; }
+        @media (max-width: 480px) {
+          .gs-ctas .btn, .gs-ep-ctas .btn { width: 100%; }
+          .gs-visual { max-width: 300px; }
+          .gs-row { grid-template-columns: 1fr auto; padding: .9rem 1.1rem; }
+          .gs-row-k { grid-column: 1 / -1; }
         }
-        @media (prefers-reduced-motion: reduce) {
-          .gs-card:hover, .gs-book__row:hover, .gs-top__book:hover { transform: none; }
+        @media not all {
+          .gs-series-em { animation: none; background-size: 100% 36%; }
+          .gs-card, .gs-card::before, .gs-poster, .gs-play, .gs-row, .gs-row-a { transition: none; }
+          .gs-card:hover, .gs-poster:hover, .gs-poster:hover .gs-play, .gs-row:hover, .gs-row:hover .gs-row-a { transform: none; }
         }
       `}</style>
     </div>
