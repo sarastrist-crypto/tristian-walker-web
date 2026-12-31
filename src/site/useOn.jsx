@@ -54,8 +54,8 @@ export const BOOK_MAIL =
 export const SHOW_MAIL =
   'mailto:tristian@cobbledworks.com?subject=' +
   encodeURIComponent('Having Tristian Walker on our show');
-export const EP1 = 'https://cobbledworks.com/ai-in-plain-english/episode-1/';
-export const EP2 = 'https://cobbledworks.com/ai-in-plain-english/episode-2/';
-export const EP4 = 'https://cobbledworks.com/ai-in-plain-english/episode-4/';
-export const EP5 = 'https://cobbledworks.com/ai-in-plain-english/episode-5/';
+export const EP1 = 'https://cobbledworks.com/job-sized-ai/episode-1/';
+export const EP2 = 'https://cobbledworks.com/job-sized-ai/episode-2/';
+export const EP4 = 'https://cobbledworks.com/job-sized-ai/episode-4/';
+export const EP5 = 'https://cobbledworks.com/job-sized-ai/episode-5/';
 export const SHOW = 'https://cobbledworks.com/job-sized-ai/';

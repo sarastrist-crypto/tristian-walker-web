@@ -49,8 +49,8 @@ export default function ThankYou({ first, emailState, onClose }) {
           {emailState === 'sent'
             ? <>A thank-you note is on its way to your inbox, with these links in it. </>
             : null}
-          You’ll hear from me regularly with short, useful notes. Whenever you’d like to stop, use the link at the
-          bottom of any email, or simply reply and tell me.
+          You’ll hear from us regularly with short, useful notes. Whenever you’d like to stop, use the link at the
+          bottom of any email, or simply reply and tell us.
         </p>
         <button type="button" ref={btnRef} className="btn btn-ink ty-btn ty-l5" onClick={onClose}>
           Open my Starter Kit <span className="arrow" aria-hidden>→</span>

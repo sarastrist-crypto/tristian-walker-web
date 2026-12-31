@@ -70,7 +70,7 @@ const FORMATS = [
     photo: 'public/kit/porch-together.jpg', photoPos: '38% 30%',
     safe: { x: 80, y: 95, w: 620, h: 440 }, arch: { x: 760, y: 60, w: 360, h: 520 },
     orbs: [[0, 0, 0], [0, 0, 0], [0, 0, 0]],
-    tag: 'Free for beginners', title: 'The Plain English<br><em>Starter Kit.</em>',
+    tag: 'Free for beginners', title: 'The<br><span style="white-space:nowrap">Job-Sized AI</span><br><em>Starter Kit.</em>',
     line: 'Practice games and guides for your<br>phone and computer. No cost.' },
 
   { id: 'share-card', out: 'public/brand/share-card.jpg', kind: 'card', w: 1200, h: 630, u: 1,

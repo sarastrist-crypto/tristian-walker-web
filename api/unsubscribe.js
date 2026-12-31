@@ -27,12 +27,12 @@ export default async function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
 
   if (!e || !tokenOk(e, t)) {
-    res.status(400).send(page('Link not recognized', '<h1>That link didn’t work.</h1><p>Reply to any of my emails and say “stop”, and I’ll take you off the list myself.</p>'));
+    res.status(400).send(page('Link not recognized', '<h1>That link didn’t work.</h1><p>Reply to any of our emails and say “stop”, and we’ll take you off the list.</p>'));
     return;
   }
 
   if (req.method === 'GET') {
-    res.status(200).send(page('Stop these emails', `<h1>Stop these emails?</h1><p>You won’t get any more notes from me at <b>${esc(e)}</b>. Your Starter Kit stays open on your device either way.</p>
+    res.status(200).send(page('Stop these emails', `<h1>Stop these emails?</h1><p>You won’t get any more notes from us at <b>${esc(e)}</b>. Your Starter Kit stays open on your device either way.</p>
 <form method="post" action="/api/unsubscribe?e=${encodeURIComponent(e)}&t=${encodeURIComponent(t)}"><button type="submit">Yes, stop the emails</button></form>
 <p style="margin-top:16px"><a href="https://tristianwalker.com/starter-kit">Keep them coming and go back to the kit</a></p>`));
     return;
@@ -41,8 +41,8 @@ export default async function handler(req, res) {
   const r = await sb(`subscribers?email=eq.${encodeURIComponent(e)}`, { method: 'PATCH', body: JSON.stringify({ unsubscribed_at: new Date().toISOString() }) });
   if (!r.ok) {
     console.error('unsubscribe failed', r.status, await r.text());
-    res.status(500).send(page('Something went wrong', '<h1>Something went wrong.</h1><p>Please reply to my email and say “stop”, and I’ll take care of it myself.</p>'));
+    res.status(500).send(page('Something went wrong', '<h1>Something went wrong.</h1><p>Please reply to our email and say “stop”, and we’ll take care of it.</p>'));
     return;
   }
-  res.status(200).send(page('You’re off the list', '<h1>You’re off the list.</h1><p>No more emails from me. Thank you for giving the Starter Kit a try, and it’s still yours whenever you want it.</p><p><a href="https://tristianwalker.com/starter-kit">Back to the Starter Kit</a></p>'));
+  res.status(200).send(page('You’re off the list', '<h1>You’re off the list.</h1><p>No more emails from us. Thank you for giving the Starter Kit a try, and it’s still yours whenever you want it.</p><p><a href="https://tristianwalker.com/starter-kit">Back to the Starter Kit</a></p>'));
 }

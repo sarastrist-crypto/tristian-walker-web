@@ -56,9 +56,9 @@ ${item('The Quick AI Index', 'Ready-made prompts for emails, quotes, texts and p
 ${item('Keep it on your phone as an app', 'Open the kit on your phone and follow the short steps to add it to your home screen. One tap, the same look, and it works without a signal.', `${site}/starter-kit#install`, 'Add it to my phone')}
 ${item('Shortcut Climb and the keyboard card', 'Short practice rounds with no clock, and one printable page to keep beside your keyboard.', kit, 'Find them in the kit')}
 ${cell('One tip to start: five minutes a day is plenty. Your hands will learn faster than you expect.', { pad: '4px 28px 16px 28px' })}
-${cell("You’ll hear from me regularly with short, useful notes. If you ever want to stop, tap the link at the bottom of any email, or simply reply and tell me.", { pad: '0 28px 18px 28px', bg: C.paper, extra: 'padding-top:14px;' })}
+${cell("You’ll hear from us regularly with short, useful notes. If you ever want to stop, tap the link at the bottom of any email, or simply reply and tell us.", { pad: '0 28px 18px 28px', bg: C.paper, extra: 'padding-top:14px;' })}
 ${cell('Talk soon,<br><b>Tristian</b>', { pad: '8px 28px 22px 28px' })}
-${cell(`You’re getting this because you asked for the Plain English Starter Kit at tristianwalker.com.<br>${link(unsubscribeUrl, 'Stop these emails')}<br>${esc(mailingAddress)}`,
+${cell(`You’re getting this because you asked for the Job-Sized AI Starter Kit at tristianwalker.com.<br>${link(unsubscribeUrl, 'Stop these emails')}<br>${esc(mailingAddress)}`,
     { bg: C.paper, pad: '16px 28px 20px 28px', color: C.slate, size: 13 })}
 </tbody></table>
 </td></tr>
@@ -77,7 +77,7 @@ ${cell(`You’re getting this because you asked for the Plain English Starter Ki
     '',
     'One tip to start: five minutes a day is plenty.',
     '',
-    'You’ll hear from me regularly with short, useful notes. If you ever want to stop, use the link below, or simply reply and tell me.',
+    'You’ll hear from us regularly with short, useful notes. If you ever want to stop, use the link below, or simply reply and tell us.',
     '',
     'Talk soon,',
     'Tristian',

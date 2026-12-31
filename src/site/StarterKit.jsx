@@ -5,7 +5,7 @@ import { Reveal } from './useOn';
 import { saveSignup, requestWelcome } from './signup';
 import ThankYou from './ThankYou';
 
-// The Plain English Starter Kit: the free AI fundamentals, behind an email.
+// The Job-Sized AI Starter Kit: the free AI fundamentals, behind an email.
 // Every count and description below is read off the games' own pages and data
 // in cobbled-works (site/public/shortcuts), December 5, 2026: 5 levels and 20
 // practice rounds per computer edition, 14 iPhone moves and 11 Android moves,
@@ -107,7 +107,7 @@ function Gate({ onDone }) {
   return (
     <form className="kit-gate" onSubmit={submit}>
       <p className="kit-gate-h">Get the kit, free</p>
-      <p className="kit-gate-sub">Tell me where to find you, and everything opens on this page right away.</p>
+      <p className="kit-gate-sub">Tell us where to find you, and everything opens on this page right away.</p>
       <div className="field-row">
         <label className="field">
           <span>First name</span>
@@ -128,7 +128,7 @@ function Gate({ onDone }) {
       {status === 'error' && (
         <p className="kit-err" role="alert">That didn’t save. Please try again, or email help@tristianwalker.com and we’ll send the links to you.</p>
       )}
-      <p className="kit-fine">No cost and nothing to install from an app store. You’ll hear from me regularly with short, useful notes, and you can stop whenever you like.</p>
+      <p className="kit-fine">No cost and nothing to install from an app store. You’ll hear from us regularly with short, useful notes, and you can stop whenever you like.</p>
     </form>
   );
 }
@@ -142,7 +142,7 @@ function Unlocked({ who, already }) {
   return (
     <div className="kit-open" role="status">
       <p className="kit-open-h" tabIndex={-1} ref={headRef}>{already ? 'Welcome back' : 'You’re in'}{who ? `, ${who}` : ''}.</p>
-      <p className="kit-open-sub">Which one are you learning on? Pick it, and I’ll show you where to start.</p>
+      <p className="kit-open-sub">Which one are you learning on? Pick it, and we’ll show you where to start.</p>
       <div className="kit-tabs" role="radiogroup" aria-label="Your device">
         {DEVICES.map((x) => (
           <label key={x.id} className={`door${device === x.id ? ' door-on' : ''}`}>
@@ -204,7 +204,7 @@ export default function StarterKit() {
         <div className="wrap kit-hero-grid">
           <div className="kit-hero-copy">
             <p className="eyebrow">Free · AI fundamentals</p>
-            <h1 id="kit-h" className="kit-h1">The Plain English <em className="kit-em">Starter Kit.</em></h1>
+            <h1 id="kit-h" className="kit-h1">The <span style={{ whiteSpace: "nowrap" }}>Job-Sized AI</span> <em className="kit-em">Starter Kit.</em></h1>
             <p className="kit-lede">
               AI is only as useful as your hands are quick. This kit teaches the handful of phone and computer
               moves that make an AI assistant feel easy, whether you run a crew from the truck, a shop from the
@@ -252,7 +252,7 @@ export default function StarterKit() {
       <section className="section kit-why" aria-labelledby="why-h">
         <div className="wrap kit-why-grid">
           <Reveal>
-            <p className="eyebrow">Why I made it</p>
+            <p className="eyebrow">Why we made it</p>
             <h2 id="why-h" className="kit-h2">The hard part of AI <em>isn’t the AI.</em></h2>
           </Reveal>
           <Reveal delay={120} className="kit-why-copy">
@@ -261,7 +261,7 @@ export default function StarterKit() {
               before it: copying the words, switching to the right window, getting a picture of the screen.
             </p>
             <p>
-              So I built the practice I wish they’d had. Try a move with nothing at stake, get it wrong as many
+              So we built the practice I wish they’d had. Try a move with nothing at stake, get it wrong as many
               times as you like, and come back tomorrow. When you sit down with an AI helper, your hands will
               already know the way.
             </p>
