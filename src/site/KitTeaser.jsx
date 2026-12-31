@@ -15,7 +15,7 @@ export default function KitTeaser() {
           <p className="kteaser-lede">
             Before AI can work like a real assistant, you need a few basic moves on your phone and your
             computer: copy and paste, switching apps, talking instead of typing. Most of us were never shown
-            them, whether we run a crew from the truck or a desk from home. The Plain English Starter Kit
+            them, whether we run a crew from the truck or a desk from home. The Job-Sized AI Starter Kit
             teaches them for free, with a shortcut game, step-by-step phone guides and a keyboard card to print.
           </p>
           <a href="/starter-kit" className="btn btn-ink">Get the Starter Kit <span className="arrow" aria-hidden>→</span></a>

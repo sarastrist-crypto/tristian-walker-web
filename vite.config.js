@@ -23,7 +23,7 @@ const PAGES = [
   },
   {
     route: 'starter-kit',
-    title: 'The Plain English Starter Kit | Tristian Walker',
+    title: 'The Job-Sized AI Starter Kit | Tristian Walker',
     description: 'The free AI fundamentals: practice games and step-by-step guides for the phone and computer moves that make an AI assistant easy to use.',
     // The moving text card (scripts/kit/text-card.mjs): Messages plays the film in
     // the bubble and it settles into the still, which every other app shows.

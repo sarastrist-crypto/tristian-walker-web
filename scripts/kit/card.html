@@ -47,10 +47,10 @@ const grp = g => `<div class="grp"><h2>${g.name}</h2>
   ${g.items.map(i => `<div class="row"><span class="n">${i.name}</span><span class="keys">${caps(i.keys)}</span><span class="w">${i.what}</span></div>`).join('')}</div>`;
 const foot = (n) => `<div class="foot">
     <span><b>Practice free:</b> tristianwalker.com/starter-kit<br>Questions? help@tristianwalker.com</span>
-    <span class="r"><b style="color:#2B211A">Tristian Walker</b>, AI in Plain English<br>Page ${n} of 2</span></div>`;
+    <span class="r"><b style="color:#2B211A">Tristian Walker</b>, Job-Sized AI<br>Page ${n} of 2</span></div>`;
 document.getElementById('root').innerHTML = `
 <section class="page">
-  <div class="top"><span class="kit"><i></i>The Plain English Starter Kit</span><span class="mono">%%MARK%%</span></div>
+  <div class="top"><span class="kit"><i></i>The Job-Sized AI Starter Kit</span><span class="mono">%%MARK%%</span></div>
   <h1>Keyboard card, <em>${ed.title}.</em></h1>
   <p class="trick">Keep this beside your keyboard. The trick for every one: <b>hold the first key, tap the next, then let go.</b> For Copy, hold ${holdKey} and give C one quick tap.</p>
   ${ed.groups.slice(0, 3).map(grp).join('')}

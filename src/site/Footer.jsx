@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="foot-grid">
           <div>
             <p className="foot-name">Tristian Walker</p>
-            <p className="foot-tag">Speaker and educator. AI in plain English for small business owners. Valrico, Florida.</p>
+            <p className="foot-tag">Speaker and educator. Host of Job-Sized AI, for small business owners. Valrico, Florida.</p>
           </div>
           <div>
             <p className="foot-k">Reach me</p>
